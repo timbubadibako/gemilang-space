@@ -1,222 +1,283 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Globe, Zap, MessageSquare, CheckCircle2, ShieldCheck, Sparkles, Terminal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { CallToActionSection } from "@/components/sections/CallToActionSection";
+import { EclipseLogoAnim } from "@/components/ui/EclipseLogoAnim";
+import { Button } from "@/components/ui/button";
 import { navItems, siteSettings } from "@/data/site-content";
+import { useCMS } from "@/lib/cms-context";
+import { useDaytimeTheme } from "@/lib/daytime-context";
 
 export default function AboutPage() {
-  const [lang, setLang] = useState<"id" | "en">(siteSettings.defaultLanguage);
+  const { cms } = useCMS();
+  const { currentTheme } = useDaytimeTheme();
+  const [lang, setLang] = useState<"id" | "en">(cms.meta.defaultLanguage);
+  const whatsappNumber = cms.meta.whatsappNumber || siteSettings.whatsappNumber;
 
   const stats = [
     {
-      num: "10+",
+      num: cms.bentoStats?.projectsCount || "12+ Proyek",
       label: {
-        id: "Solusi klien, POS offline-first & produk digital sukses dikirim",
-        en: "Client solutions, offline-first POS & products successfully shipped",
+        id: "Sistem digital & aplikasi aktif dipakai klien sehari-hari",
+        en: "Digital systems & apps running in daily production",
       },
     },
     {
-      num: "99.9%",
+      num: cms.bentoStats?.companiesCount || "8+ Mitra",
       label: {
-        id: "Uptime arsitektur ultra-lean dengan biaya server efisien",
-        en: "Ultra-lean architecture uptime with ultra-low hosting overhead",
+        id: "Pemilik usaha & tim bisnis yang jalan bareng kami",
+        en: "Business owners & teams building alongside us",
       },
     },
     {
       num: "100%",
       label: {
-        id: "Hak cipta & kode sumber penuh milik klien, tanpa vendor lock-in",
-        en: "Full IP & source code ownership transferred to client, zero lock-in",
+        id: "Source code & database penuh milikmu, tanpa kunci vendor",
+        en: "Full source code & database ownership, zero lock-in",
       },
     },
     {
-      num: "6+",
+      num: "30 Hari",
       label: {
-        id: "Tahun pengalaman rekayasa perangkat lunak, IoT & desain sistem",
-        en: "Years of software engineering, IoT & system design experience",
+        id: "Garansi resmi bug-free setelah serah terima & live deploy",
+        en: "Official bug-free warranty after handover & live deploy",
       },
     },
   ];
 
-  const remotePillars = [
+  const pillars = [
     {
-      title: "Async First & Transparan",
+      num: "01",
+      title: lang === "id" ? "Enak Diajak Ngobrol" : "Easy to Talk To",
       desc: {
-        id: "Pembaruan progress tertulis harian dan dokumentasi teknis rapi daripada rapat panjang tanpa output nyata.",
-        en: "Written daily progress updates and structured documentation over endless unproductive meetings.",
+        id: "Nggak ada istilah teknis yang bikin pusing. Kamu ceritain masalah bisnisnya, kami bantu terjemahkan jadi solusi yang simpel.",
+        en: "No confusing tech jargon. Tell us your business problem and we translate it into a clear, practical solution.",
       },
     },
     {
-      title: "Arsitektur Teruji",
+      num: "02",
+      title: lang === "id" ? "Langsung ke Engineer" : "Direct to Engineers",
       desc: {
-        id: "Setiap baris kode dibangun di atas fondasi solid (Next.js, Supabase, Tailwind, Dexie) yang mudah dirawat jangka panjang.",
-        en: "Every line of code rests on robust foundations (Next.js, Supabase, Tailwind, Dexie) easily maintainable long-term.",
+        id: "Kamu diskusi langsung sama orang yang nulis kodenya — bukan lewat perantara. Lebih cepat nyambung, minim miskom.",
+        en: "Talk directly with the engineers building your product — no agency middlemen, faster clarity.",
       },
     },
     {
-      title: "Direct Access ke Lead Engineer",
+      num: "03",
+      title: lang === "id" ? "Fondasi Rapi & Awet" : "Built to Last",
       desc: {
-        id: "Anda berdiskusi langsung dengan arsitek dan pembangun sistem, tanpa distorsi dari account manager agensi.",
-        en: "Direct access to lead engineers and system architects with zero layers of junior account managers.",
+        id: "Dibangun pakai stack modern (Next.js, Supabase, Flutter) yang cepat, aman, dan gampang dikembangkan saat bisnismu makin besar.",
+        en: "Engineered on modern foundations (Next.js, Supabase, Flutter) that stay fast, secure, and easy to scale.",
       },
     },
     {
-      title: "Zero-Bullshit Delivery",
+      num: "04",
+      title: lang === "id" ? "Transparan dari Awal" : "Transparent From Day One",
       desc: {
-        id: "Estimasi waktu dan biaya yang transparan, testing empiris sebelum serah terima, dan panduan runbook lengkap.",
-        en: "Transparent time and cost estimates, empirical test gates before signoff, and comprehensive handover runbooks.",
+        id: "Biaya, jadwal, dan progres mingguan selalu terbuka. Nggak ada biaya kejutan di tengah jalan.",
+        en: "Clear pricing, honest timelines, and weekly progress updates — zero surprise bills.",
       },
     },
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-neutral-900 selection:bg-[#00E1BA] selection:text-white flex flex-col font-sans">
-      {/* Light Navbar */}
+    <div className="min-h-screen bg-[#04060A] text-white selection:bg-[var(--theme-accent)] selection:text-[var(--theme-accent-text)] flex flex-col font-sans">
       <Navbar
         navItems={navItems}
         currentLang={lang}
         onLangChange={setLang}
-        whatsappNumber={siteSettings.whatsappNumber}
-        theme="light"
+        whatsappNumber={whatsappNumber}
+        theme="dark"
       />
 
       <main className="w-full flex-1">
-        {/* ==================================================================== */}
-        {/* 1. HERO SECTION                                                      */}
-        {/* ==================================================================== */}
-        <section className="w-full pt-12 sm:pt-16 lg:pt-20 pb-16 sm:pb-20">
+        {/* 1. HERO CARD (Matching Root Light Grey Dot-Matrix System) */}
+        <section className="w-full pt-4 pb-12 sm:pb-16">
           <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
-            <div className="max-w-[880px] mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200/80 text-xs font-mono font-medium text-neutral-600 uppercase mb-4 tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-neutral-800" />
-                {lang === "id" ? "Tentang Gemilang Space" : "About Gemilang Space"}
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-[54px] font-bold text-neutral-950 tracking-tight leading-[1.12] mb-6">
-                {lang === "id"
-                  ? "Studio rekayasa digital mandiri untuk solusi berdampak nyata."
-                  : "An independent digital engineering studio built for real impact."}
-              </h1>
-
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-2xl">
-                {lang === "id"
-                  ? "Gemilang Space adalah studio digital dan teknologi yang dipimpin langsung oleh founder untuk bisnis yang membutuhkan website berkecepatan tinggi, sistem POS offline-first, aplikasi mobile, dan integrasi WhatsApp otomatis. Kami menggabungkan pemikiran arsitektural senior dengan eksekusi cepat tanpa birokrasi agensi konvensional."
-                  : "Gemilang Space is a founder-led digital engineering studio for businesses needing high-speed websites, offline-first POS systems, mobile apps, and automated WhatsApp workflows. We blend senior architectural rigor with rapid execution and zero agency overhead."}
-              </p>
-            </div>
-
-            {/* 4 Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 pt-10 border-t border-neutral-200/80">
-              {stats.map((stat, idx) => (
-                <div key={idx} className="space-y-2 p-5 rounded-2xl bg-[#F8F9FA] border border-neutral-200/80">
-                  <div className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 font-mono">
-                    {stat.num}
-                  </div>
-                  <div className="text-xs sm:text-[13px] text-neutral-600 font-normal leading-relaxed">
-                    {stat.label[lang]}
-                  </div>
+            <div
+              className="rounded-2xl p-8 sm:p-12 lg:p-14 border border-neutral-300/90 bg-[#F1F3F6] text-neutral-950 shadow-2xl"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle, rgba(15, 23, 42, 0.24) 1.5px, transparent 1.5px), radial-gradient(circle, rgba(15, 23, 42, 0.09) 1px, transparent 1px)",
+                backgroundSize: "96px 96px, 32px 32px",
+                backgroundPosition: "0 0, 16px 16px",
+              }}
+            >
+              <div className="max-w-3xl">
+                <div className="flex items-center gap-2.5 mb-5">
+                  <span
+                    className="inline-block rounded-full h-2 w-2 shrink-0"
+                    style={{ backgroundColor: currentTheme.accentColor }}
+                  />
+                  <span className="text-xs font-mono font-semibold uppercase tracking-[0.12em] text-neutral-600">
+                    {lang === "id" ? "TENTANG GEMILANG · YOUR TECH FRIEND" : "ABOUT GEMILANG · YOUR TECH FRIEND"}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* ==================================================================== */}
-        {/* 2. OUR APPROACH / MANIFESTO CARD                                     */}
-        {/* ==================================================================== */}
-        <section className="w-full py-16 sm:py-24 border-t border-neutral-200/80 bg-[#FAFAFC]">
-          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
-            <div className="max-w-[960px] mx-auto bg-white rounded-3xl border border-neutral-200/90 p-8 sm:p-12 lg:p-16 shadow-sm relative overflow-hidden">
-              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-neutral-400 mb-4">
-                PENDEKATAN KAMI
-              </div>
+                <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.04em] leading-[1.1] text-neutral-950">
+                  {lang === "id" ? (
+                    <>
+                      Partner teknologi yang{" "}
+                      <span className="text-neutral-500 font-medium">
+                        beneran ngerti
+                      </span>{" "}
+                      ritme bisnismu.
+                    </>
+                  ) : (
+                    <>
+                      The tech friend who{" "}
+                      <span className="text-neutral-500 font-medium">
+                        actually gets
+                      </span>{" "}
+                      how your business runs.
+                    </>
+                  )}
+                </h1>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-bold text-neutral-950 tracking-tight leading-[1.2] mb-8">
-                {lang === "id"
-                  ? "Arsitektur lean. Kode bersih. Kecepatan maksimal."
-                  : "Lean architecture. Clean code. Maximum velocity."}
-              </h2>
-
-              <div className="space-y-6 text-sm sm:text-base text-neutral-700 leading-relaxed font-normal">
-                <p>
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mt-6 max-w-2xl">
                   {lang === "id"
-                    ? "Kami percaya perangkat lunak yang hebat tidak harus rumit dan membebani penggunanya. Kami membangun sistem dengan standar industri (Next.js, Supabase, Tailwind, Dexie) yang mengutamakan kecepatan muat di bawah 1 detik, ketahanan offline di lokasi pabrik atau pedesaan, dan efisiensi biaya hosting."
-                    : "We believe great software doesn't need unnecessary complexity. We engineer systems with modern standard frameworks prioritizing sub-second load times, offline resilience in remote operations, and minimal cloud hosting bills."}
+                    ? "Gemilang lahir dari keresahan sederhana: banyak pemilik bisnis yang butuh sistem digital bagus, tapi sering terhambat bahasa teknis yang rumit atau biaya agensi yang nggak masuk akal. Kami hadir buat jadi teman ngobrol sekaligus tim teknis yang beresin semuanya."
+                    : "Gemilang started from a simple observation: business owners need great software, yet often get stuck behind tech jargon or bloated agency fees. We exist to be the tech friend and engineering squad that ships it cleanly."}
                 </p>
-                <p>
-                  {lang === "id"
-                    ? "Setiap solusi yang kami bangun diserahkan dengan kepemilikan kode sumber 100% kepada klien. Tanpa lisensi sewa tersembunyi, tanpa ketergantungan sepihak, dan dengan dokumentasi operasional (runbook) yang jelas."
-                    : "Every solution we deliver comes with 100% full source code ownership. No hidden proprietary licensing fees, no artificial lock-in, and clear operational runbooks."}
-                </p>
-              </div>
 
-              {/* Founder Signature Quote */}
-              <div className="mt-10 p-5 rounded-2xl bg-neutral-50 border border-neutral-200/80 text-neutral-800 text-sm sm:text-[15px] italic flex items-center gap-3">
-                <Terminal className="w-5 h-5 text-neutral-600 shrink-0" />
-                <span>
-                  &ldquo;{lang === "id"
-                    ? "Bisnis Anda tidak membutuhkan 5 agensi berbeda hanya untuk mewujudkan satu sistem yang bekerja lancar setiap hari."
-                    : "Your business shouldn't need five different agencies just to ship one reliable digital system that works seamlessly every day."}&rdquo;
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ==================================================================== */}
-        {/* 3. REMOTE BY DEFAULT                                                 */}
-        {/* ==================================================================== */}
-        <section className="w-full py-16 sm:py-24 border-t border-neutral-200/80 bg-white">
-          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
-            <div className="max-w-2xl mb-12 sm:mb-14">
-              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-neutral-400 mb-2.5">
-                CARA KERJA KAMI
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-950 tracking-tight leading-[1.15]">
-                {lang === "id"
-                  ? "Kolaborasi efisien, transparan, dan berbasis hasil nyata."
-                  : "Efficient, transparent, and outcome-oriented collaboration."}
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-600 mt-4 leading-relaxed font-normal">
-                {lang === "id"
-                  ? "Gemilang melayani klien dari berbagai wilayah di Indonesia dan regional. Komunikasi kami terstruktur dan cepat via WhatsApp, repositori Git terbuka, dan demo interaktif."
-                  : "Gemilang serves clients across Indonesia and regional teams. Structured rapid communication via WhatsApp, transparent Git repositories, and interactive live demos."}
-              </p>
-            </div>
-
-            {/* 4 Pillars Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-              {remotePillars.map((pillar, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-7 rounded-2xl bg-[#F8F9FA] border border-neutral-200/80 space-y-3 hover:border-neutral-300 transition-colors"
-                >
-                  <h3 className="text-base font-bold text-neutral-950">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed font-normal">
-                    {pillar.desc[lang]}
-                  </p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    href="#contact"
+                    className="rounded-full px-6"
+                  >
+                    {lang === "id" ? "Ngobrol Bareng Kami" : "Chat With Us"}
+                  </Button>
+                  <Button variant="expand" size="md" href="/works">
+                    {lang === "id" ? "Lihat Karya Kami" : "See Our Work"}
+                  </Button>
                 </div>
-              ))}
+              </div>
+
+              {/* 4 Stats Row inside Hero Card */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 pt-8 border-t border-neutral-300/80">
+                {stats.map((stat, idx) => (
+                  <div key={idx} className="space-y-1.5">
+                    <div className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 tabular-nums font-mono">
+                      {stat.num}
+                    </div>
+                    <div className="text-xs text-neutral-600 leading-relaxed">
+                      {stat.label[lang]}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
+
+        {/* 2. ECLIPSE PHILOSOPHY SECTION + WEBGL2 GLASS REVEAL */}
+        <section className="w-full py-16 sm:py-24 border-t border-white/10 bg-[#04060A]">
+          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5">
+                <EclipseLogoAnim
+                  color={currentTheme.accentColor}
+                  className="w-full aspect-square max-w-[420px] mx-auto"
+                />
+              </div>
+
+              <div className="lg:col-span-7 space-y-6">
+                <p className="text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[var(--theme-accent)]">
+                  {lang === "id" ? "FILOSOFI LOGO · THE ECLIPSE" : "BRAND PHILOSOPHY · THE ECLIPSE"}
+                </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.035em] leading-[1.12] text-white">
+                  {lang === "id" ? (
+                    <>
+                      Light was meant to shine.{" "}
+                      <span className="text-[var(--theme-accent)]">
+                        Even in an eclipse.
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      Light was meant to shine.{" "}
+                      <span className="text-[var(--theme-accent)]">
+                        Even in an eclipse.
+                      </span>
+                    </>
+                  )}
+                </h2>
+                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+                  {lang === "id"
+                    ? "Bentuk logo Gemilang terinspirasi dari gerhana: lingkaran besar adalah matahari, dan lingkaran kecil adalah bulan yang melintas. Sekalipun tertutupi sejenak, cahaya tak boleh berhenti — garis horizontal yang membelah bulan melambangkan cahaya teknologi yang tetap menembus dan sampai ke semua orang."
+                    : "The Gemilang mark is inspired by an eclipse: the outer circle is the sun, and the inner circle is the passing moon. Even when briefly shadowed, light never stops — the horizontal slice cuts through so technology reaches everyone."}
+                </p>
+                <div className="pt-2">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--theme-accent)] hover:underline underline-offset-4"
+                  >
+                    <span>
+                      {lang === "id" ? "Mulai diskusi proyekmu" : "Start your project conversation"}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. HOW WE WORK (Fluid Asymmetric Editorial List — Zero Boxy Cards) */}
+        <section className="w-full py-20 sm:py-28 bg-[#F5F6F8] text-neutral-950 border-t border-neutral-200/80">
+          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              <div className="lg:col-span-4 lg:sticky lg:top-28">
+                <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-neutral-500 mb-3">
+                  {lang === "id" ? "CARA KAMI KERJA" : "HOW WE WORK"}
+                </p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.04em] leading-[1.1] text-neutral-950">
+                  {lang === "id"
+                    ? "Simpel, jujur, dan fokus ke hasil yang kepakai."
+                    : "Simple, honest, and focused on what ships."}
+                </h2>
+                <p className="text-sm text-neutral-600 leading-relaxed mt-4 max-w-sm">
+                  {lang === "id"
+                    ? "Tanpa proses berbelit. Empat hal sederhana yang selalu kami pegang di setiap proyek."
+                    : "No bloated process. Four simple principles we stick to on every single build."}
+                </p>
+              </div>
+
+              <div className="lg:col-span-8 divide-y divide-neutral-300/70 border-t border-b border-neutral-300/70">
+                {pillars.map((item) => (
+                  <div
+                    key={item.num}
+                    className="group py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-[88px_1fr] gap-3 sm:gap-6 items-baseline transition-colors"
+                  >
+                    <span
+                      className="text-2xl sm:text-3xl font-mono font-bold tracking-tight tabular-nums transition-transform duration-300 group-hover:translate-x-1"
+                      style={{ color: currentTheme.accentColor }}
+                    >
+                      {item.num}
+                    </span>
+                    <div className="space-y-2">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-neutral-600 leading-relaxed max-w-2xl">
+                        {item.desc[lang]}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <ContactSection lang={lang} whatsappNumber={whatsappNumber} />
       </main>
 
-      {/* Integrated Contact Section */}
-      <ContactSection lang={lang} whatsappNumber={siteSettings.whatsappNumber} />
-
-      {/* Aurora CTA Banner */}
-      <CallToActionSection lang={lang} whatsappNumber={siteSettings.whatsappNumber} />
-
-      {/* Dark Footer */}
       <Footer lang={lang} />
     </div>
   );

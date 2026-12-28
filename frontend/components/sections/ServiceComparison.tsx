@@ -260,7 +260,7 @@ export function ServiceComparison({ lang }: ServiceComparisonProps) {
             <div className="grid grid-cols-12 items-center pl-6 pr-2 pb-4">
               {/* Column 1: Criteria */}
               <div className="col-span-5 pr-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-semibold">
+                <span className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold">
                   {lang === "id" ? "Kriteria Kebutuhan" : "Criteria"}
                 </span>
               </div>

@@ -173,10 +173,10 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
   return (
     <div className="space-y-6">
       {/* HEADER BAR */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-teal-100 p-5 sm:p-6 rounded-2xl shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-neutral-200/90 p-5 sm:p-6 rounded-2xl shadow-xs">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-black uppercase tracking-wider text-teal-700">
+            <span className="font-mono text-[11px] font-black uppercase tracking-wider text-neutral-800">
               OPERASIONAL &amp; PRICING ENGINE
             </span>
           </div>
@@ -192,7 +192,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
           {activeView === "tickets" ? (
             <button
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-md shadow-teal-600/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:opacity-90 text-[var(--theme-accent-text)] font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-md shadow-xs transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
               <span>Buat Tiket Baru</span>
@@ -200,7 +200,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
           ) : (
             <button
               onClick={copyProposal}
-              className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-md shadow-teal-600/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[var(--theme-accent)] hover:opacity-90 text-[var(--theme-accent-text)] font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-md shadow-xs transition-all cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? "Tersalin!" : "Salin Proposal"}</span>
@@ -237,16 +237,16 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
       {activeView === "tickets" && (
         <div className="space-y-4">
           {/* FILTER CONTROLS */}
-          <div className="flex flex-wrap items-center gap-3 bg-white border border-teal-100 p-3.5 rounded-2xl shadow-xs">
+          <div className="flex flex-wrap items-center gap-3 bg-white border border-neutral-200/90 p-3.5 rounded-2xl shadow-xs">
             <div className="flex items-center gap-2 text-zinc-500 text-xs font-mono font-bold">
-              <Filter className="w-3.5 h-3.5 text-teal-600" />
+              <Filter className="w-3.5 h-3.5 text-neutral-700" />
               <span>Filter:</span>
             </div>
 
             <select
               value={filterProject}
               onChange={(e) => setFilterProject(e.target.value)}
-              className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-1.5 text-xs text-zinc-800 font-bold focus:outline-none focus:border-teal-500 cursor-pointer"
+              className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-1.5 text-xs text-zinc-800 font-bold focus:outline-none focus:border-neutral-900 cursor-pointer"
             >
               <option value="all">Semua Proyek ({uniqueProjects.length})</option>
               {uniqueProjects.map((p) => (
@@ -257,7 +257,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-1.5 text-xs text-zinc-800 font-bold focus:outline-none focus:border-teal-500 cursor-pointer"
+              className="bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-1.5 text-xs text-zinc-800 font-bold focus:outline-none focus:border-neutral-900 cursor-pointer"
             >
               <option value="all">Semua Status Task</option>
               <option value="backlog">Backlog</option>
@@ -272,16 +272,16 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
           </div>
 
           {/* TABLE */}
-          <div className="bg-white border border-teal-100 rounded-2xl overflow-hidden shadow-xs">
+          <div className="bg-white border border-neutral-200/90 rounded-2xl overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-teal-50/40 text-zinc-500 text-[10px] font-mono uppercase font-bold">
+                  <tr className="border-b border-zinc-200 bg-neutral-100/70 text-zinc-500 text-[10px] font-mono uppercase font-bold">
                     <th className="py-3 px-4">Tiket &amp; Modul</th>
                     <th className="py-3 px-3">Assignee Dev</th>
                     <th className="py-3 px-3 text-right">Tagih Klien</th>
                     <th className="py-3 px-3 text-right">Fee Dev</th>
-                    <th className="py-3 px-3 text-right text-teal-700">Kas Studio</th>
+                    <th className="py-3 px-3 text-right text-neutral-800">Kas Studio</th>
                     <th className="py-3 px-3 text-center">Status Task</th>
                     <th className="py-3 px-3 text-center">Bayar Klien</th>
                     <th className="py-3 px-3 text-center">Payout Dev</th>
@@ -294,10 +294,10 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     const marginPct = t.clientPrice > 0 ? ((margin / t.clientPrice) * 100).toFixed(0) : "0";
 
                     return (
-                      <tr key={t.id} className="hover:bg-teal-50/20 transition-colors">
+                      <tr key={t.id} className="hover:bg-neutral-50 transition-colors">
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 font-mono font-bold text-[10px] border border-teal-200">
+                            <span className="px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-900 font-mono font-bold text-[10px] border border-neutral-200">
                               {t.id}
                             </span>
                             <span className={`text-[9px] uppercase px-1.5 py-0.2 rounded font-mono font-bold ${
@@ -327,7 +327,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                           {formatIDR(t.devPayout)}
                         </td>
 
-                        <td className="py-3.5 px-3 text-right font-black text-teal-700 font-mono tabular-nums">
+                        <td className="py-3.5 px-3 text-right font-black text-neutral-800 font-mono tabular-nums">
                           <div>{formatIDR(margin)}</div>
                           <div className="text-[9px] text-zinc-400 font-normal">{marginPct}% margin</div>
                         </td>
@@ -338,7 +338,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                             onChange={(e) => updateTicketStatus(t.id, e.target.value as TicketStatus)}
                             className={`text-[10px] font-bold rounded-lg px-2 py-1 border cursor-pointer focus:outline-none ${
                               t.status === "done"
-                                ? "bg-teal-50 border-teal-200 text-teal-800"
+                                ? "bg-neutral-100 border-neutral-200 text-neutral-900"
                                 : t.status === "in_progress"
                                 ? "bg-sky-50 border-sky-200 text-sky-800"
                                 : t.status === "review"
@@ -359,7 +359,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                             onChange={(e) => updateTicketClientPayment(t.id, e.target.value as ClientPaymentStatus)}
                             className={`text-[10px] font-bold rounded-lg px-2 py-1 border cursor-pointer focus:outline-none ${
                               t.clientPaymentStatus === "paid"
-                                ? "bg-teal-50 border-teal-200 text-teal-800"
+                                ? "bg-neutral-100 border-neutral-200 text-neutral-900"
                                 : t.clientPaymentStatus === "dp_50"
                                 ? "bg-sky-50 border-sky-200 text-sky-800"
                                 : "bg-zinc-100 border-zinc-200 text-zinc-500"
@@ -377,7 +377,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                             onChange={(e) => updateTicketPayout(t.id, e.target.value as PayoutStatus)}
                             className={`text-[10px] font-bold rounded-lg px-2 py-1 border cursor-pointer focus:outline-none ${
                               t.payoutStatus === "paid"
-                                ? "bg-teal-50 border-teal-200 text-teal-800"
+                                ? "bg-neutral-100 border-neutral-200 text-neutral-900"
                                 : t.payoutStatus === "ready"
                                 ? "bg-amber-50 border-amber-200 text-amber-800"
                                 : "bg-zinc-100 border-zinc-200 text-zinc-500"
@@ -411,14 +411,14 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
       {/* VIEW 2: ESTIMATOR CALCULATOR */}
       {activeView === "calculator" && (
         <div className="space-y-6">
-          <div className="bg-white border border-teal-100 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 shadow-xs">
+          <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 shadow-xs">
             <div>
               <label className="block text-[10px] font-mono font-bold uppercase text-zinc-500 mb-1">Nama Proyek</label>
               <input
                 type="text"
                 value={calcProjectName}
                 onChange={(e) => setCalcProjectName(e.target.value)}
-                className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-xs text-zinc-900 font-bold focus:outline-none focus:border-teal-500"
+                className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-xs text-zinc-900 font-bold focus:outline-none focus:border-neutral-900"
               />
             </div>
             <div>
@@ -427,31 +427,31 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                 type="text"
                 value={calcClientName}
                 onChange={(e) => setCalcClientName(e.target.value)}
-                className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-xs text-zinc-900 font-bold focus:outline-none focus:border-teal-500"
+                className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-xs text-zinc-900 font-bold focus:outline-none focus:border-neutral-900"
               />
             </div>
-            <div className="p-3.5 rounded-xl bg-teal-50/60 border border-teal-200 flex items-center justify-between">
+            <div className="p-3.5 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-between">
               <div>
-                <div className="text-[10px] uppercase font-mono font-bold text-teal-800">Total Anchor Penawaran</div>
+                <div className="text-[10px] uppercase font-mono font-bold text-neutral-900">Total Anchor Penawaran</div>
                 <div className="text-xl font-black text-zinc-900 font-mono tabular-nums">{formatIDR(calcTotalClient)}</div>
               </div>
               <div className="text-right">
                 <div className="text-[10px] uppercase font-mono font-bold text-zinc-500">Kas Studio</div>
-                <div className="text-xs font-black text-teal-700 font-mono tabular-nums">+{formatIDR(calcMargin)}</div>
+                <div className="text-xs font-black text-neutral-800 font-mono tabular-nums">+{formatIDR(calcMargin)}</div>
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* WORK BREAKDOWN */}
-            <div className="lg:col-span-2 bg-white border border-teal-100 rounded-2xl p-5 space-y-4 shadow-xs">
+            <div className="lg:col-span-2 bg-white border border-neutral-200/90 rounded-2xl p-5 space-y-4 shadow-xs">
               <h3 className="text-sm font-black text-zinc-900 flex items-center gap-2 uppercase">
-                <Layers className="w-4 h-4 text-teal-600" /> Work Breakdown &amp; Story Points
+                <Layers className="w-4 h-4 text-neutral-700" /> Work Breakdown &amp; Story Points
               </h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse font-mono">
                   <thead>
-                    <tr className="border-b border-zinc-200 bg-teal-50/40 text-zinc-500 text-[10px] uppercase font-bold">
+                    <tr className="border-b border-zinc-200 bg-neutral-100/70 text-zinc-500 text-[10px] uppercase font-bold">
                       <th className="py-2.5 px-3">Modul / Fitur</th>
                       <th className="py-2.5 px-2 text-center">Bobot (Pts)</th>
                       <th className="py-2.5 px-2 text-center">Est. Jam</th>
@@ -460,9 +460,9 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                   </thead>
                   <tbody className="divide-y divide-zinc-100">
                     {calcTasks.map((t) => (
-                      <tr key={t.id} className="hover:bg-teal-50/20">
+                      <tr key={t.id} className="hover:bg-neutral-50">
                         <td className="py-2 px-3 text-zinc-900 font-bold">{t.name}</td>
-                        <td className="py-2 px-2 text-center text-teal-700 font-bold tabular-nums">{t.points}</td>
+                        <td className="py-2 px-2 text-center text-neutral-800 font-bold tabular-nums">{t.points}</td>
                         <td className="py-2 px-2 text-center text-zinc-700 tabular-nums">{t.hours}</td>
                         <td className="py-2 px-3 text-right font-black text-zinc-900 tabular-nums">
                           {formatIDR(t.points * calcRatePerPoint)}
@@ -475,9 +475,9 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
             </div>
 
             {/* PARAMETERS */}
-            <div className="bg-white border border-teal-100 rounded-2xl p-5 space-y-5 shadow-xs font-mono text-xs">
+            <div className="bg-white border border-neutral-200/90 rounded-2xl p-5 space-y-5 shadow-xs font-mono text-xs">
               <h3 className="text-sm font-black text-zinc-900 uppercase tracking-wider flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-teal-600" /> Parameter Rate Studio
+                <DollarSign className="w-4 h-4 text-neutral-700" /> Parameter Rate Studio
               </h3>
               <div className="space-y-3">
                 <div>
@@ -487,7 +487,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     step={50000}
                     value={calcRatePerPoint}
                     onChange={(e) => setCalcRatePerPoint(Number(e.target.value))}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-black tabular-nums focus:outline-none focus:border-teal-500"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-black tabular-nums focus:outline-none focus:border-neutral-900"
                   />
                 </div>
                 <div>
@@ -497,13 +497,13 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     step={25000}
                     value={calcDevPayoutPerPoint}
                     onChange={(e) => setCalcDevPayoutPerPoint(Number(e.target.value))}
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-amber-800 font-black tabular-nums focus:outline-none focus:border-teal-500"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 text-amber-800 font-black tabular-nums focus:outline-none focus:border-neutral-900"
                   />
                 </div>
                 <div>
                   <div className="flex justify-between text-[10px] uppercase font-bold text-zinc-600 mb-1">
                     <span>Buffer Scope Creep</span>
-                    <span className="text-teal-700 tabular-nums">{calcBufferPct}%</span>
+                    <span className="text-neutral-800 tabular-nums">{calcBufferPct}%</span>
                   </div>
                   <input
                     type="range"
@@ -512,7 +512,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     step={5}
                     value={calcBufferPct}
                     onChange={(e) => setCalcBufferPct(Number(e.target.value))}
-                    className="w-full accent-teal-600"
+                    className="w-full accent-[var(--theme-accent)]"
                   />
                 </div>
               </div>
@@ -523,12 +523,23 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                   <span className="text-zinc-900 font-black tabular-nums">{formatIDR(calcTotalClient)}</span>
                 </div>
                 <div className="flex justify-between text-amber-800 font-bold">
-                  <span>Alokasi Fee Dev:</span>
+                  <span>Alokasi Fee Dev ({calcTotalClient > 0 ? ((calcTotalDev / calcTotalClient) * 100).toFixed(0) : 0}%):</span>
                   <span className="tabular-nums">-{formatIDR(calcTotalDev)}</span>
                 </div>
-                <div className="flex justify-between text-teal-800 font-black text-sm pt-2 border-t border-zinc-200">
+                <div className="flex justify-between text-neutral-900 font-black text-sm pt-2 border-t border-zinc-200">
                   <span>Net Kas Studio:</span>
                   <span className="tabular-nums">{formatIDR(calcMargin)} ({calcMarginPct.toFixed(0)}%)</span>
+                </div>
+                <div
+                  className={`mt-2 px-3 py-2 rounded-lg text-[11px] font-sans font-semibold border ${
+                    calcTotalClient > 0 && calcTotalDev / calcTotalClient > 0.45
+                      ? "bg-rose-50 text-rose-800 border-rose-200"
+                      : "bg-neutral-950 text-neutral-100 border-neutral-900"
+                  }`}
+                >
+                  {calcTotalClient > 0 && calcTotalDev / calcTotalClient > 0.45
+                    ? "Peringatan SOP-05: Fee Dev melebihi batas sehat 45%. Naikkan harga klien atau kurangi scope."
+                    : `Guardrail SOP-05 Aman (<=45%). Retensi 20% H+14: ${formatIDR(calcTotalDev * 0.2)}`}
                 </div>
               </div>
             </div>
@@ -539,7 +550,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
       {/* MODAL TAMBAH TIKET */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-teal-100 w-full max-w-2xl rounded-3xl p-6 md:p-8 space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl">
+          <div className="bg-white border border-neutral-200/90 w-full max-w-2xl rounded-3xl p-6 md:p-8 space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
               <div>
                 <h3 className="text-lg font-black text-zinc-900">Buat Tiket Baru &amp; Alokasi Margin</h3>
@@ -563,7 +574,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     placeholder="Contoh: PT David Beckham POS"
                     value={projectName}
                     onChange={(e) => setProjectName(e.target.value)}
-                    className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-teal-500 focus:bg-white"
+                    className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-neutral-900 focus:bg-white"
                   />
                 </div>
                 <div>
@@ -573,7 +584,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     placeholder="Contoh: PT David Beckham Abadi"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-teal-500 focus:bg-white"
+                    className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-neutral-900 focus:bg-white"
                   />
                 </div>
               </div>
@@ -586,7 +597,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                   placeholder="Contoh: Integrasi Driver RS232 & Timbangan"
                   value={moduleName}
                   onChange={(e) => setModuleName(e.target.value)}
-                  className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-teal-500 focus:bg-white"
+                  className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-neutral-900 focus:bg-white"
                 />
               </div>
 
@@ -597,7 +608,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                   placeholder="Detail teknis..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none focus:border-teal-500 focus:bg-white"
+                  className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none focus:border-neutral-900 focus:bg-white"
                 />
               </div>
 
@@ -610,7 +621,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     max={20}
                     value={points}
                     onChange={(e) => handlePointsChange(Number(e.target.value))}
-                    className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-mono font-bold focus:outline-none focus:border-teal-500 focus:bg-white"
+                    className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-mono font-bold focus:outline-none focus:border-neutral-900 focus:bg-white"
                   />
                 </div>
                 <div>
@@ -621,7 +632,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                     max={200}
                     value={estHours}
                     onChange={(e) => setEstHours(Number(e.target.value))}
-                    className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-mono font-bold focus:outline-none focus:border-teal-500 focus:bg-white"
+                    className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-mono font-bold focus:outline-none focus:border-neutral-900 focus:bg-white"
                   />
                 </div>
                 <div>
@@ -629,7 +640,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                   <select
                     value={assignedDev}
                     onChange={(e) => handleDevSelect(e.target.value)}
-                    className="w-full bg-[#F4F9F8] border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-teal-500 focus:bg-white cursor-pointer"
+                    className="w-full bg-neutral-50 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-bold focus:outline-none focus:border-neutral-900 focus:bg-white cursor-pointer"
                   >
                     {developers.map((d) => (
                       <option key={d.devName} value={d.devName}>
@@ -641,8 +652,8 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
               </div>
 
               {/* FINANCIAL SPLIT SECTION */}
-              <div className="p-4 rounded-2xl bg-teal-50/50 border border-teal-200 space-y-3 font-mono">
-                <div className="text-teal-950 font-black uppercase text-[11px] flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-neutral-100/50 border border-neutral-200 space-y-3 font-mono">
+                <div className="text-neutral-950 font-black uppercase text-[11px] flex items-center justify-between">
                   <span>Kalkulasi Bagi Margin Studio</span>
                   <span className="tabular-nums">Margin Kas: {formatIDR(clientPrice - devPayout)} ({clientPrice > 0 ? (((clientPrice - devPayout) / clientPrice) * 100).toFixed(0) : 0}%)</span>
                 </div>
@@ -654,7 +665,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                       step={50000}
                       value={clientPrice}
                       onChange={(e) => setClientPrice(Number(e.target.value))}
-                      className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-black tabular-nums focus:outline-none focus:border-teal-500"
+                      className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 font-black tabular-nums focus:outline-none focus:border-neutral-900"
                     />
                   </div>
                   <div>
@@ -664,7 +675,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                       step={50000}
                       value={devPayout}
                       onChange={(e) => setDevPayout(Number(e.target.value))}
-                      className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-amber-800 font-black tabular-nums focus:outline-none focus:border-teal-500"
+                      className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-2 text-amber-800 font-black tabular-nums focus:outline-none focus:border-neutral-900"
                     />
                   </div>
                 </div>
@@ -680,7 +691,7 @@ Hubungi Tim Engineer Gemilang: +62 857-2204-5801`;
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-teal-600 hover:bg-teal-500 text-white font-black rounded-xl uppercase tracking-wider shadow-md shadow-teal-600/20 cursor-pointer"
+                  className="px-5 py-2.5 bg-[var(--theme-accent)] hover:opacity-90 text-[var(--theme-accent-text)] font-black rounded-xl uppercase tracking-wider shadow-md shadow-xs cursor-pointer"
                 >
                   Simpan Tiket
                 </button>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMILANG — 9:16 Launch Motion Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: #11141d;
+      --border: #232838;
+      --text: #eef2f8;
+      --muted: #94a3b8;
+      --accent: #00e1ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+    }
+    body.record-mode {
+      grid-template-columns: 1fr;
+    }
+    body.record-mode .panel { display: none; }
+    body.record-mode .stage { padding: 0; background: #000; }
+    body.record-mode .viewport { border: none; border-radius: 0; height: 100vh; max-height: 100vh; }
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #04060a;
+      position: relative;
+    }
+    .viewport {
+      height: min(86vh, 840px);
+      aspect-ratio: 9 / 16;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: #05070b;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    }
+    .viewport.ratio-16-9 {
+      height: auto;
+      width: min(760px, 94vw);
+      aspect-ratio: 16 / 9;
+    }
+    .bg-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4,6,10,0.45) 0%, rgba(4,6,10,0.65) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .lockup {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+    }
+    .viewport.ratio-16-9 .lockup {
+      flex-direction: row;
+      text-align: left;
+    }
+    .lockup svg {
+      width: 148px;
+      height: 148px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+    .viewport.ratio-16-9 .text-col { align-items: flex-start; }
+    .wm-title {
+      font-family: "Syne", sans-serif;
+      font-size: 40px;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .wm-title .w1 { font-weight: 600; }
+    .wm-title .w2 { font-weight: 400; opacity: 0.8; }
+    .wm-tag {
+      font-family: "Syne", sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: #cbd5e1;
+      margin-top: 10px;
+      white-space: nowrap;
+    }
+    .story-caption {
+      position: absolute;
+      top: 16%;
+      left: 28px;
+      right: 28px;
+      z-index: 3;
+      text-align: center;
+      font-family: "Syne", sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .launch-footer {
+      position: absolute;
+      bottom: 44px;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+    }
+    .exit-record {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(17,20,29,0.75);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.record-mode .exit-record { display: block; }
+    .panel {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    h1 { font-size: 16px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 225, 186, 0.12);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0d12;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button.btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn.primary {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      color: #061310;
+      border-color: var(--accent);
+    }
+    .note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <button class="exit-record" id="exitRecordBtn">Keluar Mode Rekam (ESC) · Spasi = Replay</button>
+
+  <main class="stage">
+    <div class="viewport" id="viewport">
+      <video id="bgVideo" class="bg-media" autoplay loop muted playsinline src="./frontend/public/videos/wave-night.webm"></video>
+      <img id="bgImg" class="bg-media" src="./frontend/public/images/cta-aurora-bg.png" style="display:none;" alt="Backdrop" />
+      <div id="bgScrim" class="bg-scrim"></div>
+      <div class="story-caption" id="storyCaption"></div>
+
+      <div class="lockup" id="lockup">
+        <svg id="animLogo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="anim-g-mask">
+              <rect width="512" height="512" fill="#000000" />
+              <circle id="mMain" cx="256" cy="256" r="230" fill="#FFFFFF" />
+              <circle id="mSmall" cx="152" cy="256" r="104" fill="#000000" />
+              <rect id="mWhiteBar" x="26" y="232" width="460" height="24" fill="#FFFFFF" />
+              <rect id="mBlackBar" x="0" y="256" width="199" height="24" fill="#000000" />
+            </mask>
+          </defs>
+          <circle id="gBody" cx="256" cy="256" r="230" fill="#00E1BA" mask="url(#anim-g-mask)" />
+        </svg>
+
+        <div class="text-col">
+          <div class="wm-title" id="wmTitle"><span class="w1">gemilang</span><span class="w2">.space</span></div>
+          <div class="wm-tag" id="wmTag">Your tech friend</div>
+        </div>
+      </div>
+
+      <div class="launch-footer" id="launchFooter">LAUNCHING SOON · 2026</div>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <div>
+      <h1>9:16 Launch Motion Studio</h1>
+      <p class="sub">Siap rekam untuk Reels / TikTok / Shorts (1080×1920 ratio).</p>
+    </div>
+
+    <div class="group">
+      <div class="group-title">1. Rasio Frame</div>
+      <div class="chips" id="ratioChips">
+        <button class="chip active" data-ratio="9-16">9:16 Reels / TikTok</button>
+        <button class="chip" data-ratio="16-9">16:9 Landscape</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">2. Preset Animasi SVG (6 Gaya)</div>
+      <div class="chips" id="presetChips">
+        <button class="chip active" data-preset="eclipse">1. Eclipse Cinema</button>
+        <button class="chip" data-preset="flare">2. Solar Flare Cut</button>
+        <button class="chip" data-preset="gravity">3. Gravity Orbit</button>
+        <button class="chip" data-preset="morph">4. Elastic Morph</button>
+        <button class="chip" data-preset="shutter">5. Kinetic Shutter</button>
+        <button class="chip" data-preset="minimal">6. Loader Loop</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">3. Latar & Warna Logo</div>
+      <div class="chips" id="bgChips">
+        <button class="chip active" data-type="video" data-src="./frontend/public/videos/wave-night.webm">Wave Night</button>
+        <button class="chip" data-type="image" data-src="./frontend/public/images/cta-aurora-bg.png">Aurora PNG</button>
+        <button class="chip" data-type="solid" data-src="">Hitam Polos</button>
+      </div>
+      <div class="chips" id="colorChips">
+        <button class="chip active" data-color="#00E1BA">Teal #00E1BA</button>
+        <button class="chip" data-color="#FFFFFF">Pure White</button>
+      </div>
+      <input type="text" id="footerInput" value="LAUNCHING SOON · 2026" placeholder="Teks bawah (kosongkan jika tidak perlu)" />
+    </div>
+
+    <div class="group">
+      <div class="group-title">4. Rekam & Playback</div>
+      <div class="chips" id="speedChips">
+        <button class="chip" data-speed="0.7">0.7x Cinematic</button>
+        <button class="chip active" data-speed="1">1.0x Normal</button>
+        <button class="chip" data-speed="1.4">1.4x Snappy</button>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="recordModeBtn">Mode Rekam Bersih (Fullscreen)</button>
+        <button class="btn" id="replayBtn">Replay (Spasi)</button>
+        <button class="btn" id="loopBtn">Loop: ON</button>
+      </div>
+      <p class="note">Di Mode Rekam Bersih, tekan <strong>Spasi</strong> buat replay dari awal, dan <strong>ESC</strong> buat keluar.</p>
+    </div>
+  </aside>
+
+  <script>
+    let currentPreset = "eclipse";
+    let currentSpeed = 1;
+    let isLoop = true;
+    let tl = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function resetElements() {
+      if (tl) tl.kill();
+      gsap.set(["#animLogo", "#gBody", "#mMain", "#mSmall", "#mWhiteBar", "#mBlackBar", "#wmTitle", "#wmTag", "#launchFooter", "#storyCaption"], {
+        clearProps: "all",
+      });
+      gsap.set("#mMain", { attr: { r: 230 } });
+      gsap.set("#mSmall", { attr: { cx: 152, cy: 256, r: 104 } });
+      gsap.set("#mWhiteBar", { attr: { x: 26, width: 460, height: 24 } });
+      gsap.set("#mBlackBar", { attr: { x: 0, width: 199, height: 24 } });
+      gsap.set("#storyCaption", { opacity: 0, y: 8 });
+      el("storyCaption").textContent = "";
+      el("wmTitle").style.display = currentPreset === "minimal" ? "none" : "block";
+      el("wmTag").style.display = currentPreset === "minimal" ? "none" : "block";
+    }
+
+    function playAnimation() {
+      resetElements();
+      tl = gsap.timeline({
+        repeat: isLoop ? -1 : 0,
+        repeatDelay: isLoop ? 1.8 : 0,
+      });
+      tl.timeScale(currentSpeed);
+
+      if (currentPreset === "eclipse") {
+        const cap = el("storyCaption");
+        gsap.set(["#wmTitle", "#wmTag", "#launchFooter"], { opacity: 0, y: 14 });
+        gsap.set("#animLogo", { scale: 0.84, opacity: 0, y: 20, filter: "drop-shadow(0 0 0px rgba(0,225,186,0))" });
+        gsap.set("#mMain", { attr: { r: 230 } });
+        gsap.set("#mSmall", { attr: { cx: 610, cy: 256, r: 104 } });
+        gsap.set("#mWhiteBar", { attr: { x: 26, width: 0 } });
+        gsap.set("#mBlackBar", { attr: { x: 0, width: 0 } });
+
+        // Beat 1: Pure full round Sun — confident expo.out emergence + soft solar glow
+        tl.call(() => { cap.textContent = "Light was meant to shine."; })
+          .to("#animLogo", {
+            scale: 1,
+            opacity: 1,
+            filter: "drop-shadow(0 0 28px rgba(0,225,186,0.35))",
+            duration: 0.95,
+            ease: "expo.out",
+          })
+          .to(cap, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.18)
+          .to(cap, { opacity: 0, y: -8, duration: 0.32, ease: "power2.in" }, "+=0.45")
+
+          // Beat 2: Moon sweeps in with expressive power4.inOut curve (fast sweep -> silky magnetic settle)
+          .call(() => { cap.textContent = "Even in an eclipse."; })
+          .to("#mSmall", { attr: { cx: 152, cy: 256 }, duration: 1.55, ease: "power4.inOut" })
+          .to("#animLogo", { filter: "drop-shadow(0 0 10px rgba(0,225,186,0.12))", duration: 0.9, ease: "power2.inOut" }, "<0.2")
+          .fromTo(cap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, "<0.15")
+          .to(cap, { opacity: 0, y: -8, duration: 0.3, ease: "power2.in" }, "-=0.25")
+
+          // Beat 3: Razor-sharp light beam slices cleanly through the moon + glow flare
+          .call(() => { cap.textContent = "Nothing stops it from reaching everyone."; })
+          .to("#mWhiteBar", { attr: { width: 460 }, duration: 0.62, ease: "expo.out" }, "-=0.18")
+          .to("#mBlackBar", { attr: { width: 199 }, duration: 0.5, ease: "power3.out" }, "-=0.42")
+          .to("#animLogo", { filter: "drop-shadow(0 0 34px rgba(0,225,186,0.45))", duration: 0.45, ease: "power2.out" }, "<")
+          .fromTo(cap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, "<0.08")
+          .to(cap, { opacity: 0, y: -8, duration: 0.35, ease: "power2.in" }, "+=0.7")
+
+          // Beat 4: Crisp upward settle + brand reveal
+          .to("#animLogo", { y: 0, filter: "drop-shadow(0 0 18px rgba(0,225,186,0.2))", duration: 0.65, ease: "power3.out" }, "-=0.15")
+          .to("#wmTitle", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.45")
+          .to("#wmTag", { opacity: 1, y: 0, duration: 0.48, ease: "power2.out" }, "-=0.32")
+          .to("#launchFooter", { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, "-=0.25");
+      } else if (currentPreset === "flare") {
+        const cap = el("storyCaption");
+        gsap.set(["#wmTitle", "#wmTag", "#launchFooter"], { opacity: 0, y: 14 });
+        gsap.set("#animLogo", { rotate: -35, scale: 0.85, opacity: 0 });
+        gsap.set("#mSmall", { attr: { cx: 152, r: 0 } });
+        gsap.set("#mWhiteBar", { attr: { x: 486, width: 0 } });
+        gsap.set("#mBlackBar", { attr: { x: 0, width: 0 } });
+
+        tl.call(() => { cap.textContent = "Light was meant to shine."; })
+          .to("#animLogo", { rotate: 0, scale: 1, opacity: 1, duration: 0.85, ease: "expo.out" })
+          .to(cap, { opacity: 1, y: 0, duration: 0.45 }, "<0.15")
+          .to(cap, { opacity: 0, duration: 0.35 }, "+=0.5")
+          .call(() => { cap.textContent = "Even in an eclipse."; })
+          .to("#mSmall", { attr: { r: 104 }, duration: 0.65, ease: "back.out(1.5)" })
+          .to(cap, { opacity: 1, duration: 0.45 }, "<0.1")
+          .to(cap, { opacity: 0, duration: 0.35 }, "+=0.5")
+          .call(() => { cap.textContent = "Nothing stops it from reaching everyone."; })
+          .to("#mWhiteBar", { attr: { x: 26, width: 460 }, duration: 0.42, ease: "power4.out" })
+          .to("#mBlackBar", { attr: { width: 199 }, duration: 0.35, ease: "power3.out" }, "-=0.2")
+          .to(cap, { opacity: 1, duration: 0.45 }, "<0.1")
+          .to(cap, { opacity: 0, duration: 0.4 }, "+=0.8")
+          .to("#wmTitle", { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" })
+          .to("#wmTag", { opacity: 1, y: 0, duration: 0.45 }, "-=0.3")
+          .to("#launchFooter", { opacity: 1, y: 0, duration: 0.4 }, "-=0.2");
+      } else if (currentPreset === "gravity") {
+        const cap = el("storyCaption");
+        gsap.set(["#wmTitle", "#wmTag", "#launchFooter"], { opacity: 0, y: 16 });
+        gsap.set("#mMain", { attr: { r: 0 } });
+        gsap.set("#mSmall", { attr: { cx: 360, cy: 130, r: 65 } });
+        gsap.set("#mWhiteBar", { attr: { width: 0 } });
+        gsap.set("#mBlackBar", { attr: { width: 0 } });
+
+        tl.call(() => { cap.textContent = "Light was meant to shine."; })
+          .to("#mMain", { attr: { r: 230 }, duration: 0.75, ease: "expo.out" })
+          .to(cap, { opacity: 1, y: 0, duration: 0.45 }, "<0.1")
+          .to(cap, { opacity: 0, duration: 0.35 }, "+=0.45")
+          .call(() => { cap.textContent = "Even in an eclipse."; })
+          .to("#mSmall", { attr: { cx: 256, cy: 320, r: 95 }, duration: 0.65, ease: "power2.inOut" })
+          .to("#mSmall", { attr: { cx: 152, cy: 256, r: 104 }, duration: 0.7, ease: "elastic.out(1, 0.7)" })
+          .to(cap, { opacity: 1, duration: 0.45 }, "-=1.1")
+          .to(cap, { opacity: 0, duration: 0.35 }, "+=0.45")
+          .call(() => { cap.textContent = "Nothing stops it from reaching everyone."; })
+          .to("#mWhiteBar", { attr: { width: 460 }, duration: 0.45, ease: "expo.out" })
+          .to("#mBlackBar", { attr: { width: 199 }, duration: 0.38, ease: "power3.out" }, "-=0.25")
+          .to(cap, { opacity: 1, duration: 0.45 }, "<0.05")
+          .to(cap, { opacity: 0, duration: 0.4 }, "+=0.8")
+          .to("#wmTitle", { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" })
+          .to("#wmTag", { opacity: 1, y: 0, duration: 0.45 }, "-=0.3")
+          .to("#launchFooter", { opacity: 1, y: 0, duration: 0.4 }, "-=0.2");
+      } else if (currentPreset === "morph") {
+        tl.from("#animLogo", { scale: 0.55, opacity: 0, duration: 0.75, ease: "elastic.out(1, 0.6)" })
+          .from("#mSmall", { attr: { cx: 256, r: 0 }, duration: 0.65, ease: "back.out(1.6)" }, "-=0.35")
+          .from(["#mWhiteBar", "#mBlackBar"], { attr: { height: 0 }, duration: 0.38, ease: "power3.out", stagger: 0.1 }, "-=0.25")
+          .from("#wmTitle", { y: 22, opacity: 0, duration: 0.55, ease: "power3.out" }, "-=0.2")
+          .from("#wmTag", { opacity: 0, letterSpacing: "0.42em", duration: 0.55, ease: "power2.out" }, "-=0.3")
+          .from("#launchFooter", { opacity: 0, duration: 0.4 }, "-=0.2");
+      } else if (currentPreset === "shutter") {
+        tl.from("#mMain", { attr: { r: 0 }, duration: 0.38, ease: "power4.out" })
+          .from("#mSmall", { attr: { r: 230 }, duration: 0.48, ease: "expo.inOut" }, "-=0.1")
+          .from("#mWhiteBar", { attr: { x: 486, width: 0 }, duration: 0.35, ease: "power3.out" }, "-=0.15")
+          .from("#mBlackBar", { attr: { width: 0 }, duration: 0.35, ease: "power3.out" }, "-=0.25")
+          .from("#wmTitle", { clipPath: "inset(0 100% 0 0)", duration: 0.55, ease: "power3.inOut" }, "-=0.2")
+          .from("#wmTag", { opacity: 0, duration: 0.35 }, "-=0.2")
+          .from("#launchFooter", { opacity: 0, duration: 0.35 }, "-=0.2");
+      } else {
+        tl.to("#animLogo", { rotate: 360, duration: 1.5, ease: "power2.inOut" })
+          .to("#mSmall", { attr: { cx: 256, r: 70 }, duration: 0.48, ease: "power2.inOut", yoyo: true, repeat: 1 }, 0.25);
+      }
+    }
+
+    document.querySelectorAll("#ratioChips .chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#ratioChips .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        el("viewport").classList.toggle("ratio-16-9", b.dataset.ratio === "16-9");
+      };
+    });
+
+    document.querySelectorAll("#presetChips .chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#presetChips .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        currentPreset = b.dataset.preset;
+        playAnimation();
+      };
+    });
+
+    document.querySelectorAll("#bgChips .chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#bgChips .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const vid = el("bgVideo");
+        const img = el("bgImg");
+        const scrim = el("bgScrim");
+        if (b.dataset.type === "video") {
+          vid.style.display = "block"; img.style.display = "none"; scrim.style.display = "block";
+          vid.play().catch(() => {});
+        } else if (b.dataset.type === "image") {
+          vid.style.display = "none"; img.style.display = "block"; scrim.style.display = "block";
+        } else {
+          vid.style.display = "none"; img.style.display = "none"; scrim.style.display = "none";
+        }
+      };
+    });
+
+    document.querySelectorAll("#colorChips .chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#colorChips .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        el("gBody").setAttribute("fill", b.dataset.color);
+      };
+    });
+
+    document.querySelectorAll("#speedChips .chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#speedChips .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        currentSpeed = +b.dataset.speed;
+        playAnimation();
+      };
+    });
+
+    el("footerInput").oninput = (e) => {
+      el("launchFooter").textContent = e.target.value;
+      el("launchFooter").style.display = e.target.value.trim() ? "block" : "none";
+    };
+
+    el("replayBtn").onclick = playAnimation;
+    el("loopBtn").onclick = () => {
+      isLoop = !isLoop;
+      el("loopBtn").textContent = `Loop: ${isLoop ? "ON" : "OFF"}`;
+      playAnimation();
+    };
+
+    el("recordModeBtn").onclick = () => {
+      document.body.classList.add("record-mode");
+      playAnimation();
+    };
+    el("exitRecordBtn").onclick = () => {
+      document.body.classList.remove("record-mode");
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Escape") document.body.classList.remove("record-mode");
+      if (e.code === "Space" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        playAnimation();
+      }
+    });
+
+    playAnimation();
+  </script>
+</body>
+</html>

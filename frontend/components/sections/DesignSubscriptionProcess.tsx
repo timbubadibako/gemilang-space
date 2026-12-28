@@ -137,7 +137,7 @@ export function DesignSubscriptionProcess({
         <div className="workflow-header flex flex-col md:flex-row md:items-end justify-between gap-6 lg:gap-12">
           {/* Left: Eyebrow + Headline */}
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-[#00E1BA] uppercase">
+            <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-[var(--theme-accent)] uppercase">
               {lang === "id" ? "ALUR PROYEK & EKSEKUSI PRAKTIS" : "PRACTICAL BUSINESS WORKFLOW"}
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] font-bold tracking-[-0.04em] text-white leading-[1.12] mt-3">
@@ -188,7 +188,7 @@ export function DesignSubscriptionProcess({
           <div className="workflow-card relative bg-[#F4F4F6] text-neutral-950 rounded-xl sm:rounded-2xl p-7 sm:p-9 flex flex-col justify-between shadow-xl border border-white/20 overflow-hidden min-h-[520px] transition-transform duration-300 hover:-translate-y-1">
             {/* Top Text */}
             <div>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-neutral-400">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-neutral-600">
                 01
               </span>
               <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-[-0.035em] text-neutral-950 mt-2 mb-2">
@@ -227,7 +227,7 @@ export function DesignSubscriptionProcess({
                   </span>
                   <p className="text-xs text-white/85 mt-1 leading-normal font-medium">
                     {lang === "id"
-                      ? "Website toko mulai 1.5 Jt, kasir POS 3.5 Jt, atau sewa tim bulanan 6.5 Jt."
+                      ? "Website toko mulai 1.5 Jt, kasir POS 3.5 Jt, atau sewa tim bulanan 4 Jt."
                       : "Web stores from 1.5M, POS retail 3.5M, or dedicated squad 6.5M/mo."}
                   </p>
                 </div>
@@ -275,7 +275,7 @@ export function DesignSubscriptionProcess({
           <div className="workflow-card relative bg-[#F4F4F6] text-neutral-950 rounded-xl sm:rounded-2xl p-7 sm:p-9 flex flex-col justify-between shadow-xl border border-white/20 overflow-hidden min-h-[520px] transition-transform duration-300 hover:-translate-y-1">
             {/* Top Text */}
             <div>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-neutral-400">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-neutral-600">
                 02
               </span>
               <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-[-0.035em] text-neutral-950 mt-2 mb-2">
@@ -357,7 +357,7 @@ export function DesignSubscriptionProcess({
 
             {/* Top Text */}
             <div className="relative z-10">
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#00E1BA]">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-[var(--theme-accent)]">
                 03
               </span>
               <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-bold tracking-[-0.035em] text-white mt-2 mb-2">

@@ -103,7 +103,7 @@ export function PromiseSection({ lang }: PromiseSectionProps) {
           <span
             key={`c-${char}-${cIdx}`}
             className={`${className} inline-block will-change-[opacity,filter] ${
-              isHighlight ? "text-[#00E1BA]" : "text-white"
+              isHighlight ? "text-[var(--theme-accent)]" : "text-white"
             }`}
             style={{
               opacity: 0.12,
@@ -124,7 +124,7 @@ export function PromiseSection({ lang }: PromiseSectionProps) {
       className="relative w-full h-[50vh] min-h-[380px] max-h-[620px] bg-[#04060A] text-white flex items-center justify-center px-6 sm:px-8 overflow-hidden z-30 my-8 sm:my-12"
     >
       {/* Subtle ambient glow in center matching Gemilang tosca deep space background */}
-      <div className="absolute w-[450px] h-[260px] bg-[#00E1BA]/10 blur-[130px] rounded-full pointer-events-none -z-0" />
+      <div className="absolute w-[450px] h-[260px] bg-[var(--theme-accent)]/10 blur-[130px] rounded-full pointer-events-none -z-0" />
 
       <div
         ref={containerRef}

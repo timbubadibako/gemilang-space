@@ -45,10 +45,10 @@ export function WhyTeamsChooseUs({ lang }: WhyTeamsChooseUsProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const { cms } = useCMS();
   const bento = cms.bentoStats || {
-    companiesCount: "40+ Perusahaan",
-    companiesLabel: { id: "Mempercayakan infrastruktur ke squad kami.", en: "Trusting their software to our squad." },
-    projectsCount: "150+ Proyek IT",
-    projectsLabel: { id: "Telah sukses dirilis ke produksi.", en: "Successfully deployed to production." },
+    companiesCount: "0 Mitra Bisnis",
+    companiesLabel: { id: "Tercatat di sistem operasional studio.", en: "Recorded in studio operational database." },
+    projectsCount: "0 Proyek Rilis",
+    projectsLabel: { id: "Data terverifikasi aktif di produksi.", en: "Verified active deployments in production." },
   };
 
   // Rotating ticker index (switching every 2.8 seconds smoothly via GSAP)
@@ -153,7 +153,7 @@ export function WhyTeamsChooseUs({ lang }: WhyTeamsChooseUsProps) {
         <div className="why-header flex flex-col md:flex-row md:items-end justify-between gap-5 lg:gap-12">
           {/* Left: Eyebrow + Headline */}
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-neutral-400 uppercase">
+            <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-neutral-600 uppercase">
               {lang === "id" ? "MENGAPA TIM MEMILIH GEMILANG" : "WHY TEAMS CHOOSE GEMILANG"}
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] font-bold tracking-[-0.04em] text-neutral-950 leading-[1.12] mt-2.5">
@@ -215,7 +215,7 @@ export function WhyTeamsChooseUs({ lang }: WhyTeamsChooseUsProps) {
               </div>
 
               <div className="relative z-10">
-                <span className={`text-[11px] font-mono font-semibold ${squadMembers[0].accentColor || "text-[#00E1BA]"} uppercase tracking-wider block mb-1`}>
+                <span className={`text-[11px] font-mono font-semibold ${squadMembers[0].accentColor || "text-[var(--theme-accent)]"} uppercase tracking-wider block mb-1`}>
                   {squadMembers[0].role[lang]}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">

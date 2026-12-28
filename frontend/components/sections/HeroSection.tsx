@@ -8,7 +8,7 @@ import { RotatingSolutionsText } from "@/components/ui/RotatingSolutionsText";
 import { GradientWave } from "@/components/ui/gradient-wave";
 import { useDaytimeTheme } from "@/lib/daytime-context";
 import { useCMS } from "@/lib/cms-context";
-import { Sunrise, Sun, Sunset, Moon } from "lucide-react";
+import { Sunrise, Sun, Sunset, Moon, ShieldCheck, ArrowRight } from "lucide-react";
 
 interface HeroSectionProps {
   content: HeroContent;
@@ -42,6 +42,7 @@ export function HeroSection({
   // Day-time context shared across the entire app
   const { currentTheme } = useDaytimeTheme();
   const { cms } = useCMS();
+  const heroCard = cms.heroCard;
   const teamImg = cms.heroMedia.teamCardImage || "https://framerusercontent.com/images/Q1nGlUmv7vVS6li66XKTFlMrIbk.png?width=1536&height=1536";
   const teamCaption = cms.heroMedia.teamCardCaption || (lang === "id" ? "100% In-House Engineer • Tanpa Subkontrak" : "100% In-House Engineers • No Outsourcing");
 
@@ -53,100 +54,60 @@ export function HeroSection({
 
   return (
     <section className="w-full flex-1 flex flex-col justify-stretch py-2 min-h-0 relative">
-      {/* 
-        Hero Grid Proportions:
-        - Dominant Left White Card: 1fr (takes ~75%-77% width on desktop)
-        - Sleek Right Column: ~310px - 340px (takes ~23%-25% width, reduced visual weight)
-      */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_310px] xl:grid-cols-[1fr_335px] 2xl:grid-cols-[1fr_360px] gap-3.5 lg:gap-4 items-stretch h-full flex-1 min-h-0">
         
         {/* ============================================================== */}
-        {/* LEFT COLUMN: Main Signature Card */}
+        {/* LEFT COLUMN: Light Grey Dot-Matrix Signature Card */}
         {/* ============================================================== */}
         <div
-          className={`rounded-xl sm:rounded-2xl p-7 sm:p-10 lg:p-11 xl:p-12 flex flex-col justify-between shadow-2xl relative overflow-hidden h-full border transition-colors duration-700 group/herocard ${
-            currentTheme.isNight
-              ? "text-white border-white/15 bg-[#080B12]"
-              : "text-neutral-950 border-neutral-300/80 bg-neutral-100"
-          }`}
+          className="rounded-xl sm:rounded-2xl p-7 sm:p-10 lg:p-11 xl:p-12 flex flex-col justify-between shadow-2xl relative overflow-hidden h-full border border-neutral-300/90 bg-[#F1F3F6] text-neutral-950"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle, rgba(15, 23, 42, 0.24) 1.5px, transparent 1.5px), radial-gradient(circle, rgba(15, 23, 42, 0.09) 1px, transparent 1px)",
+            backgroundSize: "96px 96px, 32px 32px",
+            backgroundPosition: "0 0, 16px 16px",
+          }}
         >
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            className="absolute -top-24 -left-24 w-96 h-96 rounded-full blur-[120px] pointer-events-none opacity-20 transition-all duration-700"
-            style={{ backgroundColor: currentTheme.accentColor }}
-          />
-
           {/* Top Section: Eyebrow + Headline with Rotating Solutions + CTA Buttons */}
           <div className="relative z-10">
-            {/* Clean Eyebrow with Theme Adaptive Indicator */}
+            {/* Clean Eyebrow with Solid Theme Dot (No Pulse) */}
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-2 w-2 items-center justify-center">
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                  style={{ backgroundColor: currentTheme.accentColor }}
-                />
-                <span
-                  className="relative inline-flex rounded-full h-1.5 w-1.5 shadow-xs"
-                  style={{ backgroundColor: currentTheme.accentColor }}
-                />
-              </span>
-              <p
-                className={`text-xs sm:text-[12.5px] font-semibold tracking-[0.06em] uppercase font-sans transition-colors duration-500 ${
-                  currentTheme.isNight ? "text-neutral-300" : "text-neutral-600"
-                }`}
-              >
-                {content.eyebrow[lang]}
+              <span
+                className="inline-block rounded-full h-2 w-2 shrink-0"
+                style={{ backgroundColor: currentTheme.accentColor }}
+              />
+              <p className="text-xs sm:text-[12.5px] font-semibold tracking-[0.06em] uppercase font-sans text-neutral-600">
+                {heroCard.eyebrow[lang] || content.eyebrow[lang]}
               </p>
             </div>
 
-            {/* Giant Headline: Interactive Question Structure */}
-            <h1
-              className={`text-3xl sm:text-5xl lg:text-[44px] xl:text-[50px] 2xl:text-[54px] font-bold tracking-[-0.04em] leading-[1.12] mt-3.5 sm:mt-4 mb-6 transition-colors duration-500 ${
-                currentTheme.isNight ? "text-white" : "text-neutral-950"
-              }`}
-            >
-              {lang === "id" ? (
-                <>
-                  Bisnis Anda butuh{" "}
-                  <span className={currentTheme.isNight ? "text-neutral-400 font-normal" : "text-[#8E8E93] font-normal"}>
-                    solusi apa?
-                  </span>{" "}
-                  <br />
-                  <RotatingSolutionsText
-                    words={solutionsId}
-                    effect="slide"
-                    interval={2800}
-                    className={currentTheme.isNight ? "text-white drop-shadow-sm" : "text-[#04060A]"}
-                  />
-                  <br />
-                  <span className={currentTheme.isNight ? "text-neutral-400 font-normal" : "text-[#8E8E93] font-normal"}>
-                    Biar tim engineer kami
-                  </span>{" "}
-                  yang eksekusi.
-                </>
-              ) : (
-                <>
-                  What digital solution{" "}
-                  <span className={currentTheme.isNight ? "text-neutral-400 font-normal" : "text-[#8E8E93] font-normal"}>
-                    do you need?
-                  </span>{" "}
-                  <br />
-                  <RotatingSolutionsText
-                    words={solutionsEn}
-                    effect="slide"
-                    interval={2800}
-                    className={currentTheme.isNight ? "text-white drop-shadow-sm" : "text-[#04060A]"}
-                  />
-                  <br />
-                  <span className={currentTheme.isNight ? "text-neutral-400 font-normal" : "text-[#8E8E93] font-normal"}>
-                    Engineered to scale
-                  </span>{" "}
-                  by our studio squad.
-                </>
-              )}
+            {/* Giant Headline: CMS-Managed */}
+            <h1 className="text-3xl sm:text-5xl lg:text-[44px] xl:text-[50px] 2xl:text-[54px] font-bold tracking-[-0.04em] leading-[1.12] mt-3.5 sm:mt-4 mb-6 text-neutral-950">
+              {heroCard.headlineLead[lang]}{" "}
+              <span className="text-neutral-500 font-medium">
+                {heroCard.headlineLeadMuted[lang]}
+              </span>{" "}
+              <br />
+              <RotatingSolutionsText
+                words={
+                  heroCard.rotatingWords[lang].length > 0
+                    ? heroCard.rotatingWords[lang]
+                    : lang === "id"
+                    ? solutionsId
+                    : solutionsEn
+                }
+                effect="slide"
+                interval={2800}
+                className="text-[#04060A]"
+              />
+              <br />
+              <span className="text-neutral-500 font-medium">
+                {heroCard.headlineTailMuted[lang]}
+              </span>{" "}
+              {heroCard.headlineTailBold[lang]}
             </h1>
 
-            {/* Action Buttons: Solid Primary Pill & Signature Translucent Expand Button */}
+            {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3">
               {onOpenEstimator ? (
                 <Button
@@ -155,7 +116,7 @@ export function HeroSection({
                   onClick={() => onOpenEstimator()}
                   className="rounded-full px-6"
                 >
-                  {content.ctaPrimary[lang]}
+                  {heroCard.ctaPrimary[lang] || content.ctaPrimary[lang]}
                 </Button>
               ) : (
                 <Button
@@ -166,84 +127,57 @@ export function HeroSection({
                   rel="noopener noreferrer"
                   className="rounded-full px-6"
                 >
-                  {content.ctaPrimary[lang]}
+                  {heroCard.ctaPrimary[lang] || content.ctaPrimary[lang]}
                 </Button>
               )}
 
-              {/* Secondary CTA: Pakai versi Translucent Glass (efek expand signature malam) di SEMUA tema */}
-              <Button
-                variant="translucent"
-                size="md"
-                href="#works"
-              >
-                {content.ctaSecondary[lang]}
+              <Button variant="expand" size="md" href="#works">
+                {heroCard.ctaSecondary[lang] || content.ctaSecondary[lang]}
               </Button>
             </div>
           </div>
 
-          {/* Bottom Section: Studio Solutions Narrative + Client Logos + Dribbble Badge */}
-          <div
-            className={`relative z-10 pt-5 mt-5 border-t flex flex-col gap-3.5 transition-colors duration-500 ${
-              currentTheme.isNight ? "border-white/10" : "border-neutral-200/80"
-            }`}
-          >
-            <p
-              className={`text-xs sm:text-[13.5px] leading-relaxed max-w-xl font-normal transition-colors duration-500 ${
-                currentTheme.isNight ? "text-neutral-300" : "text-[#55555D]"
-              }`}
-            >
-              {lang === "id"
-                ? "Gemilang adalah studio rekayasa produk dan desain founder-led. Kami menghadirkan solusi menyeluruh: dari platform SaaS terukur, integrasi AI cerdas terapan, hingga design system berstandar enterprise untuk mempercepat pertumbuhan produk Anda."
-                : "Gemilang is a founder-led engineering and design studio delivering comprehensive digital solutions: from scalable SaaS platforms and applied AI to enterprise-grade design systems built to accelerate product roadmaps and drive growth."}
+          {/* Bottom Section: Narrative + CMS Highlighted Clients + Static Warranty Label */}
+          <div className="relative z-10 pt-5 mt-5 border-t border-neutral-300/80 flex flex-col gap-3.5">
+            <p className="text-xs sm:text-[13.5px] leading-relaxed max-w-xl font-normal text-neutral-600">
+              {heroCard.description[lang]}
             </p>
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-              {/* Client Brand Logos */}
-              <div
-                className={`flex items-center gap-4 sm:gap-6 transition-all ${
-                  currentTheme.isNight
-                    ? "opacity-90 text-white"
-                    : "opacity-80 text-neutral-800"
-                }`}
-              >
-                {/* Fermion Roastery */}
-                <div className="flex items-center gap-1.5 font-bold tracking-tight text-xs sm:text-sm">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--theme-accent)] inline-block" />
-                  <span>Fermion Roastery</span>
-                </div>
-
-                {/* PT David */}
-                <div className="flex items-center gap-1.5 font-bold tracking-tight text-xs sm:text-sm">
-                  <span className="w-2 h-2 rounded-full bg-[var(--theme-accent)] inline-block" />
-                  <span>PT DAVID (Industrial POS)</span>
-                </div>
-
-                {/* Desa Digital */}
-                <div className="flex items-center gap-1 font-bold tracking-tight text-xs sm:text-sm">
-                  <span>Desa Digital</span>
-                </div>
-
-                {/* Lari App */}
-                <div className="flex items-center gap-1 text-xs sm:text-sm font-semibold">
-                  <span className="text-[var(--theme-accent)]">⚡</span>
-                  <span>Lari App</span>
-                </div>
+              {/* Highlighted Clients (CMS-Managed, Clean Typographic Strip) */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-neutral-700">
+                {heroCard.highlightedClients.map((client, idx) => (
+                  <React.Fragment key={`${client}-${idx}`}>
+                    <span className="font-semibold tracking-tight text-xs sm:text-sm text-neutral-800">
+                      {client}
+                    </span>
+                    {idx < heroCard.highlightedClients.length - 1 && (
+                      <span className="text-neutral-300 select-none text-xs">/</span>
+                    )}
+                  </React.Fragment>
+                ))}
               </div>
 
-              {/* Garansi Resmi 30 Hari Bug Free Ribbon */}
-              <div className="bg-[#090D17] text-white px-3.5 py-1.5 rounded-xl shadow-md flex items-center gap-2 border border-[var(--theme-accent)]/30 select-none">
-                <div className="w-6 h-6 rounded-lg bg-[var(--theme-accent)]/15 flex items-center justify-center text-[var(--theme-accent)]">
-                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
+              {/* Garansi Resmi Label (Non-Clickable) */}
+              <div className="bg-[#090D17] text-white px-3.5 py-1.5 rounded-xl shadow-md flex items-center gap-2 border border-white/10 select-none">
+                <div
+                  className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                  style={{
+                    backgroundColor: currentTheme.accentBg,
+                    color: currentTheme.accentColor,
+                  }}
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-[7.5px] font-mono tracking-widest text-[var(--theme-accent)] uppercase leading-none font-bold">
-                    GARANSI RESMI
+                  <span
+                    className="text-[10px] font-mono tracking-wider uppercase leading-none font-bold"
+                    style={{ color: currentTheme.accentColor }}
+                  >
+                    {heroCard.warrantyLabel}
                   </span>
-                  <span className="text-[10px] font-bold tracking-tight text-white mt-0.5">
-                    30-Day Bug Free
+                  <span className="text-xs font-bold tracking-tight text-white mt-0.5">
+                    {heroCard.warrantyTitle}
                   </span>
                 </div>
               </div>

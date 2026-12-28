@@ -38,3 +38,5 @@ next-env.d.ts
 # Tool caches
 .codegraph/
 .rtk/
+
+supabase/.temp/

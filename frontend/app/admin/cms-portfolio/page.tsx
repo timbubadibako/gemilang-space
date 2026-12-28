@@ -3,11 +3,14 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCMS } from "@/lib/cms-context";
+import { HeroCardEditor } from "@/components/admin/HeroCardEditor";
+import { PricingBuilderEditor } from "@/components/admin/PricingBuilderEditor";
+import { ContactConfigEditor } from "@/components/admin/ContactConfigEditor";
 import { getLocalizedText } from "@/data/blog-posts";
 import { 
   Plus, 
   Trash2, 
-  Edit3,
+  Edit3, 
   ExternalLink, 
   Check, 
   X,
@@ -20,12 +23,33 @@ import {
   HelpCircle,
   Layout,
   Sliders,
-  RotateCcw
+  RotateCcw,
+  Cloud
 } from "lucide-react";
+
+export function isValidSafeUrl(url: string): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  const lower = trimmed.toLowerCase();
+  if (
+    lower.startsWith("javascript:") ||
+    lower.startsWith("data:") ||
+    lower.startsWith("vbscript:")
+  ) {
+    return false;
+  }
+  return (
+    lower.startsWith("https://") ||
+    lower.startsWith("http://") ||
+    trimmed.startsWith("/")
+  );
+}
 
 function ControlFrontpageInner() {
   const { 
     cms, 
+    cloudSyncStatus,
+    forceSyncToCloud,
     updateMeta, 
     updateHeroMedia, 
     updateBentoStats, 
@@ -38,10 +62,10 @@ function ControlFrontpageInner() {
     resetToDefault
   } = useCMS();
 
-  type TabType = "hero-team" | "bento-stats" | "works-slider" | "highlighted" | "testimonials" | "faqs" | "blog" | "footer";
+  type TabType = "hero-card" | "pricing-builder" | "contact-config" | "hero-team" | "bento-stats" | "works-slider" | "highlighted" | "testimonials" | "faqs" | "blog" | "footer";
   const searchParams = useSearchParams();
   const router = useRouter();
-  const tabFromUrl = (searchParams.get("tab") as TabType) || "hero-team";
+  const tabFromUrl = (searchParams.get("tab") as TabType) || "hero-card";
   const [activeTab, setActiveTab] = useState<TabType>(tabFromUrl);
   const [savedAlert, setSavedAlert] = useState(false);
 
@@ -160,6 +184,10 @@ function ControlFrontpageInner() {
   const handleSaveSlider = (e: React.FormEvent) => {
     e.preventDefault();
     if (!sliderTitle || !sliderImg) return;
+    if (!isValidSafeUrl(sliderImg)) {
+      alert("URL gambar slider tidak valid atau tidak aman (harus berawalan https://, http://, atau /).");
+      return;
+    }
     if (editingSliderId) {
       updateWorksSlider(
         cms.worksSlider.map((s) =>
@@ -216,6 +244,10 @@ function ControlFrontpageInner() {
   const handleSaveHighlighted = (e: React.FormEvent) => {
     e.preventDefault();
     if (!hlClient || !hlTitleId) return;
+    if (hlImg && !isValidSafeUrl(hlImg)) {
+      alert("URL gambar highlighted work tidak aman (harus berawalan https://, http://, atau /).");
+      return;
+    }
     if (editingHlId) {
       updateHighlightedWorks(
         cms.highlightedWorks.map((h) =>
@@ -281,6 +313,10 @@ function ControlFrontpageInner() {
   const handleSaveTestimonial = (e: React.FormEvent) => {
     e.preventDefault();
     if (!testiBrand || !testiAuthor) return;
+    if (testiAvatar && !isValidSafeUrl(testiAvatar)) {
+      alert("URL avatar testimoni tidak aman (harus berawalan https://, http://, atau /).");
+      return;
+    }
     if (editingTestiId) {
       updateTestimonials(
         cms.testimonials.map((t) =>
@@ -465,12 +501,30 @@ function ControlFrontpageInner() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {cloudSyncStatus === "syncing" && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" /> Sinkron Cloud...
+            </span>
+          )}
+          {cloudSyncStatus === "synced" && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono font-bold">
+              <Check className="w-3.5 h-3.5 text-emerald-600" /> Cloud DB Aktif
+            </span>
+          )}
           {savedAlert && (
             <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 text-xs font-mono font-bold">
               <Check className="w-3.5 h-3.5" /> Disimpan!
             </span>
           )}
+          <button
+            onClick={() => forceSyncToCloud()}
+            className="inline-flex items-center gap-1.5 px-3 py-2 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer"
+            title="Kirim seluruh state CMS ke Supabase Cloud Database"
+          >
+            <Cloud className="w-3.5 h-3.5 text-teal-600" />
+            <span>Sync Cloud</span>
+          </button>
           <button
             onClick={resetToDefault}
             className="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer"
@@ -485,6 +539,9 @@ function ControlFrontpageInner() {
       {/* HORIZONTAL TAB SELECTOR */}
       <div className="flex items-center gap-1.5 border-b border-zinc-200 pb-2 overflow-x-auto select-none sm:hidden">
         {[
+          { key: "hero-card", label: "0. Hero Card & Highlight", icon: Sparkles },
+          { key: "pricing-builder", label: "0b. Pricing Builder", icon: Sliders },
+          { key: "contact-config", label: "0c. Form Kontak", icon: MessageSquare },
           { key: "hero-team", label: "1. Foto Tim Hero", icon: Users },
           { key: "bento-stats", label: "2. Metrik Bento", icon: Sliders },
           { key: "works-slider", label: `3. Marquee (${cms.worksSlider.length})`, icon: ImageIcon },
@@ -512,6 +569,13 @@ function ControlFrontpageInner() {
           );
         })}
       </div>
+
+      {/* ============================================================== */}
+      {/* TAB 0: HERO CARD & HIGHLIGHTED CLIENTS                         */}
+      {/* ============================================================== */}
+      {activeTab === "hero-card" && <HeroCardEditor onSaved={triggerSaved} />}
+      {activeTab === "pricing-builder" && <PricingBuilderEditor onSaved={triggerSaved} />}
+      {activeTab === "contact-config" && <ContactConfigEditor onSaved={triggerSaved} />}
 
       {/* ============================================================== */}
       {/* TAB 1: HERO & TEAM CARD                                        */}

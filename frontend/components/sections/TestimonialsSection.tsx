@@ -29,128 +29,13 @@ interface Testimonial {
   brandColor?: string;
 }
 
-const testimonialsData: Testimonial[] = [
-  {
-    id: "5u",
-    brand: "5U AI",
-    badge: "5U AI RAISES US $3.2M",
-    quote: {
-      id: "Eksekusi arsitektur dan sistem AI yang luar biasa cepat; Gemilang Space menjadi tulang punggung engineering kami sejak tahap awal pendanaan!",
-      en: "Outstanding engineering execution and rapid AI architecture; Gemilang Space was the backbone of our early technical delivery!",
-    },
-    author: "Yagiz Abik",
-    role: "Co-Founder / CEO @ 5U AI",
-    coverImage: "https://framerusercontent.com/images/Q1nGlUmv7vVS6li66XKTFlMrIbk.png?width=1536&height=1536",
-    avatarUrl: "https://framerusercontent.com/images/QBbUeJbAXuYKB99iyxgYpsdqbQ4.png?width=256",
-  },
-  {
-    id: "metamask",
-    brand: "Metamask / Consensys",
-    quote: {
-      id: "Engineer paling produktif dan presisi yang pernah bekerja dengan kami. Output kode sangat bersih, modular, dan selalu siap produksi skala besar. Pengalaman mendalam di Web3 dan sistem terdistribusi.",
-      en: "The most prolific and disciplined engineers I know. Clean, modular code shipped directly to production at scale. Deep mastery of Web3 and distributed systems.",
-    },
-    author: "Michael Lwin",
-    role: "Director of Product @ Metamask",
-    avatarUrl: "https://framerusercontent.com/images/kY64WfLzLSmJd1nZ2Z1o0q.png?width=256",
-    initials: "ML",
-    brandColor: "bg-[#E2761B]",
-  },
-  {
-    id: "uptech",
-    brand: "Uptech",
-    quote: {
-      id: "Bekerja bersama squad Gemilang adalah pengalaman luar biasa. Komunikasi teknis sangat jernih, arsitektur microservices kokoh, dan integrasi API selalu tanpa hambatan. Serah terima kode rapi berstandar enterprise.",
-      en: "Working with the Gemilang squad was a breath of fresh air. Crystal-clear technical communication, rock-solid microservices, and seamless API integrations throughout.",
-    },
-    author: "Oran Almog",
-    role: "Lead Tech Specialist @ Uptech",
-    initials: "O",
-    brandColor: "bg-[#1E65FF]",
-  },
-  {
-    id: "nda",
-    brand: "Under NDA",
-    quote: {
-      id: "Keamanan tingkat perbankan, performa latensi ultra-rendah, dan dedikasi penuh. Squad inti mereka memimpin refactor seluruh arsitektur backend kami dalam hitungan minggu tanpa downtime sama sekali.",
-      en: "Bank-grade security, ultra-low latency, and relentless dedication. Their core squad re-engineered our backend infrastructure in weeks with zero downtime.",
-    },
-    author: "Simon Watson",
-    role: "COO @ Stealth FinTech",
-    initials: "SW",
-  },
-  {
-    id: "mention",
-    brand: "Mention",
-    quote: {
-      id: "Kolaborasi engineering yang luar biasa! Setiap rilis milestone selalu tepat waktu, kode teruji otomatis, dan sistem mampu menahan lonjakan jutaan request real-time.",
-      en: "Exceptional engineering collaboration! Every milestone delivered on time, thoroughly covered by tests, and scaled effortlessly to millions of real-time requests.",
-    },
-    author: "Jeenu Lee",
-    role: "Co-Founder, CEO @ Mention",
-    avatarUrl: "https://framerusercontent.com/images/9KxV0j4U7q91O0wP7e5sR.png?width=256",
-    initials: "JL",
-    brandColor: "bg-[#04060A]",
-  },
-  {
-    id: "scania",
-    brand: "Scania Group",
-    quote: {
-      id: "Kemampuan membedah alur operasional armada yang kompleks menjadi platform perangkat lunak yang andal, intuitif, dan responsif di lapangan sangat mengesankan.",
-      en: "Their capacity to translate intricate fleet operations into high-performance, fault-tolerant enterprise software was second to none.",
-    },
-    author: "Nima Boustanian",
-    role: "Product Manager @ Scania Group",
-    initials: "NB",
-    brandColor: "bg-[#041E42]",
-  },
-  {
-    id: "keom",
-    brand: "KEOM Protocol",
-    quote: {
-      id: "Pemahaman mendalam tentang smart contracts, keamanan konsensus, dan arsitektur data real-time. Performa aplikasi web tanpa lag pada transaksi finansial berkecepatan tinggi.",
-      en: "Deep command of DeFi protocols and real-time event streaming. Delivered an ultra-fast, zero-lag platform under heavy transactional volume.",
-    },
-    author: "Hossam Saraya",
-    role: "CTO @ KEOM Protocol",
-    initials: "HS",
-    brandColor: "bg-[#00E1BA]",
-  },
-  {
-    id: "gizatech",
-    brand: "Gizatech AG",
-    quote: {
-      id: "Partner IT ideal bagi startup AI. Pemahaman mendalam tentang pipeline data, deployment model, dan integrasi cloud yang efisien menghemat waktu riset kami berbulan-bulan.",
-      en: "The ideal IT partner for AI systems. Fast model deployment pipelines and cost-efficient cloud engineering saved us months of R&D runway.",
-    },
-    author: "Jakub Warmuz",
-    role: "AI Engineer @ Gizatech AG",
-    avatarUrl: "https://framerusercontent.com/images/eQIZVxjuyQTy54O1JFMsLsd5380.png?width=256",
-    initials: "JW",
-    brandColor: "bg-[#5B21B6]",
-  },
-  {
-    id: "caddi",
-    brand: "Caddi",
-    quote: {
-      id: "Pengiriman kode berkaliber tinggi secara konsisten dengan alur kerja agile yang sangat efisien. Hasil kerjanya menjadi pondasi utama ekosistem teknologi kami.",
-      en: "Consistent delivery of high-caliber software with a remarkably efficient engineering workflow. A true technical pillar for our product expansion.",
-    },
-    author: "Sujin Kingselin",
-    role: "Founding Engineer @ Caddi",
-    avatarUrl: "https://framerusercontent.com/images/fwFbmWItRkFtw0HyZdhrohpbwM.png?width=256",
-    initials: "SK",
-    brandColor: "bg-[#0D9488]",
-  },
-];
-
 export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
   const { cms } = useCMS();
-  const testimonials = cms.testimonials && cms.testimonials.length > 0 ? cms.testimonials : testimonialsData;
+  const testimonials = cms.testimonials || [];
 
   const checkScrollability = () => {
     if (!scrollRef.current) return;
@@ -240,7 +125,7 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
         <div className="testimonials-header flex flex-col md:flex-row md:items-end justify-between gap-6 lg:gap-12">
           {/* Left: Eyebrow + Headline */}
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-[13px] font-mono font-medium tracking-[0.06em] text-neutral-400 uppercase">
+            <p className="text-xs sm:text-[13px] font-mono font-medium tracking-[0.06em] text-neutral-600 uppercase">
               {lang === "id" ? "100% KEPUASAN KLIEN" : "100% SATISFACTION"}
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[50px] font-bold tracking-[-0.04em] text-neutral-950 leading-[1.12] mt-3">
@@ -265,11 +150,11 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
             <p className="text-neutral-600 text-xs sm:text-[14px] leading-relaxed font-normal">
               {lang === "id" ? (
                 <>
-                  Dari arsitektur backend, aplikasi mobile, hingga integrasi kecerdasan buatan, kami membantu tech leader membangun dan merilis software mission-critical dengan cepat.
+                  Dari sistem kasir toko, e-commerce otomatis, hingga portal layanan publik, kami membantu pemilik bisnis dan institusi membangun sistem yang andal dan siap pakai.
                 </>
               ) : (
                 <>
-                  From cloud architecture and mobile ecosystems to scalable AI pipelines, we empower tech leaders to engineer and deploy mission-critical software—fast.
+                  From retail POS systems and automated e-commerce to civic service portals, we help business owners and teams ship reliable, production-ready software.
                 </>
               )}
             </p>
@@ -332,7 +217,8 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
             ref={scrollRef}
             className="flex items-stretch gap-3 sm:gap-3.5 overflow-x-auto scrollbar-none pb-4 snap-x snap-mandatory scroll-smooth"
           >
-          {testimonials.map((item) => {
+          {testimonials.length > 0 ? (
+            testimonials.map((item) => {
             if (item.coverImage) {
               return (
                 /* Card 1: 5U AI with Square Photo (Compact 4px padding frame) */
@@ -358,8 +244,8 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
                     <div>
                       {/* Brand Header */}
                       <div className="flex items-center gap-2.5 mb-5">
-                        <div className="w-6 h-6 rounded flex items-center justify-center font-black text-xs text-neutral-950 tracking-tighter">
-                          5U
+                        <div className={`w-6 h-6 rounded flex items-center justify-center font-bold text-xs ${item.brandColor || "bg-neutral-950 text-white"} tracking-tight`}>
+                          {item.brand.slice(0, 2).toUpperCase()}
                         </div>
                         <span className="font-bold text-sm sm:text-base text-neutral-950 tracking-tight">
                           {item.brand}
@@ -374,7 +260,7 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
                       {/* Badge */}
                       {item.badge && (
                         <div className="mt-4">
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[10.5px] font-mono font-bold bg-[#00E1BA]/15 text-[#008B7A]">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-[10.5px] font-mono font-bold bg-[var(--theme-accent)]/15 text-[#008B7A]">
                             {item.badge}
                           </span>
                         </div>
@@ -396,7 +282,7 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
                         </div>
                       ) : (
                         <div className="w-9 h-9 rounded-full bg-neutral-200 text-neutral-800 flex items-center justify-center font-bold text-xs shrink-0">
-                          {item.initials}
+                          {item.initials || item.author.slice(0, 2).toUpperCase()}
                         </div>
                       )}
                       <div className="truncate">
@@ -413,7 +299,7 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
               );
             }
 
-            /* Standard Cards 2-9: Pure White Box, No Border, 12px Rounded Corners */
+            /* Standard Cards: Pure White Box, No Border, 12px Rounded Corners */
             return (
               <div
                 key={item.id}
@@ -424,16 +310,8 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
                   <div className="flex items-center gap-2.5 mb-5">
                     {item.id === "nda" ? (
                       <EyeOff className="w-5 h-5 text-neutral-400 shrink-0" />
-                    ) : item.id === "metamask" ? (
-                      <div className="w-6 h-6 rounded-md bg-[#F6851B] flex items-center justify-center text-white text-[11px] font-black shrink-0">
-                        🦊
-                      </div>
-                    ) : item.id === "uptech" ? (
-                      <div className="w-6 h-6 rounded-md bg-[#1E65FF] flex items-center justify-center text-white text-xs font-black shrink-0">
-                        U
-                      </div>
                     ) : (
-                      <div className="w-6 h-6 rounded-md bg-neutral-950 text-white flex items-center justify-center font-bold text-[10px] shrink-0">
+                      <div className={`w-6 h-6 rounded-md ${item.brandColor || "bg-neutral-950"} text-white flex items-center justify-center font-bold text-[10px] shrink-0`}>
                         {item.brand.slice(0, 2).toUpperCase()}
                       </div>
                     )}
@@ -446,6 +324,15 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
                   <p className="text-[13px] sm:text-[14px] text-neutral-800 leading-relaxed font-normal">
                     {item.quote[lang]}
                   </p>
+
+                  {/* Badge */}
+                  {item.badge && (
+                    <div className="mt-4">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-neutral-100 text-neutral-600">
+                        {item.badge}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Author Info */}
@@ -461,13 +348,9 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
                         unoptimized
                       />
                     </div>
-                  ) : item.id === "uptech" ? (
-                    <div className="w-9 h-9 rounded-full bg-[#C2410C] text-white flex items-center justify-center font-bold text-xs shrink-0">
-                      O
-                    </div>
                   ) : (
                     <div className="w-9 h-9 rounded-full bg-neutral-200 text-neutral-800 flex items-center justify-center font-bold text-xs shrink-0">
-                      {item.initials || item.author.slice(0, 2)}
+                      {item.initials || item.author.slice(0, 2).toUpperCase()}
                     </div>
                   )}
                   <div className="truncate">
@@ -481,7 +364,23 @@ export function TestimonialsSection({ lang }: TestimonialsSectionProps) {
                 </div>
               </div>
             );
-          })}
+          })
+        ) : (
+          /* Template Card Kosong */
+          <div className="w-full min-h-[220px] rounded-2xl bg-white border border-neutral-200/80 p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/60 flex items-center justify-center text-teal-700 font-mono font-bold text-xs mb-3">
+              ULASAN
+            </div>
+            <h3 className="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight">
+              {lang === "id" ? "Ulasan Klien Sedang Dikurasi" : "Client Reviews Under Curation"}
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-500 max-w-md mt-1.5 leading-relaxed">
+              {lang === "id"
+                ? "Testimoni resmi dari mitra dan founder akan ditampilkan di sini setelah proses kurasi rilis selesai via CMS."
+                : "Official client testimonials will appear here once approved and published via the CMS."}
+            </p>
+          </div>
+        )}
         </div>
 
       </div>

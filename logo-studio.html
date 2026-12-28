@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo SVG Studio — Interactive Builder</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #13161f;
+      --border: #242938;
+      --text: #eef1f7;
+      --muted: #8b93a7;
+      --accent: #00e1ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+    }
+    @media (max-width: 900px) {
+      body { grid-template-columns: 1fr; }
+    }
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 16px;
+      background: radial-gradient(circle at 50% 40%, #151925 0%, #0b0d12 70%);
+    }
+    .canvas-box {
+      position: relative;
+      width: min(520px, 90vw);
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      user-select: none;
+      touch-action: none;
+    }
+    svg#logoSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .draggable { cursor: grab; }
+    .draggable:active { cursor: grabbing; }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .panel {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255,255,255,0.015);
+    }
+    .group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .row label { color: var(--muted); }
+    .row span.val { font-family: ui-monospace, monospace; font-size: 11px; color: var(--text); }
+    input[type="range"] {
+      grid-column: 1 / -1;
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .toggles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,225,186,0.1);
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    button.btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button.btn:hover { background: #23293a; }
+    button.btn.primary {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      color: #061310;
+      border-color: var(--accent);
+    }
+    button.btn.primary:hover { filter: brightness(1.06); }
+    textarea#promptOut {
+      width: 100%;
+      min-height: 110px;
+      background: #0b0d12;
+      color: #cfd6e6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <div class="canvas-box">
+      <svg id="logoSvg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="mainCircleClip">
+            <circle id="clipCircle" cx="256" cy="256" r="140" />
+          </clipPath>
+        </defs>
+
+        <!-- Background -->
+        <rect id="bgRect" width="512" height="512" fill="#000000" />
+
+        <!-- Main White Circle -->
+        <circle id="mainCircle" class="draggable" data-target="main" cx="256" cy="256" r="140" fill="#FFFFFF" />
+
+        <!-- Clipped inner elements so lines stay cleanly inside main circle -->
+        <g clip-path="url(#mainCircleClip)">
+          <!-- Small Black Circle -->
+          <circle id="smallCircle" class="draggable" data-target="small" cx="193" cy="256" r="63" fill="#000000" />
+
+          <!-- White Horizontal Cut Line (left / across small circle) -->
+          <rect id="whiteLine" class="draggable" data-target="whiteLine" x="116" y="246" width="140" height="12" fill="#FFFFFF" />
+
+          <!-- Black Horizontal Line (right side from center to edge) -->
+          <rect id="blackLine" class="draggable" data-target="blackLine" x="256" y="258" width="140" height="12" fill="#000000" />
+        </g>
+
+        <!-- Helper Guides (excluded from export) -->
+        <g id="guidesLayer" pointer-events="none">
+          <line x1="256" y1="0" x2="256" y2="512" stroke="#00e1ba" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1" />
+          <line x1="0" y1="256" x2="512" y2="256" stroke="#00e1ba" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1" />
+          <circle cx="256" cy="256" r="3" fill="#00e1ba" />
+        </g>
+      </svg>
+    </div>
+    <p class="hint">Drag langsung elemen di canvas (lingkaran putih, lingkaran hitam, garis putih, garis hitam) atau atur slider di kanan.</p>
+  </div>
+
+  <aside class="panel">
+    <div>
+      <h1>Logo SVG Studio</h1>
+      <p class="sub">Geser komponen, export SVG/PNG, atau salin prompt presisi.</p>
+    </div>
+
+    <div class="toggles">
+      <button id="toggleGuides" class="chip active">Center Guides: ON</button>
+      <button id="snapRightBtn" class="chip">Snap Sisi Kanan ke Center</button>
+      <button id="resetBtn" class="chip">Reset Default</button>
+    </div>
+
+    <!-- Main Circle -->
+    <div class="group">
+      <div class="group-title">1. Lingkaran Utama (Putih)</div>
+      <div class="row">
+        <label>Radius (r)</label><span class="val" id="vMainR">140px</span>
+        <input type="range" id="mainR" min="60" max="230" value="140" />
+      </div>
+    </div>
+
+    <!-- Small Circle -->
+    <div class="group">
+      <div class="group-title">2. Lingkaran Kecil (Hitam)</div>
+      <div class="row">
+        <label>Proporsi (% dari Utama)</label><span class="val" id="vSmallPct">45%</span>
+        <input type="range" id="smallPct" min="20" max="80" value="45" />
+      </div>
+      <div class="row">
+        <label>Posisi X (cx)</label><span class="val" id="vSmallX">193</span>
+        <input type="range" id="smallX" min="80" max="432" value="193" />
+      </div>
+      <div class="row">
+        <label>Posisi Y (cy)</label><span class="val" id="vSmallY">256</span>
+        <input type="range" id="smallY" min="80" max="432" value="256" />
+      </div>
+    </div>
+
+    <!-- White Line -->
+    <div class="group">
+      <div class="group-title">3. Garis Putih (Irisan Kiri)</div>
+      <div class="row">
+        <label>Posisi Y</label><span class="val" id="vWhiteY">246</span>
+        <input type="range" id="whiteY" min="150" max="360" value="246" />
+      </div>
+      <div class="row">
+        <label>Ketebalan (Height)</label><span class="val" id="vWhiteH">12px</span>
+        <input type="range" id="whiteH" min="2" max="40" value="12" />
+      </div>
+    </div>
+
+    <!-- Black Line -->
+    <div class="group">
+      <div class="group-title">4. Garis Hitam (Horizontal)</div>
+      <div class="row">
+        <label>Posisi Y</label><span class="val" id="vBlackY">256</span>
+        <input type="range" id="blackY" min="150" max="360" value="256" />
+      </div>
+      <div class="row">
+        <label>Ketebalan (Height)</label><span class="val" id="vBlackH">24px</span>
+        <input type="range" id="blackH" min="2" max="48" value="24" />
+      </div>
+      <div class="row">
+        <label>Mulai X (Kiri → Kanan)</label><span class="val" id="vBlackX">26</span>
+        <input type="range" id="blackX" min="0" max="480" value="26" />
+      </div>
+      <div class="row">
+        <label>Panjang (Width)</label><span class="val" id="vBlackW">480px</span>
+        <input type="range" id="blackW" min="20" max="512" value="480" />
+      </div>
+    </div>
+
+    <!-- Prompt Output -->
+    <div class="group">
+      <div class="group-title">Prompt Component (Auto-Sync)</div>
+      <textarea id="promptOut" readonly></textarea>
+      <div class="actions">
+        <button id="copyPromptBtn" class="btn primary">Salin Prompt Component</button>
+        <button id="exportSvgBtn" class="btn">Download SVG</button>
+        <button id="exportPngBtn" class="btn">Download PNG</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const state = {
+      mainCx: 256,
+      mainCy: 256,
+      mainR: 230,
+      smallPct: 50,
+      smallCx: 196,
+      smallCy: 256,
+      whiteY: 232,
+      whiteH: 24,
+      blackX: 26,
+      blackY: 256,
+      blackW: 480,
+      blackH: 24,
+      showGuides: true,
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function smallR() {
+      return Math.round((state.mainR * state.smallPct) / 100);
+    }
+
+    function render() {
+      const rS = smallR();
+
+      el("mainCircle").setAttribute("cx", state.mainCx);
+      el("mainCircle").setAttribute("cy", state.mainCy);
+      el("mainCircle").setAttribute("r", state.mainR);
+
+      el("clipCircle").setAttribute("cx", state.mainCx);
+      el("clipCircle").setAttribute("cy", state.mainCy);
+      el("clipCircle").setAttribute("r", state.mainR);
+
+      el("smallCircle").setAttribute("cx", state.smallCx);
+      el("smallCircle").setAttribute("cy", state.smallCy);
+      el("smallCircle").setAttribute("r", rS);
+
+      el("whiteLine").setAttribute("x", state.mainCx - state.mainR);
+      el("whiteLine").setAttribute("y", state.whiteY);
+      el("whiteLine").setAttribute("width", state.mainR * 2);
+      el("whiteLine").setAttribute("height", state.whiteH);
+
+      el("blackLine").setAttribute("x", state.blackX);
+      el("blackLine").setAttribute("y", state.blackY);
+      el("blackLine").setAttribute("width", state.blackW);
+      el("blackLine").setAttribute("height", state.blackH);
+
+      el("guidesLayer").style.display = state.showGuides ? "block" : "none";
+
+      // Sync labels & sliders
+      el("mainR").value = state.mainR; el("vMainR").textContent = `${state.mainR}px`;
+      el("smallPct").value = state.smallPct; el("vSmallPct").textContent = `${state.smallPct}% (r=${rS}px)`;
+      el("smallX").value = state.smallCx; el("vSmallX").textContent = `${state.smallCx} (right=${state.smallCx + rS})`;
+      el("smallY").value = state.smallCy; el("vSmallY").textContent = state.smallCy;
+      el("whiteY").value = state.whiteY; el("vWhiteY").textContent = state.whiteY;
+      el("whiteH").value = state.whiteH; el("vWhiteH").textContent = `${state.whiteH}px`;
+      el("blackX").value = state.blackX; el("vBlackX").textContent = state.blackX;
+      el("blackW").value = state.blackW; el("vBlackW").textContent = `${state.blackW}px`;
+      el("blackY").value = state.blackY; el("vBlackY").textContent = state.blackY;
+      el("blackH").value = state.blackH; el("vBlackH").textContent = `${state.blackH}px`;
+
+      // Update Prompt Component
+      const rightEdgeDiff = state.smallCx + rS - state.mainCx;
+      el("promptOut").value =
+`Fix SVG logo (viewBox 0 0 512 512, bg #000000):
+- Lingkaran Utama (#FFFFFF): cx=${state.mainCx}, cy=${state.mainCy}, r=${state.mainR}
+- Lingkaran Kecil (#000000): proporsi=${state.smallPct}% (r=${rS}), cx=${state.smallCx}, cy=${state.smallCy} (sisi kanan offset ${rightEdgeDiff >= 0 ? "+" : ""}${rightEdgeDiff}px dari center)
+- Garis Putih Horizontal: y=${state.whiteY}, height=${state.whiteH}px (clip dalam lingkaran utama)
+- Garis Hitam Horizontal: x=${state.blackX}, width=${state.blackW}px, y=${state.blackY}, height=${state.blackH}px`;
+    }
+
+    // Slider bindings
+    el("mainR").oninput = (e) => { state.mainR = +e.target.value; render(); };
+    el("smallPct").oninput = (e) => { state.smallPct = +e.target.value; render(); };
+    el("smallX").oninput = (e) => { state.smallCx = +e.target.value; render(); };
+    el("smallY").oninput = (e) => { state.smallCy = +e.target.value; render(); };
+    el("whiteY").oninput = (e) => { state.whiteY = +e.target.value; render(); };
+    el("whiteH").oninput = (e) => { state.whiteH = +e.target.value; render(); };
+    el("blackX").oninput = (e) => { state.blackX = +e.target.value; render(); };
+    el("blackW").oninput = (e) => { state.blackW = +e.target.value; render(); };
+    el("blackY").oninput = (e) => { state.blackY = +e.target.value; render(); };
+    el("blackH").oninput = (e) => { state.blackH = +e.target.value; render(); };
+
+    el("toggleGuides").onclick = () => {
+      state.showGuides = !state.showGuides;
+      el("toggleGuides").classList.toggle("active", state.showGuides);
+      el("toggleGuides").textContent = `Center Guides: ${state.showGuides ? "ON" : "OFF"}`;
+      render();
+    };
+
+    el("snapRightBtn").onclick = () => {
+      state.smallCx = state.mainCx - smallR();
+      state.smallCy = state.mainCy;
+      state.blackX = state.mainCx;
+      render();
+    };
+
+    el("resetBtn").onclick = () => {
+      Object.assign(state, {
+        mainCx: 256, mainCy: 256, mainR: 140,
+        smallPct: 45, smallCx: 193, smallCy: 256,
+        whiteY: 246, whiteH: 12,
+        blackX: 256, blackY: 258, blackH: 12,
+      });
+      render();
+    };
+
+    // Drag & Drop on SVG
+    const svg = el("logoSvg");
+    let dragging = null;
+    let startPt = { x: 0, y: 0 };
+    let startState = {};
+
+    function getSvgPoint(evt) {
+      const rect = svg.getBoundingClientRect();
+      return {
+        x: ((evt.clientX - rect.left) / rect.width) * 512,
+        y: ((evt.clientY - rect.top) / rect.height) * 512,
+      };
+    }
+
+    svg.addEventListener("pointerdown", (e) => {
+      const target = e.target.getAttribute("data-target");
+      if (!target) return;
+      dragging = target;
+      startPt = getSvgPoint(e);
+      startState = { ...state };
+      svg.setPointerCapture(e.pointerId);
+    });
+
+    svg.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const pt = getSvgPoint(e);
+      const dx = Math.round(pt.x - startPt.x);
+      const dy = Math.round(pt.y - startPt.y);
+
+      if (dragging === "small") {
+        state.smallCx = Math.max(80, Math.min(432, startState.smallCx + dx));
+        state.smallCy = Math.max(80, Math.min(432, startState.smallCy + dy));
+      } else if (dragging === "whiteLine") {
+        state.whiteY = Math.max(150, Math.min(360, startState.whiteY + dy));
+      } else if (dragging === "blackLine") {
+        state.blackX = Math.max(0, Math.min(480, startState.blackX + dx));
+        state.blackY = Math.max(150, Math.min(360, startState.blackY + dy));
+      }
+      render();
+    });
+
+    svg.addEventListener("pointerup", () => { dragging = null; });
+
+    // Clean SVG string (without guides)
+    function buildCleanSvg() {
+      const rS = smallR();
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="mainCircleClip">
+      <circle cx="${state.mainCx}" cy="${state.mainCy}" r="${state.mainR}" />
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#000000" />
+  <circle cx="${state.mainCx}" cy="${state.mainCy}" r="${state.mainR}" fill="#FFFFFF" />
+  <g clip-path="url(#mainCircleClip)">
+    <circle cx="${state.smallCx}" cy="${state.smallCy}" r="${rS}" fill="#000000" />
+    <rect x="${state.mainCx - state.mainR}" y="${state.whiteY}" width="${state.mainR * 2}" height="${state.whiteH}" fill="#FFFFFF" />
+    <rect x="${state.blackX}" y="${state.blackY}" width="${state.blackW}" height="${state.blackH}" fill="#000000" />
+  </g>
+</svg>`;
+    }
+
+    el("copyPromptBtn").onclick = async () => {
+      await navigator.clipboard.writeText(el("promptOut").value);
+      el("copyPromptBtn").textContent = "Tersalin!";
+      setTimeout(() => { el("copyPromptBtn").textContent = "Salin Prompt Component"; }, 1800);
+    };
+
+    el("exportSvgBtn").onclick = () => {
+      const blob = new Blob([buildCleanSvg()], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "logo-gemilang.svg";
+      a.click();
+    };
+
+    el("exportPngBtn").onclick = () => {
+      const img = new Image();
+      const svgBlob = new Blob([buildCleanSvg()], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1024;
+        canvas.height = 1024;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 1024, 1024);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "logo-gemilang.png";
+        a.click();
+      };
+      img.src = url;
+    };
+
+    render();
+  </script>
+</body>
+</html>

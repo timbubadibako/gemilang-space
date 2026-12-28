@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, ArrowRight, MessageCircle } from "lucide-react";
+import { Plus, ArrowRight, MessageCircle, ShieldCheck } from "lucide-react";
 import { useCMS } from "@/lib/cms-context";
 
 interface FAQSectionProps {
@@ -37,8 +37,8 @@ const faqData: FAQItem[] = [
   },
   {
     question: {
-      id: "Apa itu Dedicated IT Partner Rp 6.500.000 / bulan?",
-      en: "What is the IDR 6.5M/mo Dedicated IT Partner model?",
+      id: "Apa itu Tim Remote Developer Bulanan Rp 4.000.000 / bulan?",
+      en: "What is the IDR 4M/mo Dedicated Tech Squad model?",
     },
     answer: {
       id: "Ini adalah solusi sewa tim engineer profesional bulanan. Anda memiliki tim IT sendiri tanpa beban rekrutmen kantor, gaji bulanan puluhan juta, atau THR. Anda bebas mengajukan permintaan fitur baru, otomasi WhatsApp, integrasi AI, perbaikan sistem, dan maintenance server 24/7. Fleksibel: bisa jeda (pause) atau stop kapan saja.",
@@ -61,8 +61,8 @@ const faqData: FAQItem[] = [
       en: "Is there a warranty if bugs appear post-launch?",
     },
     answer: {
-      id: "Setiap proyek Gemilang Space dilindungi Garansi Resmi 30 Hari Bug-Free. Jika ada kendala teknis atau error yang tidak sesuai spesifikasi awal, tim kami akan memperbaikinya secara prioritas tanpa biaya tambahan.",
-      en: "Every project includes a 30-Day Bug-Free Warranty. Any technical discrepancies from initial specs are resolved promptly at zero additional cost.",
+      id: "Ya, setiap proyek Gemilang Space dilindungi Garansi Resmi 30 Hari Bug-Free penuh sejak tanggal serah terima & live deploy.\n\nCakupan garansi gratis 100% meliputi:\n1. Perbaikan bug fungsi dan alur sistem yang tidak sesuai spesifikasi awal.\n2. Penanganan broken links, kegagalan request database, atau kendala payment gateway.\n3. Koreksi glitch tampilan visual pada ponsel, tablet, dan desktop.\n4. Bantuan troubleshooting konfigurasi domain & cloud hosting.\n\nPenanganan prioritas: Laporan bug diproses maksimal dalam 1x24 jam kerja tanpa biaya tambahan apapun.",
+      en: "Yes, every project includes an official 30-Day Bug-Free Warranty starting from live deployment and formal handover.\n\n100% Free Coverage includes:\n1. Functional fixes for any logic discrepancy from initial specifications.\n2. Resolution of broken links, database errors, or payment gateway issues.\n3. Visual layout glitch corrections across mobile, tablet, and desktop viewports.\n4. Troubleshooting support for cloud server and domain configuration.\n\nPriority response: Bug reports are addressed within 1x24 business hours at zero extra charge.",
     },
   },
   {
@@ -107,80 +107,63 @@ export function FAQSection({
           {/* ============================================================ */}
           {/* LEFT COLUMN: Header at Top & Contact Box at Bottom Corner    */}
           {/* ============================================================ */}
-          <div className="lg:col-span-4 self-stretch flex flex-col justify-between">
-            {/* Top Area: Title, Description, and Main FAQ Button */}
+          <div className="lg:col-span-4 self-stretch flex flex-col justify-between gap-8">
+            {/* Top Area: Title, Friendly Copy, and Primary Button */}
             <div className="flex flex-col gap-6">
               <div>
-                <p className="text-xs sm:text-[13px] font-mono font-medium tracking-[0.06em] text-neutral-400 uppercase">
+                <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.12em] text-neutral-500 uppercase">
                   FAQ
                 </p>
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.04em] text-neutral-950 leading-[1.14] mt-3">
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.04em] text-neutral-950 leading-[1.12] mt-3">
                   {lang === "id" ? (
                     <>
-                      Pertanyaan Yang
+                      Yang sering
                       <br />
-                      Sering Diajukan
+                      ditanyain
                     </>
                   ) : (
                     <>
-                      Frequently Asked
+                      Common
                       <br />
                       Questions
                     </>
                   )}
                 </h2>
-                <p className="text-neutral-600 text-xs sm:text-[13.5px] leading-relaxed mt-4 max-w-sm">
+                <p className="text-neutral-600 text-sm leading-relaxed mt-4 max-w-sm">
                   {lang === "id"
-                    ? "Segala hal yang perlu Anda ketahui mengenai paket sistem digital Gemilang Space: biaya transparan, garansi bug-free, hingga alur kerjasama."
-                    : "Everything you need to know about Gemilang Space packages: transparent pricing, bug-free warranty, and collaboration workflow."}
+                    ? "Masih bingung soal biaya, alur kerja, atau garansi? Cek jawaban singkatnya di sini, atau langsung ngobrol santai sama kami."
+                    : "Wondering about pricing, workflow, or warranty? Browse quick answers here, or just drop us a message."}
                 </p>
               </div>
 
-              {/* Main FAQ Pill Button */}
               <div className="pt-1">
                 <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-[#EAEAEF] hover:bg-neutral-200/90 rounded-full p-1.5 pl-2 pr-5 transition-all text-xs sm:text-[13px] font-semibold text-neutral-950 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 bg-[var(--theme-accent)] text-[var(--theme-accent-text)] hover:brightness-105 rounded-full px-6 h-11 transition-all text-sm font-semibold shadow-sm cursor-pointer"
                 >
-                  <div className="w-8 h-8 rounded-full bg-black text-[#00E1BA] flex items-center justify-center shrink-0">
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                  <span>{lang === "id" ? "Tanya Langsung ke Tim" : "Direct WhatsApp"}</span>
+                  <span>{lang === "id" ? "Ngobrol Langsung" : "Chat With Us"}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
-            {/* Bottom Corner Contact Card */}
-            <div className="mt-10 lg:mt-0 p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs flex flex-col gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#00E1BA]/15 text-[#008B7A] flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-5 h-5" />
+            {/* Single Clean 30-Day Bug-Free Warranty Card */}
+            <div className="p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-xs flex flex-col gap-2.5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[var(--theme-accent)]/15 text-neutral-900 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
                 </div>
-                <div>
-                  <h4 className="text-xs sm:text-sm font-bold text-neutral-950">
-                    {lang === "id" ? "Punya Kebutuhan Spesifik?" : "Have a Custom Scope?"}
-                  </h4>
-                  <p className="text-[11px] text-neutral-500">
-                    {lang === "id" ? "Respon WhatsApp < 15 menit" : "WhatsApp reply < 15 mins"}
-                  </p>
-                </div>
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-900">
+                  {lang === "id" ? "Garansi Resmi 30 Hari" : "30-Day Official Warranty"}
+                </span>
               </div>
               <p className="text-xs text-neutral-600 leading-relaxed">
                 {lang === "id"
-                  ? "Ceritakan alur bisnis Anda. Kami bantu pilihkan solusi teknologi paling hemat dan efektif."
-                  : "Tell us about your operations. We'll suggest the most cost-effective architecture."}
+                  ? "Tenang aja, kalau ada bug atau tampilan meleset dalam 30 hari setelah rilis, langsung kami beresin gratis tanpa biaya tambahan."
+                  : "Zero risk. Any bug or layout glitch within 30 days after launch is fixed fast at zero extra cost."}
               </p>
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-neutral-950 hover:text-[#008B7A] transition-colors inline-flex items-center gap-1.5 pt-1"
-              >
-                <span>{lang === "id" ? "Chat Mas Seeva di WA" : "Chat on WhatsApp"}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
 
@@ -202,10 +185,16 @@ export function FAQSection({
                     <span className="text-base sm:text-lg lg:text-[19px] font-bold text-neutral-950 group-hover:text-neutral-700 transition-colors pr-6">
                       {item.question[lang]}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-neutral-200/70 flex items-center justify-center shrink-0 text-neutral-800 transition-transform">
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                        isOpen
+                          ? "bg-[var(--theme-accent)] text-[var(--theme-accent-text)]"
+                          : "bg-neutral-200/70 text-neutral-800 group-hover:bg-neutral-300/70"
+                      }`}
+                    >
                       <Plus
                         className={`w-4 h-4 transition-transform duration-300 ${
-                          isOpen ? "rotate-45 text-[#008B7A]" : ""
+                          isOpen ? "rotate-45" : ""
                         }`}
                       />
                     </div>
@@ -219,7 +208,7 @@ export function FAQSection({
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 font-normal max-w-2xl">
+                      <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 font-normal max-w-2xl whitespace-pre-line">
                         {item.answer[lang]}
                       </p>
                     </div>

@@ -23,86 +23,82 @@ export interface DayTimeTheme {
 export const DAYTIME_THEMES: Record<string, DayTimeTheme> = {
   morning: {
     id: "morning",
-    name: "Morning (Fajar Lembut)",
-    nameId: "Pagi",
+    name: "Solar Dawn (Fajar Surya)",
+    nameId: "Fajar Surya",
     hourRange: "05:00 - 10:59",
-    // Biru Muda Neon (Electric Sky Cyan)
-    accentColor: "#00E5FF",
-    accentHover: "#38EFFF",
+    // Emas Surya Hangat (Solar Gold)
+    accentColor: "#F59E0B",
+    accentHover: "#FBBF24",
     accentText: "#04060A",
-    accentGlow: "rgba(0, 229, 255, 0.35)",
-    accentBorder: "rgba(0, 229, 255, 0.4)",
-    accentBg: "rgba(0, 229, 255, 0.12)",
-    // Cyan Wave Palette
-    waveColors: ["#021B24", "#053B47", "#008B9E", "#00E5FF", "#70F3FF", "#036473"],
-    // Original cloudscape settings
-    colorBottom: "#3B82F6", // Fresh morning royal-blue horizon
-    colorMid: "#FDE68A",    // Soft warm golden-amber sunlight beam
-    colorTop: "#FFFFFF",    // Pure clean white cloud puffs
-    speed: 0.65,
-    isNight: false,
+    accentGlow: "rgba(245, 158, 11, 0.32)",
+    accentBorder: "rgba(245, 158, 11, 0.4)",
+    accentBg: "rgba(245, 158, 11, 0.12)",
+    // Deep Space + Solar Gold Corona Wave
+    waveColors: ["#05070C", "#16120B", "#52370A", "#B45309", "#F59E0B", "#FDE68A"],
+    colorBottom: "#080B14",
+    colorMid: "#78350F",
+    colorTop: "#FDE68A",
+    speed: 0.55,
+    isNight: true,
   },
   noon: {
     id: "noon",
-    name: "Noon (Siang Terik)",
-    nameId: "Siang",
+    name: "Starlight (Cahaya Bintang)",
+    nameId: "Cahaya Bintang",
     hourRange: "11:00 - 15:59",
-    // Biru Neon (Electric Cobalt Blue)
-    accentColor: "#2E51FF",
-    accentHover: "#5271FF",
-    accentText: "#FFFFFF",
-    accentGlow: "rgba(46, 81, 255, 0.4)",
-    accentBorder: "rgba(46, 81, 255, 0.45)",
-    accentBg: "rgba(46, 81, 255, 0.15)",
-    // Electric Blue Wave Palette
-    waveColors: ["#030B24", "#0C1D54", "#1B3BBB", "#2E51FF", "#7892FF", "#11267D"],
-    // Original cloudscape settings
-    colorBottom: "#0284C7", // Deep vivid cerulean sky
-    colorMid: "#7DD3FC",    // Crystal blue sky tint
-    colorTop: "#FFFFFF",    // Pure white cumulus cloud highlight
-    speed: 0.7,
-    isNight: false,
+    // Perak Bintang (Lunar Silver / Starlight)
+    accentColor: "#E2E8F0",
+    accentHover: "#FFFFFF",
+    accentText: "#04060A",
+    accentGlow: "rgba(226, 232, 240, 0.28)",
+    accentBorder: "rgba(226, 232, 240, 0.38)",
+    accentBg: "rgba(226, 232, 240, 0.12)",
+    // Interstellar Slate + Starlight Wave
+    waveColors: ["#04060A", "#0F172A", "#1E293B", "#475569", "#94A3B8", "#E2E8F0"],
+    colorBottom: "#04060A",
+    colorMid: "#1E293B",
+    colorTop: "#E2E8F0",
+    speed: 0.5,
+    isNight: true,
   },
   afternoon: {
     id: "afternoon",
-    name: "Golden Sunset (Sore)",
-    nameId: "Sore",
+    name: "Eclipse Corona (Korona Gerhana)",
+    nameId: "Korona Gerhana",
     hourRange: "16:00 - 18:59",
-    // Ungu Neon (Electric Neon Violet / Purple)
-    accentColor: "#A855F7",
-    accentHover: "#C084FC",
-    accentText: "#FFFFFF",
-    accentGlow: "rgba(168, 85, 247, 0.38)",
-    accentBorder: "rgba(168, 85, 247, 0.45)",
-    accentBg: "rgba(168, 85, 247, 0.15)",
-    // Neon Violet Wave Palette
-    waveColors: ["#140520", "#300D4C", "#6B21A8", "#A855F7", "#D8B4FE", "#4C1478"],
-    // Original cloudscape settings
-    colorBottom: "#0F1E3D", // Biru senja gelap elegan (Dark twilight navy)
-    colorMid: "#EA580C",    // Awan oranye senja pekat (Sunset crimson orange)
-    colorTop: "#FB923C",    // Puncak awan oranye terang bersinar (Glowing warm amber)
-    speed: 0.6,
-    isNight: false,
+    // Jingga Korona Gerhana (Eclipse Copper)
+    accentColor: "#FB923C",
+    accentHover: "#FDBA74",
+    accentText: "#04060A",
+    accentGlow: "rgba(251, 146, 60, 0.34)",
+    accentBorder: "rgba(251, 146, 60, 0.42)",
+    accentBg: "rgba(251, 146, 60, 0.13)",
+    // Obsidian Void + Solar Eclipse Corona Wave
+    waveColors: ["#05060A", "#1C0D07", "#6B240C", "#C2410C", "#FB923C", "#FED7AA"],
+    colorBottom: "#05070E",
+    colorMid: "#9A3412",
+    colorTop: "#FDBA74",
+    speed: 0.5,
+    isNight: true,
   },
   night: {
     id: "night",
-    name: "Night (Malam Bertabur Bintang)",
-    nameId: "Malam",
+    name: "Deep Aurora (Aurora Semesta)",
+    nameId: "Aurora Semesta",
     hourRange: "19:00 - 04:59",
-    // Hijau Tosca Neon (Signature Cyber Tosca Gemilang)
+    // Signature Aurora Emerald Gemilang
     accentColor: "#00E1BA",
-    accentHover: "#00F2C8",
+    accentHover: "#2DD4BF",
     accentText: "#04060A",
     accentGlow: "rgba(0, 225, 186, 0.3)",
     accentBorder: "rgba(0, 225, 186, 0.38)",
     accentBg: "rgba(0, 225, 186, 0.12)",
-    // Original Cyber Tosca Wave Palette
-    waveColors: ["#041218", "#082F2F", "#008B7A", "#00E1BA", "#4DF5D4", "#026D60"],
-    // Original cloudscape settings
-    colorBottom: "#030712", // Deep midnight void
-    colorMid: "#1E1B4B",    // Deep velvety sapphire indigo
-    colorTop: "#6366F1",    // Luminous cosmic neon-indigo cloud highlights
-    speed: 0.45,
+    // Interstellar Void + Aurora Teal Wave
+    waveColors: ["#03070B", "#062022", "#0B4F4A", "#008B7A", "#00E1BA", "#99F6E4"],
+    colorBottom: "#03060A",
+    colorMid: "#0B3B3A",
+    colorTop: "#5EEAD4",
+    speed: 0.42,
     isNight: true,
   },
 };

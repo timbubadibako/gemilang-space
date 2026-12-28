@@ -42,7 +42,7 @@ export default function ServiceDetailPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-neutral-900 selection:bg-[#00E1BA] selection:text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FFFFFF] text-neutral-900 selection:bg-[var(--theme-accent)] selection:text-[var(--theme-accent-text)] flex flex-col font-sans">
       {/* Light-Themed Navbar */}
       <Navbar
         navItems={navItems}
@@ -58,35 +58,27 @@ export default function ServiceDetailPage() {
         {/* ==================================================================== */}
         <section className="w-full pt-8 sm:pt-12 pb-16 sm:pb-20">
           <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
-            {/* Giant Silver/Noise Card */}
-            <div className="relative rounded-3xl bg-gradient-to-br from-[#ECECED] via-[#E2E2E6] to-[#D4D4DA] border border-neutral-300/80 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-xs">
-              {/* Subtle stipple background */}
-              <div className="absolute inset-0 bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:20px_20px] opacity-[0.03] pointer-events-none" />
-
-              {/* Engineering Studio Badge on Top-Right */}
-              <div className="hidden sm:flex absolute top-8 right-8 lg:top-12 lg:right-12 flex-col items-center bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-sm border border-neutral-200/80 text-center select-none w-40">
-                <div className="text-[9px] font-mono font-bold tracking-widest text-neutral-500 uppercase mb-1.5">
-                  ENGINEERING STUDIO
-                </div>
-                <div className="font-sans font-bold text-base text-neutral-950">
-                  Gemilang Space
-                </div>
-                <div className="mt-1 bg-neutral-950 text-white text-[9px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full font-bold">
-                  DIRECT ACCESS
-                </div>
-              </div>
-
+            {/* Clean Light Grey Editorial Card (Unified with Root Hero) */}
+            <div
+              className="relative rounded-3xl bg-[#F1F3F6] border border-neutral-200/90 p-8 sm:p-12 lg:p-16 overflow-hidden shadow-xs"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(15,23,42,0.16) 1.5px, transparent 1.5px), radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px)",
+                backgroundSize: "96px 96px, 32px 32px",
+                backgroundPosition: "0 0, 16px 16px",
+              }}
+            >
               {/* Hero Content */}
               <div className="relative z-10 max-w-2xl">
-                <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-neutral-500 mb-4">
+                <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-4">
                   {service.eyebrow}
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold text-neutral-950 tracking-tight leading-[1.1] mb-6">
+                <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-neutral-950 tracking-tight leading-[1.1] mb-6">
                   {service.title[lang]}
                 </h1>
 
-                <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-normal mb-8 max-w-xl">
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-normal mb-8 max-w-xl">
                   {service.description[lang]}
                 </p>
 
@@ -94,19 +86,17 @@ export default function ServiceDetailPage() {
                 <div className="flex flex-wrap items-center gap-3.5">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2.5 bg-neutral-950 hover:bg-black text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition-all duration-200 shadow-sm active:scale-95 group"
+                    className="inline-flex items-center gap-2.5 bg-[var(--theme-accent)] hover:opacity-90 text-[var(--theme-accent-text)] text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition-all duration-200 shadow-sm active:scale-95 group"
                   >
-                    <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
-                      <ArrowRight className="w-3 h-3 text-white group-hover:translate-x-0.5 transition-transform" />
-                    </div>
-                    <span>{lang === "id" ? "Mulai Proyek" : "Start a Project"}</span>
+                    <span>{lang === "id" ? "Ngobrol Soal Proyek Ini" : "Discuss This Service"}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
 
                   <Link
                     href="/works"
-                    className="inline-flex items-center justify-center bg-white/80 hover:bg-white text-neutral-900 border border-neutral-300 text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition-all duration-200 shadow-2xs"
+                    className="inline-flex items-center justify-center bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-200 text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full transition-all duration-200 shadow-2xs"
                   >
-                    {lang === "id" ? "Lihat Portofolio" : "Works Portfolio"}
+                    {lang === "id" ? "Lihat Portofolio" : "View Portfolio"}
                   </Link>
                 </div>
               </div>
@@ -233,7 +223,7 @@ export default function ServiceDetailPage() {
         <section className="w-full py-16 sm:py-24 bg-white border-t border-neutral-200/80">
           <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
             <div className="max-w-2xl mb-12 sm:mb-14">
-              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-[#00E1BA] mb-2.5">
+              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-[var(--theme-accent)] mb-2.5">
                 {service.bestFitEyebrow}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-950 tracking-tight leading-[1.15]">
@@ -277,7 +267,7 @@ export default function ServiceDetailPage() {
         <section className="w-full py-16 sm:py-24 bg-[#0A0B0E] text-white">
           <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
             <div className="max-w-2xl mb-12 sm:mb-16">
-              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-[#00E1BA] mb-2.5">
+              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-[var(--theme-accent)] mb-2.5">
                 {service.whyMattersEyebrow}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight leading-[1.15]">
@@ -307,7 +297,7 @@ export default function ServiceDetailPage() {
 
                   {/* Right: Outcome */}
                   <div className="md:col-span-6 space-y-2 pl-0 md:pl-2">
-                    <div className="text-[11px] font-mono font-bold tracking-widest text-[#00E1BA] uppercase">
+                    <div className="text-[11px] font-mono font-bold tracking-widest text-[var(--theme-accent)] uppercase">
                       OUTCOME
                     </div>
                     <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed font-normal">
@@ -372,7 +362,7 @@ export default function ServiceDetailPage() {
         <section className="w-full py-16 sm:py-24 bg-[#F8F9FA] border-t border-neutral-200/80">
           <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
             <div className="max-w-2xl mb-10 sm:mb-12">
-              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-[#00E1BA] mb-2.5">
+              <div className="text-xs font-mono font-semibold uppercase tracking-[0.25em] text-[var(--theme-accent)] mb-2.5">
                 {service.whatYouGetEyebrow}
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-neutral-950 tracking-tight leading-[1.15]">
@@ -387,7 +377,7 @@ export default function ServiceDetailPage() {
                   key={idx}
                   className="flex items-center gap-2.5 px-4 py-3.5 rounded-xl bg-white border border-neutral-200/80 shadow-2xs text-xs sm:text-[13px] font-medium text-neutral-800"
                 >
-                  <Check className="w-4 h-4 text-[#00E1BA] shrink-0 stroke-[2.5]" />
+                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0 stroke-[2.5]" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -526,10 +516,10 @@ export default function ServiceDetailPage() {
                 </Link>
               </div>
 
-              {/* Card 2: Dedicated Squad with Cosmic Gradient */}
-              <div className="rounded-3xl bg-gradient-to-br from-[#12131A] via-[#1B1D36] to-[#0A2E6E] text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-md">
+              {/* Card 2: Dedicated Squad */}
+              <div className="rounded-3xl bg-[#0C0F14] border border-white/10 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-md">
                 <div className="relative z-10">
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#7999FF] font-bold mb-3">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[var(--theme-accent)] font-bold mb-3">
                     DEDICATED SQUAD IT
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
@@ -543,19 +533,19 @@ export default function ServiceDetailPage() {
 
                   <ul className="space-y-3 text-xs sm:text-sm text-neutral-200 font-medium mb-10">
                     <li className="flex items-center gap-2.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00E1BA]" />
-                      <span>Mulai Rp 6.500.000 / bulan</span>
+                      <div className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]" />
+                      <span>Mulai Rp 4.000.000 / bulan</span>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00E1BA]" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]" />
                       <span>Fleksibel, bisa jeda (pause) kapan saja</span>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00E1BA]" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]" />
                       <span>Akses langsung WhatsApp ke Lead Engineer</span>
                     </li>
                     <li className="flex items-center gap-2.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00E1BA]" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[var(--theme-accent)]" />
                       <span>Dukungan Web, Mobile, POS, & Otomasi</span>
                     </li>
                   </ul>
@@ -563,10 +553,10 @@ export default function ServiceDetailPage() {
 
                 <Link
                   href="/contact"
-                  className="relative z-10 inline-flex items-center gap-2.5 bg-white hover:bg-neutral-100 text-neutral-950 text-xs sm:text-sm font-semibold px-7 py-4 rounded-full transition-all duration-200 self-start group shadow-sm active:scale-95"
+                  className="relative z-10 inline-flex items-center gap-2.5 bg-[var(--theme-accent)] hover:opacity-90 text-[var(--theme-accent-text)] text-xs sm:text-sm font-semibold px-7 py-4 rounded-full transition-all duration-200 self-start group shadow-sm active:scale-95"
                 >
-                  <div className="w-5 h-5 rounded-full bg-neutral-900/10 flex items-center justify-center">
-                    <ArrowRight className="w-3 h-3 text-neutral-950 group-hover:translate-x-0.5 transition-transform" />
+                  <div className="w-5 h-5 rounded-full bg-black/15 flex items-center justify-center">
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                   <span>{lang === "id" ? "Ambil Slot Squad IT" : "Secure IT Squad Slot"}</span>
                 </Link>

@@ -119,7 +119,7 @@ const projects: ProjectPanelData[] = [
 export function HighlightedWorks({ lang, whatsappNumber }: HighlightedWorksProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { cms } = useCMS();
-  const displayProjects = cms.highlightedWorks && cms.highlightedWorks.length > 0 ? cms.highlightedWorks : projects;
+  const displayProjects = cms.highlightedWorks || [];
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -174,7 +174,7 @@ export function HighlightedWorks({ lang, whatsappNumber }: HighlightedWorksProps
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8 pt-20 sm:pt-28 pb-16 sm:pb-24 text-center">
         <div className="max-w-3xl mx-auto flex flex-col items-center justify-center">
           {/* Eyebrow */}
-          <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-neutral-400 uppercase">
+          <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-neutral-600 uppercase">
             {lang === "id" ? "KARYA KAMI" : "WORKS"}
           </p>
 
@@ -219,98 +219,122 @@ export function HighlightedWorks({ lang, whatsappNumber }: HighlightedWorksProps
       {/* 2. 100VH STACKING PARALLAX PANELS (Zigzag alternating layout) */}
       {/* ============================================================== */}
       <div className="relative w-full">
-        {displayProjects.map((proj, idx) => {
-          const isEven = idx % 2 === 0;
+        {displayProjects.length > 0 ? (
+          displayProjects.map((proj, idx) => {
+            const isEven = idx % 2 === 0;
 
-          return (
-            <div
-              key={proj.id}
-              className="parallax-project-panel sticky top-0 w-full h-screen min-h-[640px] flex items-center justify-center overflow-hidden border-t border-neutral-300/80 shadow-[0_-30px_70px_rgba(0,0,0,0.12)] will-change-transform"
-              style={{
-                backgroundColor: proj.bgColor,
-                zIndex: idx + 1,
-              }}
-            >
-              <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-10 sm:py-16 flex items-center h-full">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center w-full">
-                  
-                  {/* Text Column: Left on even (0, 2, 4), Right on odd (1, 3) */}
-                  <div
-                    className={`lg:col-span-5 flex flex-col justify-between space-y-6 ${
-                      isEven ? "lg:order-1" : "lg:order-2"
-                    }`}
-                  >
-                    <div>
-                      {/* Client Name + Category Pill */}
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-xs font-mono font-bold tracking-wider text-neutral-800 uppercase">
-                          {proj.client}
-                        </span>
-                        <span className="text-[10px] font-mono font-semibold tracking-wide bg-neutral-100 text-neutral-500 px-2.5 py-1 rounded-full uppercase">
-                          {proj.category}
-                        </span>
+            return (
+              <div
+                key={proj.id}
+                className="parallax-project-panel sticky top-0 w-full h-screen min-h-[640px] flex items-center justify-center overflow-hidden border-t border-neutral-300/80 shadow-[0_-30px_70px_rgba(0,0,0,0.12)] will-change-transform"
+                style={{
+                  backgroundColor: proj.bgColor,
+                  zIndex: idx + 1,
+                }}
+              >
+                <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-10 sm:py-16 flex items-center h-full">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center w-full">
+                    
+                    {/* Text Column: Left on even (0, 2, 4), Right on odd (1, 3) */}
+                    <div
+                      className={`lg:col-span-5 flex flex-col justify-between space-y-6 ${
+                        isEven ? "lg:order-1" : "lg:order-2"
+                      }`}
+                    >
+                      <div>
+                        {/* Client Name + Category Pill */}
+                        <div className="flex items-center gap-2.5">
+                          <span className="text-xs font-mono font-bold tracking-wider text-neutral-800 uppercase">
+                            {proj.client}
+                          </span>
+                          <span className="text-[10px] font-mono font-semibold tracking-wide bg-neutral-100 text-neutral-700 px-2.5 py-1 rounded-full uppercase">
+                            {proj.category}
+                          </span>
+                        </div>
+
+                        {/* Headline */}
+                        <h3 className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.035em] text-neutral-950 leading-[1.14] mt-3.5 sm:mt-4 mb-4">
+                          {proj.title[lang]}
+                        </h3>
+
+                        {/* Impact / Funding Pill Badge */}
+                        <div className="inline-block bg-[var(--theme-accent)]/15 text-[#005B50] border border-[var(--theme-accent)]/30 font-bold text-xs sm:text-[13px] px-3.5 py-1.5 rounded-full font-mono">
+                          {proj.badge[lang]}
+                        </div>
                       </div>
 
-                      {/* Headline */}
-                      <h3 className="text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.035em] text-neutral-950 leading-[1.14] mt-3.5 sm:mt-4 mb-4">
-                        {proj.title[lang]}
-                      </h3>
-
-                      {/* Impact / Funding Pill Badge */}
-                      <div className="inline-block bg-[#00E1BA]/15 text-[#007D6D] border border-[#00E1BA]/30 font-bold text-xs sm:text-[13px] px-3.5 py-1.5 rounded-full font-mono">
-                        {proj.badge[lang]}
-                      </div>
-                    </div>
-
-                    {/* View Case Action Button */}
-                    <div className="pt-2">
-                      <Button
-                        variant="expand"
-                        size="md"
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {viewCaseLabel}
-                      </Button>
-                    </div>
-
-                    {/* Tags Pill Row at bottom */}
-                    <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
-                      {proj.tags.map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="text-[10px] sm:text-[11px] font-mono font-semibold text-neutral-600 bg-neutral-100/90 hover:bg-neutral-200/90 px-3 py-1 rounded-full transition-colors select-none"
+                      {/* View Case Action Button */}
+                      <div className="pt-2">
+                        <Button
+                          variant="expand"
+                          size="md"
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                         >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                          {viewCaseLabel}
+                        </Button>
+                      </div>
 
-                  {/* Image Column: Right on even (0, 2, 4), Left on odd (1, 3) */}
-                  <div
-                    className={`lg:col-span-7 relative w-full aspect-[16/10] max-h-[540px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#0A0D14] border border-neutral-200/90 shadow-2xl group ${
-                      isEven ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <div className="parallax-panel-image absolute inset-0 w-full h-full">
-                      <Image
-                        src={proj.imageUrl}
-                        alt={proj.title[lang]}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 850px"
-                        className="object-cover object-center group-hover:scale-102 transition-transform duration-700"
-                        unoptimized
-                      />
+                      {/* Tags Pill Row at bottom */}
+                      <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
+                        {proj.tags.map((tag, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="text-[10px] sm:text-[11px] font-mono font-semibold text-neutral-600 bg-neutral-100/90 hover:bg-neutral-200/90 px-3 py-1 rounded-full transition-colors select-none"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
+                    {/* Image Column: Right on even (0, 2, 4), Left on odd (1, 3) */}
+                    <div
+                      className={`lg:col-span-7 relative w-full aspect-[16/10] max-h-[540px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#0A0D14] border border-neutral-200/90 shadow-2xl group ${
+                        isEven ? "lg:order-2" : "lg:order-1"
+                      }`}
+                    >
+                      <div className="parallax-panel-image absolute inset-0 w-full h-full">
+                        <Image
+                          src={proj.imageUrl}
+                          alt={proj.title[lang]}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 850px"
+                          className="object-cover object-center group-hover:scale-102 transition-transform duration-700"
+                          unoptimized
+                        />
+                      </div>
+                    </div>
+
+                  </div>
                 </div>
               </div>
+            );
+          })
+        ) : (
+          /* Template card kosong saat belum ada data di CMS */
+          <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-16">
+            <div className="w-full min-h-[360px] rounded-3xl bg-white border border-neutral-200/90 p-8 sm:p-12 flex flex-col items-center justify-center text-center shadow-xs">
+              <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200/80 flex items-center justify-center text-teal-700 font-mono font-bold text-xs mb-4">
+                CMS
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight">
+                {lang === "id" ? "Studi Kasus Sedang Disiapkan" : "Case Studies In Preparation"}
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-500 max-w-md mt-2 leading-relaxed">
+                {lang === "id"
+                  ? "Daftar studi kasus proyek dapat diinput dan dipublikasikan langsung melalui panel pengelola CMS."
+                  : "Featured case studies will be published directly through the admin CMS."}
+              </p>
+              <div className="mt-6">
+                <Button variant="expand" size="md" href="/#works">
+                  {lang === "id" ? "Jelajahi Karya Berjalan" : "Browse Running Works"}
+                </Button>
+              </div>
             </div>
-          );
-        })}
+          </div>
+        )}
       </div>
     </section>
   );

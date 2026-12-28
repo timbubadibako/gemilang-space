@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMILANG SPACE — Business Card Studio (Reference Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #13161f;
+      --border: #242938;
+      --text: #eef1f7;
+      --muted: #94a3b8;
+      --accent: #00e1ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+    }
+    @media (max-width: 1024px) {
+      body { grid-template-columns: 1fr; }
+    }
+    .stage {
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,0.06), transparent 45%),
+        linear-gradient(145deg, #1b1e26 0%, #0e1015 100%);
+    }
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+    }
+    .card-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .biz-card {
+      width: min(500px, 92vw);
+      aspect-ratio: 90 / 55;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: -18px 22px 0 rgba(0, 0, 0, 0.72), 0 28px 60px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease;
+    }
+    .biz-card:hover { transform: translateY(-3px); }
+    .biz-card svg { width: 100%; height: 100%; display: block; }
+    .panel {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    h1 { font-size: 16px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; color: var(--muted); }
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0d12;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 225, 186, 0.12);
+    }
+    .swatches { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .swatch.active { border-color: #ffffff; transform: scale(1.08); }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .row label { color: var(--muted); }
+    .row span { font-family: ui-monospace, monospace; font-size: 12px; }
+    input[type="range"] {
+      grid-column: 1 / -1;
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button.btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn.primary {
+      background: var(--accent);
+      color: #061310;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="cards-stack">
+      <div class="card-col">
+        <span class="card-label">Sisi Depan (Front · 90×55mm)</span>
+        <div class="biz-card">
+          <svg id="frontSvg" viewBox="0 0 900 550" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <div class="card-col">
+        <span class="card-label">Sisi Belakang (Back · 90×55mm)</span>
+        <div class="biz-card">
+          <svg id="backSvg" viewBox="0 0 900 550" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <div>
+      <h1>Kartu Nama Studio</h1>
+      <p class="sub">Referensi bold accent front + dark back + geser px & ikon.</p>
+    </div>
+
+    <!-- Warna Aksen -->
+    <div class="group">
+      <div class="group-title">1. Warna Aksen & Kartu Depan</div>
+      <div class="swatches" id="swatchBar">
+        <button class="swatch active" data-color="#00E1BA" style="background:#00E1BA" title="Gemilang Teal"></button>
+        <button class="swatch" data-color="#B8E600" style="background:#B8E600" title="Electric Lime (Ref)"></button>
+        <button class="swatch" data-color="#F59E0B" style="background:#F59E0B" title="Amber Gold"></button>
+        <button class="swatch" data-color="#38BDF8" style="background:#38BDF8" title="Sky Cyan"></button>
+        <button class="swatch" data-color="#FFFFFF" style="background:#FFFFFF" title="Pure White"></button>
+        <input type="color" id="customColor" value="#00E1BA" title="Custom Accent" style="width:32px;height:28px;border:none;background:none;cursor:pointer;" />
+      </div>
+      <div class="chips" id="frontBgChips">
+        <button class="chip active" data-fbg="accent">Depan: Warna Aksen</button>
+        <button class="chip" data-fbg="dark">Depan: Hitam Gelap</button>
+      </div>
+    </div>
+
+    <!-- Opsi Logo Depan -->
+    <div class="group">
+      <div class="group-title">2. Opsi Logo Sisi Depan</div>
+      <div class="chips" id="frontModeChips">
+        <button class="chip active" data-fmode="full">Lengkap + Tagline</button>
+        <button class="chip" data-fmode="horizontal">Logo + Teks</button>
+        <button class="chip" data-fmode="stacked">Logo di Atas</button>
+        <button class="chip" data-fmode="logoOnly">Logo Only</button>
+      </div>
+      <div class="row">
+        <label>Geser X (Depan)</label><span id="vFX">0px</span>
+        <input type="range" id="frontX" min="-140" max="140" value="0" />
+      </div>
+      <div class="row">
+        <label>Geser Y (Depan)</label><span id="vFY">0px</span>
+        <input type="range" id="frontY" min="-100" max="100" value="0" />
+      </div>
+      <div class="row">
+        <label>Skala Logo Depan</label><span id="vFScale">100%</span>
+        <input type="range" id="frontScale" min="60" max="150" value="100" />
+      </div>
+    </div>
+
+    <!-- Data Belakang -->
+    <div class="group">
+      <div class="group-title">3. Form Isian Sisi Belakang</div>
+      <div class="two-col">
+        <div class="field">
+          <label>Nama Depan (Bold)</label>
+          <input type="text" id="inFirst" value="Syifa" />
+        </div>
+        <div class="field">
+          <label>Nama Belakang (Light)</label>
+          <input type="text" id="inLast" value="Pajril Yaum" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Jabatan / Role</label>
+        <input type="text" id="inRole" value="Founder & Lead Engineer" />
+      </div>
+      <div class="field">
+        <label>Alamat / Lokasi</label>
+        <input type="text" id="inAddr" value="Kuningan, Jawa Barat · ID" />
+      </div>
+      <div class="field">
+        <label>WhatsApp / Telepon</label>
+        <input type="text" id="inPhone" value="+62 851-7992-2140" />
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="text" id="inEmail" value="hello@gemilang.space" />
+      </div>
+      <div class="field">
+        <label>Website</label>
+        <input type="text" id="inWeb" value="gemilang.space" />
+      </div>
+    </div>
+
+    <!-- Gaya Ikon & Posisi Belakang -->
+    <div class="group">
+      <div class="group-title">4. Gaya Ikon & Posisi Belakang</div>
+      <div class="chips" id="iconStyleChips">
+        <button class="chip active" data-istyle="pill">Strip Berwarna (Ref)</button>
+        <button class="chip" data-istyle="simple">Ikon Simple</button>
+      </div>
+      <div class="chips" id="qrChips">
+        <button class="chip active" data-qr="on">QR Code: ON</button>
+        <button class="chip" data-qr="off">QR Code: OFF</button>
+      </div>
+      <div class="row">
+        <label>Geser X Kontak</label><span id="vBX">0px</span>
+        <input type="range" id="backX" min="-40" max="80" value="0" />
+      </div>
+      <div class="row">
+        <label>Geser Y Kontak</label><span id="vBY">0px</span>
+        <input type="range" id="backY" min="-40" max="40" value="0" />
+      </div>
+    </div>
+
+    <!-- Export -->
+    <div class="group">
+      <div class="group-title">5. Export Print-Ready (90×55mm)</div>
+      <div class="actions">
+        <button class="btn primary" id="dlFrontPng">PNG Depan</button>
+        <button class="btn primary" id="dlBackPng">PNG Belakang</button>
+        <button class="btn" id="dlFrontSvg">SVG Depan</button>
+        <button class="btn" id="dlBackSvg">SVG Belakang</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const state = {
+      accent: "#00E1BA",
+      frontBgMode: "accent", // accent | dark
+      frontMode: "full",     // full | horizontal | stacked | logoOnly
+      frontX: 0,
+      frontY: 0,
+      frontScale: 1,
+      firstName: "Syifa",
+      lastName: "Pajril Yaum",
+      role: "Founder & Lead Engineer",
+      addr: "Kuningan, Jawa Barat · ID",
+      phone: "+62 851-7992-2140",
+      email: "hello@gemilang.space",
+      web: "gemilang.space",
+      iconStyle: "pill",     // pill | simple
+      showQr: true,
+      backX: 0,
+      backY: 0,
+    };
+
+    const el = (id) => document.getElementById(id);
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    function logoGMask(id) {
+      return `
+        <mask id="${id}">
+          <rect width="512" height="512" fill="#000000" />
+          <circle cx="256" cy="256" r="230" fill="#FFFFFF" />
+          <circle cx="152" cy="256" r="104" fill="#000000" />
+          <rect x="26" y="232" width="460" height="24" fill="#FFFFFF" />
+          <rect x="0" y="256" width="199" height="24" fill="#000000" />
+        </mask>
+      `;
+    }
+
+    function buildFrontSvg() {
+      const isAccentBg = state.frontBgMode === "accent";
+      const bg = isAccentBg ? state.accent : "#05070B";
+      const fg = isAccentBg ? "#05070B" : "#FFFFFF";
+      const markColor = isAccentBg ? "#05070B" : state.accent;
+      const subColor = isAccentBg ? "rgba(5,7,11,0.72)" : "#94A3B8";
+
+      let inner = "";
+      if (state.frontMode === "logoOnly") {
+        inner = `
+          <g transform="translate(332, 157) scale(0.46)">
+            <circle cx="256" cy="256" r="230" fill="${markColor}" mask="url(#fg-mask)" />
+          </g>
+        `;
+      } else if (state.frontMode === "stacked") {
+        inner = `
+          <g transform="translate(378, 124) scale(0.28)">
+            <circle cx="256" cy="256" r="230" fill="${markColor}" mask="url(#fg-mask)" />
+          </g>
+          <text x="450" y="328" text-anchor="middle" font-family="'Syne', sans-serif" font-size="48" letter-spacing="0.48">
+            <tspan font-weight="600" fill="${fg}">gemilang</tspan><tspan font-weight="400" fill="${fg}" fill-opacity="0.8">.space</tspan>
+          </text>
+          <text x="450" y="368" text-anchor="middle" font-family="'Syne', sans-serif" font-size="19" font-weight="500" letter-spacing="4.56" fill="${subColor}">
+            Your tech friend
+          </text>
+        `;
+      } else if (state.frontMode === "horizontal") {
+        inner = `
+          <g transform="translate(155, 206)">
+            <g transform="scale(0.26)">
+              <circle cx="256" cy="256" r="230" fill="${markColor}" mask="url(#fg-mask)" />
+            </g>
+            <text x="148" y="82" font-family="'Syne', sans-serif" font-size="48" letter-spacing="0.48">
+              <tspan font-weight="600" fill="${fg}">gemilang</tspan><tspan font-weight="400" fill="${fg}" fill-opacity="0.8">.space</tspan>
+            </text>
+          </g>
+        `;
+      } else {
+        // full (logo + gemilang.space + Your tech friend with 0.24em tracking)
+        inner = `
+          <g transform="translate(155, 206)">
+            <g transform="scale(0.26)">
+              <circle cx="256" cy="256" r="230" fill="${markColor}" mask="url(#fg-mask)" />
+            </g>
+            <text x="148" y="68" font-family="'Syne', sans-serif" font-size="48" letter-spacing="0.48">
+              <tspan font-weight="600" fill="${fg}">gemilang</tspan><tspan font-weight="400" fill="${fg}" fill-opacity="0.8">.space</tspan>
+            </text>
+            <text x="150" y="106" font-family="'Syne', sans-serif" font-size="19" font-weight="500" letter-spacing="4.56" fill="${subColor}">
+              Your tech friend
+            </text>
+          </g>
+        `;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550">
+  <defs>${logoGMask("fg-mask")}</defs>
+  <rect width="900" height="550" fill="${bg}" />
+  <g transform="translate(${450 + state.frontX}, ${275 + state.frontY}) scale(${state.frontScale}) translate(-450, -275)">
+    ${inner}
+  </g>
+</svg>`;
+    }
+
+    function buildQrSvg(x, y, color) {
+      // Crisp decorative vector QR matrix (matches reference visual)
+      const cells = [
+        [0,0],[1,0],[2,0],[3,0],[4,0],[6,0],[8,0],[10,0],[11,0],[12,0],[13,0],[14,0],
+        [0,1],[4,1],[7,1],[10,1],[14,1],
+        [0,2],[2,2],[4,2],[6,2],[8,2],[10,2],[12,2],[14,2],
+        [0,3],[4,3],[7,3],[10,3],[14,3],
+        [0,4],[1,4],[2,4],[3,4],[4,4],[6,4],[8,4],[10,4],[11,4],[12,4],[13,4],[14,4],
+        [6,5],[9,5],
+        [0,6],[2,6],[4,6],[7,6],[10,6],[12,6],[14,6],
+        [1,7],[3,7],[11,7],[13,7],
+        [0,8],[2,8],[12,8],[14,8],
+        [6,9],[8,9],
+        [0,10],[1,10],[2,10],[3,10],[4,10],[6,10],[9,10],[11,10],[13,10],
+        [0,11],[4,11],[7,11],[10,11],[14,11],
+        [0,12],[2,12],[4,12],[6,12],[8,12],[12,12],[13,12],
+        [0,13],[4,13],[9,13],[11,13],[14,13],
+        [0,14],[1,14],[2,14],[3,14],[4,14],[6,14],[8,14],[10,14],[12,14],[14,14],
+      ];
+      const s = 10;
+      const rects = cells.map(([cx, cy]) => `<rect x="${cx * s}" y="${cy * s}" width="${s - 1}" height="${s - 1}" rx="1.5" fill="${color}" />`).join("");
+      return `
+        <g transform="translate(${x}, ${y})">
+          ${rects}
+          <rect x="46" y="54" width="58" height="42" rx="4" fill="#05070B" />
+          <text x="75" y="83" text-anchor="middle" font-family="'Syne', sans-serif" font-size="24" font-weight="800" fill="${color}">QR</text>
+        </g>
+      `;
+    }
+
+    function buildBackSvg() {
+      const acc = state.accent;
+      const iconFill = state.iconStyle === "pill" ? "#05070B" : acc;
+
+      // 4 crisp minimal vector icons (pin, phone, mail, globe)
+      const icons = [
+        // Pin
+        `<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" fill="${iconFill}" />`,
+        // Phone
+        `<path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" fill="${iconFill}" />`,
+        // Mail
+        `<path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="${iconFill}" />`,
+        // Globe
+        `<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 015.07 16zm2.95-8H5.07a7.987 7.987 0 014.33-3.56A15.65 15.65 0 008.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" fill="${iconFill}" />`,
+      ];
+
+      const rows = [state.addr, state.phone, state.email, state.web];
+      const bx = 92 + state.backX;
+      const by = 278 + state.backY;
+
+      const pillBg = state.iconStyle === "pill"
+        ? `<rect x="${bx}" y="${by - 22}" width="44" height="176" rx="4" fill="${acc}" />`
+        : "";
+
+      const contactItems = rows.map((txt, i) => {
+        const y = by + i * 42;
+        return `
+          <g transform="translate(${bx + 11}, ${y - 11}) scale(0.92)">${icons[i]}</g>
+          <text x="${bx + 62}" y="${y + 6}" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400" fill="#E2E8F0">${esc(txt)}</text>
+        `;
+      }).join("");
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550">
+  <defs>${logoGMask("bg-mask")}</defs>
+  <rect width="900" height="550" fill="#05070B" />
+
+  <!-- Top-Left: Name + Role + Two-Tone Bar (exact reference layout) -->
+  <g transform="translate(${92 + state.backX}, ${126 + state.backY})">
+    <text x="0" y="0" font-family="'Syne', sans-serif" font-size="38">
+      <tspan font-weight="700" fill="${acc}">${esc(state.firstName)}</tspan>
+      <tspan dx="10" font-weight="400" fill="${acc}" fill-opacity="0.88">${esc(state.lastName)}</tspan>
+    </text>
+    <text x="2" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="500" fill="#CBD5E1">
+      ${esc(state.role)}
+    </text>
+    <rect x="0" y="48" width="52" height="5" fill="#FFFFFF" />
+    <rect x="52" y="48" width="210" height="3" y="49" fill="${acc}" />
+  </g>
+
+  <!-- Top-Right: White Logo G -->
+  <g transform="translate(658, 72) scale(0.28)">
+    <circle cx="256" cy="256" r="230" fill="#FFFFFF" mask="url(#bg-mask)" />
+  </g>
+
+  <!-- Bottom-Left: Contact Strip + Rows -->
+  ${pillBg}
+  ${contactItems}
+
+  <!-- Bottom-Right: Accent QR -->
+  ${state.showQr ? buildQrSvg(655, 290, acc) : ""}
+</svg>`;
+    }
+
+    function render() {
+      el("frontSvg").outerHTML = buildFrontSvg().replace("<svg ", '<svg id="frontSvg" ');
+      el("backSvg").outerHTML = buildBackSvg().replace("<svg ", '<svg id="backSvg" ');
+      el("vFX").textContent = `${state.frontX}px`;
+      el("vFY").textContent = `${state.frontY}px`;
+      el("vFScale").textContent = `${Math.round(state.frontScale * 100)}%`;
+      el("vBX").textContent = `${state.backX}px`;
+      el("vBY").textContent = `${state.backY}px`;
+    }
+
+    function downloadSvg(svgStr, name) {
+      const blob = new Blob([svgStr], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    async function downloadPng(svgStr, name) {
+      await document.fonts.ready;
+      const img = new Image();
+      const url = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+      img.onload = () => {
+        const c = document.createElement("canvas");
+        c.width = 1800; c.height = 1100;
+        c.getContext("2d").drawImage(img, 0, 0, 1800, 1100);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.href = c.toDataURL("image/png");
+        a.download = name;
+        a.click();
+      };
+      img.src = url;
+    }
+
+    // Bindings
+    document.querySelectorAll("#swatchBar .swatch").forEach((s) => {
+      s.onclick = () => {
+        state.accent = s.dataset.color;
+        el("customColor").value = state.accent;
+        document.querySelectorAll("#swatchBar .swatch").forEach((x) => x.classList.remove("active"));
+        s.classList.add("active");
+        render();
+      };
+    });
+    el("customColor").oninput = (e) => { state.accent = e.target.value; render(); };
+
+    const bindChips = (id, attr, cb) => {
+      document.querySelectorAll(`#${id} .chip`).forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll(`#${id} .chip`).forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          cb(b.dataset[attr]);
+          render();
+        };
+      });
+    };
+    bindChips("frontBgChips", "fbg", (v) => { state.frontBgMode = v; });
+    bindChips("frontModeChips", "fmode", (v) => { state.frontMode = v; });
+    bindChips("iconStyleChips", "istyle", (v) => { state.iconStyle = v; });
+    bindChips("qrChips", "qr", (v) => { state.showQr = v === "on"; });
+
+    el("frontX").oninput = (e) => { state.frontX = +e.target.value; render(); };
+    el("frontY").oninput = (e) => { state.frontY = +e.target.value; render(); };
+    el("frontScale").oninput = (e) => { state.frontScale = +e.target.value / 100; render(); };
+    el("backX").oninput = (e) => { state.backX = +e.target.value; render(); };
+    el("backY").oninput = (e) => { state.backY = +e.target.value; render(); };
+
+    el("inFirst").oninput = (e) => { state.firstName = e.target.value; render(); };
+    el("inLast").oninput = (e) => { state.lastName = e.target.value; render(); };
+    el("inRole").oninput = (e) => { state.role = e.target.value; render(); };
+    el("inAddr").oninput = (e) => { state.addr = e.target.value; render(); };
+    el("inPhone").oninput = (e) => { state.phone = e.target.value; render(); };
+    el("inEmail").oninput = (e) => { state.email = e.target.value; render(); };
+    el("inWeb").oninput = (e) => { state.web = e.target.value; render(); };
+
+    el("dlFrontPng").onclick = () => downloadPng(buildFrontSvg(), "gemilang-card-front.png");
+    el("dlBackPng").onclick = () => downloadPng(buildBackSvg(), "gemilang-card-back.png");
+    el("dlFrontSvg").onclick = () => downloadSvg(buildFrontSvg(), "gemilang-card-front.svg");
+    el("dlBackSvg").onclick = () => downloadSvg(buildBackSvg(), "gemilang-card-back.svg");
+
+    render();
+  </script>
+</body>
+</html>

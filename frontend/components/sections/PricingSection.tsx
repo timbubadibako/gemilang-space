@@ -1,362 +1,360 @@
 "use client";
 
-import React from "react";
-import { Check, Sparkles, ShieldCheck, Zap } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import {
+  Check,
+  ArrowUpRight,
+  MessageSquare,
+  CreditCard,
+  BarChart3,
+  Printer,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { useCMS } from "@/lib/cms-context";
 
 interface PricingSectionProps {
   lang: "id" | "en";
-  whatsappNumber?: string;
+  whatsappNumber: string;
   onOpenEstimator?: (tier?: string) => void;
+}
+
+type BasePlanId = "starter" | "pos" | "dedicated";
+
+interface BasePlan {
+  id: BasePlanId;
+  label: { id: string; en: string };
+  price: number;
+  unit: { id: string; en: string };
+}
+
+interface AddonModule {
+  id: string;
+  name: { id: string; en: string };
+  price: number;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const BASE_PLANS: BasePlan[] = [
+  {
+    id: "starter",
+    label: { id: "Website Cepat", en: "Fast Website" },
+    price: 1500000,
+    unit: { id: "/proyek", en: "/project" },
+  },
+  {
+    id: "pos",
+    label: { id: "Sistem Kasir POS", en: "Retail POS" },
+    price: 3500000,
+    unit: { id: "/proyek", en: "/project" },
+  },
+  {
+    id: "dedicated",
+    label: { id: "Dedicated IT", en: "Dedicated Squad" },
+    price: 4000000,
+    unit: { id: "/bulan", en: "/month" },
+  },
+];
+
+const ADDONS: AddonModule[] = [
+  {
+    id: "wa-bot",
+    name: { id: "Otomasi Order & Bot WhatsApp", en: "WhatsApp Order Automation" },
+    price: 750000,
+    icon: MessageSquare,
+  },
+  {
+    id: "payment",
+    name: { id: "Payment Gateway (QRIS / VA)", en: "Payment Gateway (QRIS / VA)" },
+    price: 750000,
+    icon: CreditCard,
+  },
+  {
+    id: "analytics",
+    name: { id: "Dashboard Admin & Laporan", en: "Admin Dashboard & Analytics" },
+    price: 1000000,
+    icon: BarChart3,
+  },
+  {
+    id: "thermal",
+    name: { id: "Integrasi Printer Thermal & Barcode", en: "Thermal Printer & Barcode" },
+    price: 500000,
+    icon: Printer,
+  },
+  {
+    id: "seo",
+    name: { id: "Optimasi SEO & Google Indexing", en: "SEO & Google Indexing" },
+    price: 500000,
+    icon: Search,
+  },
+  {
+    id: "care",
+    name: { id: "Maintenance & Backup 6 Bulan", en: "6-Month Care & Backups" },
+    price: 1000000,
+    icon: ShieldCheck,
+  },
+];
+
+const ADDON_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "wa-bot": MessageSquare,
+  payment: CreditCard,
+  analytics: BarChart3,
+  thermal: Printer,
+  seo: Search,
+  care: ShieldCheck,
+};
+
+function formatRp(num: number): string {
+  return new Intl.NumberFormat("id-ID").format(num);
 }
 
 export function PricingSection({
   lang,
-  whatsappNumber = "6285722045801",
+  whatsappNumber,
   onOpenEstimator,
 }: PricingSectionProps) {
-  const getWaUrl = (plan: string) => {
-    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      lang === "id"
-        ? `Halo Gemilang Space, saya ingin berkonsultasi mengenai paket: ${plan}.`
-        : `Hello Gemilang Space, I want to discuss the package: ${plan}.`
-    )}`;
+  const { cms } = useCMS();
+  const basePlans = cms.pricingBuilder.basePlans.length > 0 ? cms.pricingBuilder.basePlans : BASE_PLANS;
+  const addons = cms.pricingBuilder.addons.length > 0 ? cms.pricingBuilder.addons : ADDONS;
+  const alwaysIncluded = cms.pricingBuilder.alwaysIncluded[lang];
+
+  const [basePlanId, setBasePlanId] = useState<string>(basePlans[0]?.id || "starter");
+  const [selectedIds, setSelectedIds] = useState<string[]>([addons[0]?.id || "wa-bot"]);
+  const priceWrapRef = useRef<HTMLDivElement>(null);
+
+  const currentBase = basePlans.find((p) => p.id === basePlanId) || basePlans[0];
+  const addonsTotal = addons
+    .filter((a) => selectedIds.includes(a.id))
+    .reduce((sum, a) => sum + a.price, 0);
+  const grandTotal = currentBase.price + addonsTotal;
+  const formattedTotal = formatRp(grandTotal);
+
+  // Smooth spring-like blur-slide animation on price digits whenever total changes
+  useEffect(() => {
+    const wrap = priceWrapRef.current;
+    if (!wrap) return;
+    const chars = wrap.querySelectorAll(".price-digit");
+    gsap.fromTo(
+      chars,
+      { y: 12, opacity: 0, filter: "blur(4px)", scale: 0.96 },
+      {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        scale: 1,
+        duration: 0.36,
+        stagger: 0.02,
+        ease: "back.out(1.4)",
+        overwrite: true,
+      }
+    );
+  }, [formattedTotal]);
+
+  const toggleAddon = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
 
-  const clientLogos = [
-    "Fermion Roastery",
-    "David Beckham POS",
-    "Desa Digital",
-    "Lari App",
-    "Kopi Nusantara",
-    "Berkah Abadi Retail",
-    "Gemilang Space",
-  ];
-
-  const handleCardClick = (tier: string) => {
+  const handleConsultClick = () => {
     if (onOpenEstimator) {
-      onOpenEstimator(tier);
-    } else {
-      window.open(getWaUrl(tier), "_blank");
+      onOpenEstimator(basePlanId);
+      return;
     }
+    const chosenNames = addons
+      .filter((a) => selectedIds.includes(a.id))
+      .map((a) => a.name[lang])
+      .join(", ");
+    const text =
+      lang === "id"
+        ? `Halo Gemilang, saya tertarik paket ${currentBase.label.id} (Rp ${formatRp(currentBase.price)})${
+            chosenNames ? ` + modul: ${chosenNames}` : ""
+          }. Total estimasi: Rp ${formattedTotal}${currentBase.unit.id}.`
+        : `Hello Gemilang, I'm interested in ${currentBase.label.en} (Rp ${formatRp(currentBase.price)})${
+            chosenNames ? ` + add-ons: ${chosenNames}` : ""
+          }. Total estimate: Rp ${formattedTotal}${currentBase.unit.en}.`;
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
     <section
       id="pricing"
-      className="relative w-full bg-white text-neutral-950 py-20 sm:py-28 lg:py-32 z-30 transition-colors"
+      className="w-full bg-white text-neutral-950 py-20 sm:py-28 border-t border-neutral-200/80"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-7 lg:px-8">
-        
-        {/* ============================================================== */}
-        {/* HEADER AREA                                                    */}
-        {/* ============================================================== */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8">
-          {/* Left: Eyebrow + Headline */}
-          <div className="min-w-0 max-w-2xl">
-            <p className="text-xs sm:text-[13px] font-mono font-medium tracking-[0.06em] text-neutral-400 uppercase">
-              {lang === "id" ? "BIAYA TRANSPARAN & MASUK AKAL" : "TRANSPARENT PRICING"}
-            </p>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-bold tracking-[-0.04em] text-neutral-950 leading-tight mt-2">
-              {lang === "id"
-                ? "Investasi sistem digital tanpa boncos. Mulai Rp 1.5 Juta."
-                : "Honest digital engineering investments. Starting at IDR 1.5M."}
-            </h2>
-          </div>
-
-          {/* Right: Subtitle */}
-          <div className="text-neutral-600 text-xs sm:text-[13.5px] leading-relaxed max-w-sm lg:text-right font-normal pb-0.5">
-            <p>
-              {lang === "id"
-                ? "Pilih paket sekali bayar untuk UMKM & toko, atau sewa tim IT bulanan on-demand tanpa pusing biaya rekrutmen."
-                : "Choose one-time delivery for MSMEs & stores, or hire an on-demand monthly tech squad."}
-            </p>
-          </div>
+      <div className="w-full max-w-[1080px] mx-auto px-5 sm:px-7 lg:px-8">
+        {/* Centered Header — Clean Editorial, Zero Decorative Dots */}
+        <div className="flex flex-col items-center text-center max-w-2xl mx-auto mb-14">
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-700 mb-4">
+            {lang === "id" ? "Rakit Paketmu" : "Build your plan"}
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.08] text-neutral-950">
+            {lang === "id"
+              ? "Bayar sesuai yang bisnismu butuh"
+              : "Only pay for what you need"}
+          </h2>
+          <p className="text-sm sm:text-base text-neutral-500 mt-4 leading-relaxed max-w-xl">
+            {lang === "id"
+              ? "Mulai dari paket dasar lalu aktifkan modul yang beneran kepakai. Harga langsung terhitung otomatis — fleksibel tanpa biaya tersembunyi."
+              : "Start with a base plan and toggle only the modules you actually need. Real-time transparent pricing, zero waste."}
+          </p>
         </div>
 
-        {/* ============================================================== */}
-        {/* 3 COMPREHENSIVE CARDS (Starter vs Solusi Bisnis vs Dedicated)  */}
-        {/* ============================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-12 items-stretch">
-          
-          {/* ------------------------------------------------------------ */}
-          {/* CARD 1: Starter UMKM (Rp 1.500.000)                          */}
-          {/* ------------------------------------------------------------ */}
-          <div className="rounded-2xl bg-[#0C1019] text-white p-7 sm:p-8 flex flex-col justify-between border border-white/10 hover:border-[var(--theme-accent)]/50 shadow-xl transition-all duration-300">
+        {/* Equal-Height Dual Card Interactive Builder */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-10 items-stretch">
+          {/* LEFT: Base Plan Switcher + Add-on Modules (Matches Right Card Height) */}
+          <div className="flex flex-col justify-between h-full">
             <div>
-              {/* Header Row */}
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
-                    {lang === "id" ? "STARTER UMKM" : "STARTER MSME"}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-3">
-                    Website &amp; Toko Cepat
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-neutral-400 mt-1.5 leading-relaxed">
-                    {lang === "id"
-                      ? "Cocok untuk profil bisnis, etalase produk, atau toko yang ingin mulai jualan online dengan cepat."
-                      : "Perfect for business profiles, product showcase, or sellers looking for fast digital presence."}
-                  </p>
-                </div>
+              <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-neutral-100 border border-neutral-200/70 w-fit mb-6">
+                {basePlans.map((plan) => {
+                  const active = plan.id === basePlanId;
+                  return (
+                    <button
+                      key={plan.id}
+                      type="button"
+                      onClick={() => setBasePlanId(plan.id)}
+                      className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                        active
+                          ? "bg-[var(--theme-accent)] text-[var(--theme-accent-text)] shadow-xs"
+                          : "text-neutral-600 hover:text-neutral-950"
+                      }`}
+                    >
+                      {plan.label[lang]}
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Price */}
-              <div className="mt-7 mb-6 pb-6 border-b border-white/10">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-                    Rp 1.500.000
-                  </span>
-                  <span className="text-xs text-neutral-400 font-medium">/sekali</span>
-                </div>
-                <p className="text-[11px] text-[var(--theme-accent)] font-medium mt-1">
-                  ✓ Tanpa biaya tersembunyi. Siap pakai dalam 3-5 hari kerja.
+              <div className="mb-3">
+                <h3 className="text-base font-bold text-neutral-950">
+                  {lang === "id" ? "Modul tambahan" : "Add-on modules"}
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
+                  {lang === "id"
+                    ? "Geser tombol fitur yang dibutuhkan. Estimasi langsung update."
+                    : "Toggle the features you need. Price updates in real-time."}
                 </p>
-              </div>
-
-              {/* Features List */}
-              <div className="space-y-3 text-xs sm:text-[13px] text-neutral-300 font-normal">
-                <div className="flex items-center gap-2.5 font-semibold text-white">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Landing Page Responsif (Mobile, Tablet, Desktop)</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Kecepatan load super kilat (Lighthouse 95+)</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Integrasi Tombol Order Langsung ke WhatsApp</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Setup Domain &amp; Hosting Siap Akses</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Garansi Bug-Free 30 Hari Resmi</span>
-                </div>
               </div>
             </div>
 
-            {/* CTA Button */}
-            <div className="mt-8 pt-4">
-              <Button
-                variant="translucent"
-                size="md"
-                onClick={() => handleCardClick("starter")}
-                fullWidth
-              >
-                {lang === "id" ? "Pilih Paket Starter (1.5 Jt)" : "Choose Starter (1.5M)"}
-              </Button>
+            <div className="divide-y divide-neutral-100 flex-1 flex flex-col justify-between">
+              {addons.map((addon) => {
+                const isOn = selectedIds.includes(addon.id);
+                const Icon = ADDON_ICONS[addon.id] || Sparkles;
+                return (
+                  <button
+                    key={addon.id}
+                    type="button"
+                    onClick={() => toggleAddon(addon.id)}
+                    className="w-full py-3.5 flex items-center justify-between gap-4 text-left group cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 ${
+                          isOn
+                            ? "bg-[var(--theme-accent)] text-[var(--theme-accent-text)]"
+                            : "bg-neutral-100 text-neutral-500 group-hover:bg-neutral-200/80"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-neutral-900">
+                          {addon.name[lang]}
+                        </div>
+                        <div className="text-xs font-mono text-neutral-500 tabular-nums">
+                          +Rp {formatRp(addon.price)}
+                        </div>
+                      </div>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-200 shrink-0 flex items-center ${
+                        isOn ? "bg-[var(--theme-accent)]" : "bg-neutral-200"
+                      }`}
+                    >
+                      <span
+                        className={`w-5 h-5 rounded-full bg-white shadow-xs transition-transform duration-200 ${
+                          isOn ? "translate-x-5" : "translate-x-0"
+                        }`}
+                      />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* ------------------------------------------------------------ */}
-          {/* CARD 2: Solusi Bisnis & POS Kasir (Rp 3.500.000) - FEATURED  */}
-          {/* ------------------------------------------------------------ */}
-          <div className="rounded-2xl bg-[#090C14] text-white p-7 sm:p-8 flex flex-col justify-between border-2 border-[var(--theme-accent)] shadow-2xl relative transition-all duration-300">
-            {/* Top Recommended Tag */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[var(--theme-accent)] text-[var(--theme-accent-text)] text-[10px] font-mono font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 select-none">
-              <Sparkles className="w-3 h-3 fill-current" />
-              <span>PALING BANYAK DIPILIH</span>
-            </div>
-
+          {/* RIGHT: Live Summary Card (Equal Height, Top-to-Bottom Balanced) */}
+          <div className="rounded-3xl bg-[#F4F5F7] border border-neutral-200/80 p-7 sm:p-9 h-full flex flex-col justify-between">
             <div>
-              {/* Header Row */}
-              <div className="flex items-start justify-between gap-4 mt-1">
-                <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
-                    {lang === "id" ? "SISTEM OPERASIONAL" : "OPERATIONAL SYSTEM"}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-3">
-                    Sistem Kasir &amp; POS Toko
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-neutral-400 mt-1.5 leading-relaxed">
-                    {lang === "id"
-                      ? "Software kasir, scan barcode, rekap stok produk, dan cetak nota struk thermal untuk toko & retail."
-                      : "Complete point-of-sale: barcode scan, stock ledger, receipt printing, and daily cashier summary."}
-                  </p>
-                </div>
+              <div className="text-base font-bold text-neutral-950">
+                {lang === "id" ? "Paket pilihanmu" : "Your plan"}
               </div>
-
-              {/* Price */}
-              <div className="mt-7 mb-6 pb-6 border-b border-white/10">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--theme-accent)]">
-                    Rp 3.500.000
-                  </span>
-                  <span className="text-xs text-neutral-400 font-medium">/sekali</span>
-                </div>
-                <p className="text-[11px] text-[var(--theme-accent)] font-medium mt-1">
-                  ✓ Sudah termasuk pelatihan penggunaan &amp; serah terima kode.
-                </p>
-              </div>
-
-              {/* Features List */}
-              <div className="space-y-3 text-xs sm:text-[13px] text-neutral-300 font-normal">
-                <div className="flex items-center gap-2.5 font-semibold text-white">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Aplikasi Kasir (POS) Toko &amp; Scan Barcode</span>
-                </div>
-                <div className="flex items-center gap-2.5 font-semibold text-white">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Cetak Struk Thermal (Bluetooth &amp; USB)</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Manajemen Stok Inventori &amp; Peringatan Habis</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Rekap Laporan Keuangan &amp; Laba-Rugi Otomatis</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Multi-Kasir dengan Pembatasan Hak Akses</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Garansi Resmi 30 Hari + Dukungan Teknis</span>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Button */}
-            <div className="mt-8 pt-4">
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => handleCardClick("bisnis")}
-                fullWidth
-              >
-                {lang === "id" ? "Pilih Solusi Bisnis (3.5 Jt)" : "Choose Business POS (3.5M)"}
-              </Button>
-            </div>
-          </div>
-
-          {/* ------------------------------------------------------------ */}
-          {/* CARD 3: Dedicated IT Partner (Rp 6.500.000 / bln)            */}
-          {/* ------------------------------------------------------------ */}
-          <div className="rounded-2xl bg-[#0C1019] text-white p-7 sm:p-8 flex flex-col justify-between border border-white/10 hover:border-[var(--theme-accent)]/50 shadow-xl transition-all duration-300">
-            <div>
-              {/* Header Row */}
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30">
-                    {lang === "id" ? "TIM IT BULANAN" : "MONTHLY RETAINER"}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mt-3">
-                    Dedicated IT Partner
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-neutral-400 mt-1.5 leading-relaxed">
-                    {lang === "id"
-                      ? "Punya tim engineer senior sendiri tanpa beban rekrutmen kantor. Bebas request fitur setiap bulan."
-                      : "Your dedicated engineering squad without the overhead of hiring. Request features anytime."}
-                  </p>
-                </div>
-              </div>
-
-              {/* Price */}
-              <div className="mt-7 mb-6 pb-6 border-b border-white/10">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-                    Rp 6.500.000
-                  </span>
-                  <span className="text-xs text-neutral-400 font-medium">/bulan</span>
-                </div>
-                <p className="text-[11px] text-[var(--theme-accent)] font-medium mt-1">
-                  ✓ Kontrak fleksibel. Bisa jeda (pause) atau stop kapan saja.
-                </p>
-              </div>
-
-              {/* Features List */}
-              <div className="space-y-3 text-xs sm:text-[13px] text-neutral-300 font-normal">
-                <div className="flex items-center gap-2.5 font-semibold text-white">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Full-Stack Engineer Khusus Menangani Bisnis Anda</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Unlimited Antrean Permintaan Fitur &amp; Bug Fixing</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Integrasi Otomasi AI &amp; Bot WhatsApp Lanjutan</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Monitoring Server 24/7 &amp; Maintenance Rutin</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[var(--theme-accent)] shrink-0" />
-                  <span>Grup WhatsApp Khusus &amp; Progres Mingguan</span>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Button */}
-            <div className="mt-8 pt-4">
-              <Button
-                variant="translucent"
-                size="md"
-                onClick={() => handleCardClick("dedicated")}
-                fullWidth
-              >
-                {lang === "id" ? "Sewa Tim IT (6.5 Jt/bln)" : "Hire Tech Squad (6.5M/mo)"}
-              </Button>
-            </div>
-          </div>
-
-        </div>
-
-        {/* ============================================================== */}
-        {/* CUSTOM ENTERPRISE CALLOUT                                      */}
-        {/* ============================================================== */}
-        <div className="mt-8 p-6 sm:p-7 rounded-2xl bg-neutral-100 border border-neutral-200 flex flex-col md:flex-row items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-neutral-200 flex items-center justify-center text-neutral-800 shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-sm sm:text-base font-bold text-neutral-950">
-                Butuh Sistem Multi-Cabang atau Arsitektur Skala Besar?
-              </h4>
               <p className="text-xs text-neutral-600 mt-0.5">
-                Kami siap bantu audit sistem lama, integrasi API perbankan/logistik, atau custom ERP perusahaan.
+                {currentBase.label[lang]} + {selectedIds.length}{" "}
+                {lang === "id" ? "modul dipilih" : "add-ons selected"}
               </p>
+
+              {/* Animated Rolling Price */}
+              <div className="mt-6 flex items-baseline gap-1.5 flex-wrap">
+                <span className="text-xl font-bold text-neutral-600">Rp</span>
+                <div
+                  ref={priceWrapRef}
+                  className="inline-flex items-baseline text-4xl sm:text-5xl font-bold tracking-tight text-neutral-950 tabular-nums"
+                >
+                  {formattedTotal.split("").map((ch, i) => (
+                    <span key={`${i}-${ch}`} className="price-digit inline-block">
+                      {ch}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-xs font-mono text-neutral-600">
+                  {currentBase.unit[lang]}
+                </span>
+              </div>
+
+              <p className="text-xs font-mono text-neutral-600 mt-2 tabular-nums">
+                Base: Rp {formatRp(currentBase.price)} + Add-ons: Rp{" "}
+                {formatRp(addonsTotal)}
+              </p>
+
+              <button
+                type="button"
+                onClick={handleConsultClick}
+                className="mt-6 w-full h-12 rounded-xl bg-[var(--theme-accent)] text-[var(--theme-accent-text)] hover:brightness-105 text-sm font-bold inline-flex items-center justify-center gap-2 transition cursor-pointer shadow-sm"
+              >
+                <span>
+                  {lang === "id" ? "Ngobrol Soal Paket Ini" : "Start with this plan"}
+                </span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Always Included */}
+            <div className="mt-8 pt-6 border-t border-neutral-200/90">
+              <div className="text-xs font-bold text-neutral-900 mb-3.5">
+                {lang === "id" ? "Selalu termasuk" : "Always included"}
+              </div>
+              <ul className="space-y-3 text-sm text-neutral-600">
+                {alwaysIncluded.map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <span className="w-4 h-4 rounded-full bg-[var(--theme-accent)] text-[var(--theme-accent-text)] inline-flex items-center justify-center shrink-0">
+                      <Check className="w-2.5 h-2.5" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-
-          <Button
-            variant="expand"
-            size="sm"
-            onClick={() => handleCardClick("custom")}
-            className="shrink-0"
-          >
-            Konsultasi Custom Enterprise
-          </Button>
         </div>
-
-        {/* ============================================================== */}
-        {/* CLIENT LOGOS RUNNING MARQUEE                                   */}
-        {/* ============================================================== */}
-        <div className="mt-14 pt-8 border-t border-neutral-100 relative overflow-hidden select-none">
-          <div className="absolute top-0 bottom-0 left-0 w-24 sm:w-36 bg-gradient-to-r from-white via-white/80 to-transparent pointer-events-none z-20" />
-          <div className="absolute top-0 bottom-0 right-0 w-24 sm:w-36 bg-gradient-to-l from-white via-white/80 to-transparent pointer-events-none z-20" />
-
-          <div className="animate-marquee gap-8 sm:gap-14 items-center py-2 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-opacity">
-            {[...clientLogos, ...clientLogos].map((logo, idx) => (
-              <span
-                key={`${logo}-${idx}`}
-                className="font-sans font-bold text-xs sm:text-sm tracking-tight text-neutral-700 uppercase shrink-0 px-4"
-              >
-                {logo}
-              </span>
-            ))}
-          </div>
-        </div>
-
       </div>
     </section>
   );

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMILANG — Brand Lockup & Wordmark Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #13161f;
+      --border: #242938;
+      --text: #eef1f7;
+      --muted: #8b93a7;
+      --accent: #00e1ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+    }
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      gap: 20px;
+      background: radial-gradient(circle at 50% 45%, #151925 0%, #0b0d12 75%);
+    }
+    .preview-box {
+      width: min(920px, 94vw);
+      min-height: 360px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: background 0.2s;
+    }
+    .lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .lockup.layout-top {
+      flex-direction: column;
+      text-align: center;
+    }
+    .lockup.layout-right {
+      flex-direction: row-reverse;
+    }
+    .text-block {
+      display: flex;
+      flex-direction: column;
+    }
+    .lockup.layout-top .text-block {
+      align-items: center;
+    }
+    .words-row {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .font-strip {
+      width: min(920px, 94vw);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .font-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: 0.15s;
+    }
+    .font-card:hover { border-color: #3a4259; }
+    .font-card.active {
+      border-color: var(--accent);
+      background: rgba(0, 225, 186, 0.08);
+    }
+    .font-card .sample {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .font-card .meta {
+      font-size: 10px;
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+    }
+    .panel {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    h1 { font-size: 16px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0d12;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 225, 186, 0.1);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .row label { color: var(--muted); }
+    .row span { font-family: ui-monospace, monospace; font-size: 11px; }
+    input[type="range"] {
+      grid-column: 1 / -1;
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button.btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn.primary {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      color: #061310;
+      border-color: var(--accent);
+    }
+    textarea {
+      width: 100%;
+      min-height: 86px;
+      background: #0b0d12;
+      color: #cfd6e6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div id="previewBox" class="preview-box">
+      <div id="lockup" class="lockup">
+        <div id="markSlot"></div>
+        <div class="text-block">
+          <div class="words-row" id="wordsRow">
+            <span id="word1El">GEMILANG</span>
+            <span id="word2El">SPACE</span>
+          </div>
+          <div id="taglineEl">DIGITAL ENGINEERING STUDIO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-strip" id="fontStrip"></div>
+  </main>
+
+  <aside class="panel">
+    <div>
+      <h1>Brand Lockup Studio</h1>
+      <p class="sub">SVG mask bersih (zero hairline), 2 kata, tagline, & opsi layout.</p>
+    </div>
+
+    <div class="group">
+      <div class="group-title">1. Teks (2 Kata + Tagline)</div>
+      <div class="two-col">
+        <input type="text" id="word1Input" value="GEMILANG" placeholder="Kata 1" />
+        <input type="text" id="word2Input" value="SPACE" placeholder="Kata 2 (opsional)" />
+      </div>
+      <input type="text" id="taglineInput" value="DIGITAL ENGINEERING STUDIO" placeholder="Tagline (kosongkan jika tidak perlu)" />
+      <div class="chips" id="word2StyleChips">
+        <button class="chip active" data-w2="light">Kata 2: Light</button>
+        <button class="chip" data-w2="same">Kata 2: Sama</button>
+        <button class="chip" data-w2="accent">Kata 2: Accent</button>
+      </div>
+      <div class="chips" id="caseChips">
+        <button class="chip active" data-case="none">Normal</button>
+        <button class="chip" data-case="uppercase">UPPER</button>
+        <button class="chip" data-case="lowercase">lower</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">2. Posisi & Logo Mark</div>
+      <div class="chips" id="layoutChips">
+        <button class="chip active" data-layout="left">Logo di Kiri</button>
+        <button class="chip" data-layout="top">Logo di Atas</button>
+        <button class="chip" data-layout="right">Logo di Kanan</button>
+      </div>
+      <div class="chips" id="markChips">
+        <button class="chip active" data-mark="G">Logo G</button>
+        <button class="chip" data-mark="e">Logo e</button>
+        <button class="chip" data-mark="none">Tanpa Mark</button>
+      </div>
+      <div class="row">
+        <label>Ukuran Logo Mark</label><span id="vMarkSize">84px</span>
+        <input type="range" id="markSize" min="32" max="180" value="84" />
+      </div>
+      <div class="row">
+        <label>Jarak Mark ke Teks</label><span id="vGap">22px</span>
+        <input type="range" id="gap" min="4" max="72" value="22" />
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">3. Tipografi</div>
+      <div class="row">
+        <label>Ukuran Font Utama</label><span id="vFontSize">62px</span>
+        <input type="range" id="fontSize" min="24" max="120" value="62" />
+      </div>
+      <div class="row">
+        <label>Ketebalan Kata 1</label><span id="vWeight">600</span>
+        <input type="range" id="fontWeight" min="400" max="900" step="100" value="600" />
+      </div>
+      <div class="row">
+        <label>Ketebalan Kata 2</label><span id="vWeight2">400</span>
+        <input type="range" id="fontWeight2" min="400" max="900" step="100" value="400" />
+      </div>
+      <div class="row">
+        <label>Letter Spacing</label><span id="vTracking">-0.03em</span>
+        <input type="range" id="tracking" min="-10" max="25" value="-3" />
+      </div>
+      <div class="row">
+        <label>Ukuran Tagline</label><span id="vTagSize">12px</span>
+        <input type="range" id="tagSize" min="9" max="26" value="12" />
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">4. Tema Warna</div>
+      <div class="chips" id="themeChips">
+        <button class="chip active" data-theme="dark">Putih di Hitam</button>
+        <button class="chip" data-theme="light">Hitam di Putih</button>
+        <button class="chip" data-theme="teal">Teal + Putih</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Prompt & Export</div>
+      <textarea id="promptOut" readonly></textarea>
+      <div class="actions">
+        <button id="copyPromptBtn" class="btn primary">Salin Prompt Lockup</button>
+        <button id="exportMarkSvgBtn" class="btn">Download Mark SVG</button>
+        <button id="exportPngBtn" class="btn">Download PNG</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const FONTS = [
+      { id: "Satoshi", label: "Satoshi", source: "Fontshare" },
+      { id: "Outfit", label: "Outfit", source: "Google OFL" },
+      { id: "Urbanist", label: "Urbanist", source: "Google OFL" },
+      { id: "Syne", label: "Syne", source: "Google OFL" },
+      { id: "Montserrat", label: "Montserrat", source: "Google OFL" },
+      { id: "Bricolage Grotesque", label: "Bricolage", source: "Google OFL" },
+    ];
+
+    const THEMES = {
+      dark:  { bg: "#000000", fg: "#FFFFFF", muted: "#9ca3af", mark: "#FFFFFF", accent: "#00E1BA" },
+      light: { bg: "#FFFFFF", fg: "#000000", muted: "#52525b", mark: "#000000", accent: "#0d9488" },
+      teal:  { bg: "#04060A", fg: "#FFFFFF", muted: "#94a3b8", mark: "#00E1BA", accent: "#00E1BA" },
+    };
+
+    const state = {
+      word1: "GEMILANG",
+      word2: "SPACE",
+      tagline: "Your tech friend",
+      word2Style: "light",
+      textCase: "lowercase",
+      layout: "left",
+      mark: "G",
+      font: "Syne",
+      fontSize: 44,
+      fontWeight: 600,
+      fontWeight2: 400,
+      tracking: 0.01,
+      tagSize: 19,
+      markSize: 86,
+      gap: 12,
+      theme: "teal",
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    // Clean SVG <mask> knockout — zero hairline anti-aliasing artifact!
+    function getMarkSvg(markType, size, fill) {
+      if (markType === "none") return "";
+      const maskInner =
+        markType === "G"
+          ? `<circle cx="152" cy="256" r="104" fill="#000000" />
+             <rect x="26" y="232" width="460" height="24" fill="#FFFFFF" />
+             <rect x="0" y="256" width="199" height="24" fill="#000000" />`
+          : `<circle cx="193" cy="256" r="127" fill="#000000" />
+             <rect x="26" y="220" width="460" height="36" fill="#FFFFFF" />
+             <rect x="272" y="256" width="240" height="36" fill="#000000" />`;
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${size}" height="${size}">
+  <defs>
+    <mask id="mask-${markType}-${size}">
+      <rect width="512" height="512" fill="#000000" />
+      <circle cx="256" cy="256" r="230" fill="#FFFFFF" />
+      ${maskInner}
+    </mask>
+  </defs>
+  <circle cx="256" cy="256" r="230" fill="${fill}" mask="url(#mask-${markType}-${size})" />
+</svg>`;
+    }
+
+    function mountFontStrip() {
+      const strip = el("fontStrip");
+      strip.innerHTML = "";
+      FONTS.forEach((f) => {
+        const card = document.createElement("button");
+        card.className = `font-card ${state.font === f.id ? "active" : ""}`;
+        card.innerHTML = `
+          <div class="sample" style="font-family: '${f.id}', sans-serif;">${state.word1 || "GEMILANG"}</div>
+          <div class="meta">${f.label} · ${f.source}</div>
+        `;
+        card.onclick = () => { state.font = f.id; render(); };
+        strip.appendChild(card);
+      });
+    }
+
+    function render() {
+      const t = THEMES[state.theme];
+      el("previewBox").style.background = t.bg;
+
+      const lockup = el("lockup");
+      lockup.className = `lockup layout-${state.layout}`;
+      lockup.style.gap = `${state.gap}px`;
+
+      el("markSlot").innerHTML = getMarkSvg(state.mark, state.markSize, t.mark);
+
+      const wordsRow = el("wordsRow");
+      wordsRow.style.gap = `${Math.round(state.fontSize * 0.24)}px`;
+      wordsRow.style.fontFamily = `'${state.font}', sans-serif`;
+      wordsRow.style.fontSize = `${state.fontSize}px`;
+      wordsRow.style.letterSpacing = `${state.tracking}em`;
+      wordsRow.style.textTransform = state.textCase;
+      wordsRow.style.lineHeight = "1";
+
+      const w1 = el("word1El");
+      w1.textContent = state.word1;
+      w1.style.color = t.fg;
+      w1.style.fontWeight = state.fontWeight;
+
+      const w2 = el("word2El");
+      w2.textContent = state.word2;
+      w2.style.display = state.word2.trim() ? "inline" : "none";
+      w2.style.fontWeight = state.fontWeight2;
+      w2.style.color = state.word2Style === "accent" ? t.accent : t.fg;
+      w2.style.opacity = state.word2Style === "light" ? "0.8" : "1";
+
+      const tag = el("taglineEl");
+      tag.textContent = state.tagline;
+      tag.style.display = state.tagline.trim() ? "block" : "none";
+      tag.style.fontFamily = `'${state.font}', sans-serif`;
+      tag.style.fontSize = `${state.tagSize}px`;
+      tag.style.fontWeight = 500;
+      tag.style.letterSpacing = "0.24em";
+      tag.style.color = t.muted;
+      tag.style.marginTop = `${Math.max(6, Math.round(state.fontSize * 0.14))}px`;
+
+      el("vMarkSize").textContent = `${state.markSize}px`;
+      el("vGap").textContent = `${state.gap}px`;
+      el("vFontSize").textContent = `${state.fontSize}px`;
+      el("vWeight").textContent = state.fontWeight;
+      el("vWeight2").textContent = state.fontWeight2;
+      el("vTracking").textContent = `${state.tracking.toFixed(2)}em`;
+      el("vTagSize").textContent = `${state.tagSize}px`;
+
+      el("promptOut").value =
+`Pasang Brand Lockup GEMILANG:
+- Layout: ${state.layout} (mark=${state.mark}, size=${state.markSize}px, gap=${state.gap}px)
+- Kata 1: "${state.word1}" (weight=${state.fontWeight}) | Kata 2: "${state.word2}" (weight=${state.fontWeight2}, style=${state.word2Style})
+- Tagline: "${state.tagline}" (${state.tagSize}px, tracking 0.24em)
+- Font: ${state.font} (${state.fontSize}px, tracking ${state.tracking.toFixed(2)}em, case=${state.textCase})
+- Tema: ${state.theme}`;
+
+      mountFontStrip();
+    }
+
+    el("word1Input").oninput = (e) => { state.word1 = e.target.value; render(); };
+    el("word2Input").oninput = (e) => { state.word2 = e.target.value; render(); };
+    el("taglineInput").oninput = (e) => { state.tagline = e.target.value; render(); };
+    el("markSize").oninput = (e) => { state.markSize = +e.target.value; render(); };
+    el("gap").oninput = (e) => { state.gap = +e.target.value; render(); };
+    el("fontSize").oninput = (e) => { state.fontSize = +e.target.value; render(); };
+    el("fontWeight").oninput = (e) => { state.fontWeight = +e.target.value; render(); };
+    el("fontWeight2").oninput = (e) => { state.fontWeight2 = +e.target.value; render(); };
+    el("tracking").oninput = (e) => { state.tracking = +e.target.value / 100; render(); };
+    el("tagSize").oninput = (e) => { state.tagSize = +e.target.value; render(); };
+
+    const bindChips = (containerId, attr, key) => {
+      document.querySelectorAll(`#${containerId} .chip`).forEach((b) => {
+        b.onclick = () => {
+          state[key] = b.dataset[attr];
+          document.querySelectorAll(`#${containerId} .chip`).forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          render();
+        };
+      });
+    };
+    bindChips("word2StyleChips", "w2", "word2Style");
+    bindChips("caseChips", "case", "textCase");
+    bindChips("layoutChips", "layout", "layout");
+    bindChips("markChips", "mark", "mark");
+    bindChips("themeChips", "theme", "theme");
+
+    el("copyPromptBtn").onclick = async () => {
+      await navigator.clipboard.writeText(el("promptOut").value);
+      el("copyPromptBtn").textContent = "Tersalin!";
+      setTimeout(() => { el("copyPromptBtn").textContent = "Salin Prompt Lockup"; }, 1600);
+    };
+
+    el("exportMarkSvgBtn").onclick = () => {
+      if (state.mark === "none") return;
+      const t = THEMES[state.theme];
+      const svg = getMarkSvg(state.mark, 512, t.mark);
+      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `logo-${state.mark.toLowerCase()}.svg`;
+      a.click();
+    };
+
+    el("exportPngBtn").onclick = async () => {
+      await document.fonts.ready;
+      const t = THEMES[state.theme];
+      const scale = 2;
+      const W = 1280 * scale;
+      const H = 560 * scale;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = t.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const fmt = (s) =>
+        state.textCase === "uppercase" ? s.toUpperCase() :
+        state.textCase === "lowercase" ? s.toLowerCase() : s;
+
+      const t1 = fmt(state.word1);
+      const t2 = fmt(state.word2);
+      const fSize = state.fontSize * scale;
+      const spaceW = t2 ? fSize * 0.24 : 0;
+
+      ctx.font = `${state.fontWeight} ${fSize}px "${state.font}", sans-serif`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = `${state.tracking}em`;
+      const w1W = ctx.measureText(t1).width;
+
+      const w2Weight = state.fontWeight2;
+      ctx.font = `${w2Weight} ${fSize}px "${state.font}", sans-serif`;
+      const w2W = t2 ? ctx.measureText(t2).width : 0;
+      const textTotalW = w1W + spaceW + w2W;
+
+      const markPx = state.mark === "none" ? 0 : state.markSize * scale;
+      const gapPx = state.mark === "none" ? 0 : state.gap * scale;
+      const hasTag = Boolean(state.tagline.trim());
+      const tagPx = state.tagSize * scale;
+      const tagGap = hasTag ? Math.max(12, Math.round(fSize * 0.14)) : 0;
+
+      let markImg = null;
+      if (state.mark !== "none") {
+        const svgStr = getMarkSvg(state.mark, 512, t.mark);
+        const url = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+        markImg = await new Promise((res) => {
+          const img = new Image();
+          img.onload = () => { URL.revokeObjectURL(url); res(img); };
+          img.src = url;
+        });
+      }
+
+      if (state.layout === "top") {
+        const blockH = markPx + (markPx ? gapPx : 0) + fSize + (hasTag ? tagGap + tagPx : 0);
+        let curY = (H - blockH) / 2;
+        if (markImg) {
+          ctx.drawImage(markImg, (W - markPx) / 2, curY, markPx, markPx);
+          curY += markPx + gapPx;
+        }
+        const tx = (W - textTotalW) / 2;
+        const ty = curY + fSize / 2;
+        ctx.textBaseline = "middle";
+        ctx.font = `${state.fontWeight} ${fSize}px "${state.font}", sans-serif`;
+        ctx.fillStyle = t.fg;
+        ctx.fillText(t1, tx, ty);
+        if (t2) {
+          ctx.font = `${w2Weight} ${fSize}px "${state.font}", sans-serif`;
+          ctx.fillStyle = state.word2Style === "accent" ? t.accent : t.fg;
+          ctx.globalAlpha = state.word2Style === "light" ? 0.8 : 1;
+          ctx.fillText(t2, tx + w1W + spaceW, ty);
+          ctx.globalAlpha = 1;
+        }
+        if (hasTag) {
+          ctx.font = `500 ${tagPx}px "${state.font}", sans-serif`;
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "0.24em";
+          ctx.fillStyle = t.muted;
+          ctx.textAlign = "center";
+          ctx.fillText(state.tagline, W / 2, curY + fSize + tagGap + tagPx / 2);
+          ctx.textAlign = "left";
+        }
+      } else {
+        const totalW = markPx + gapPx + textTotalW;
+        const startX = (W - totalW) / 2;
+        const markX = state.layout === "right" ? startX + textTotalW + gapPx : startX;
+        const textX = state.layout === "right" ? startX : startX + markPx + gapPx;
+        if (markImg) {
+          ctx.drawImage(markImg, markX, (H - markPx) / 2, markPx, markPx);
+        }
+        const textBlockH = fSize + (hasTag ? tagGap + tagPx : 0);
+        const topY = (H - textBlockH) / 2;
+        const ty = topY + fSize / 2;
+        ctx.textBaseline = "middle";
+        ctx.font = `${state.fontWeight} ${fSize}px "${state.font}", sans-serif`;
+        ctx.fillStyle = t.fg;
+        ctx.fillText(t1, textX, ty);
+        if (t2) {
+          ctx.font = `${w2Weight} ${fSize}px "${state.font}", sans-serif`;
+          ctx.fillStyle = state.word2Style === "accent" ? t.accent : t.fg;
+          ctx.globalAlpha = state.word2Style === "light" ? 0.8 : 1;
+          ctx.fillText(t2, textX + w1W + spaceW, ty);
+          ctx.globalAlpha = 1;
+        }
+        if (hasTag) {
+          ctx.font = `500 ${tagPx}px "${state.font}", sans-serif`;
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "0.24em";
+          ctx.fillStyle = t.muted;
+          ctx.fillText(state.tagline, textX, topY + fSize + tagGap + tagPx / 2);
+        }
+      }
+
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = `gemilang-lockup-${state.layout}-${state.font.toLowerCase().replace(/\s+/g, "-")}.png`;
+      a.click();
+    };
+
+    render();
+  </script>
+</body>
+</html>

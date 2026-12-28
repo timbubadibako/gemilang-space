@@ -17,7 +17,7 @@ export function Footer({ lang }: FooterProps) {
   const footerData = cms.footer || {
     address: "Kuningan & Cirebon, Jawa Barat • Layanan Remote Seluruh Indonesia",
     copyrightYear: "2026",
-    badgeText: "Dibangun dengan presisi rekayasa & integritas ⚡",
+    badgeText: "Dibangun dengan presisi rekayasa & integritas",
     socials: [
       { name: "X.COM", href: "https://x.com" },
       { name: "LINKEDIN", href: "https://linkedin.com" },
@@ -62,11 +62,8 @@ export function Footer({ lang }: FooterProps) {
   )}`;
 
   return (
-    <footer className="relative w-full text-white pt-12 sm:pt-16 lg:pt-20 pb-0 overflow-hidden z-30 -mt-24 sm:-mt-32 lg:-mt-44 bg-gradient-to-b from-[#04060A]/30 via-[#04060A]/90 to-[#04060A] backdrop-blur-[6px]">
+    <footer className="relative w-full text-white pt-16 sm:pt-20 lg:pt-24 pb-0 overflow-hidden z-30 bg-[#04060A] border-t border-white/10">
       
-      {/* Top subtle feathered fade to completely remove sharp line cuts */}
-      <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-[#04060A]/40 pointer-events-none" />
-
       {/* Background Subtle Ambient Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-b from-[var(--theme-accent)]/15 to-transparent blur-[140px] pointer-events-none" />
 
@@ -85,69 +82,54 @@ export function Footer({ lang }: FooterProps) {
             </Link>
 
             {/* Studio Narrative Description */}
-            <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed max-w-sm mb-8 font-normal">
+            <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed max-w-sm mb-4 font-normal">
               {lang === "id"
-                ? "Gemilang adalah studio rekayasa teknologi dan produk digital founder-led. Kami membangun website toko cepat, sistem kasir (POS), integrasi WhatsApp, dan menyediakan tim IT on-demand bulanan untuk UMKM & bisnis berkembang."
-                : "Gemilang is a founder-led engineering studio delivering fast web stores, retail POS systems, WhatsApp automation, and dedicated on-demand tech squads for growing businesses."}
+                ? "Partner teknologi yang enak diajak ngobrol — bantu bisnismu bikin website cepat, sistem kasir toko, otomasi WhatsApp, sampai aplikasi custom."
+                : "Your tech friend for fast websites, retail POS systems, WhatsApp automation, and custom software built for daily operations."}
             </p>
-
-            {/* Start a Project Pill Button */}
-            <div className="pt-1">
-              <Button
-                variant="expand-primary"
-                size="md"
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {lang === "id" ? "Diskusi WhatsApp" : "Discuss on WhatsApp"}
-              </Button>
-            </div>
+            <span className="text-xs font-mono tracking-[0.2em] uppercase text-[var(--theme-accent)]">
+              Your tech friend
+            </span>
           </div>
 
           {/* Column 1: Gemilang Nav */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight mb-4">
+            <h3 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight mb-4">
               Gemilang
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs sm:text-[13px] text-neutral-300 font-normal">
               <div>
-                <a href="#about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white transition-colors">
                   {lang === "id" ? "Tentang Kami" : "About"}
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#careers" className="hover:text-white transition-colors">
+                <Link href="/about#careers" className="hover:text-white transition-colors">
                   {lang === "id" ? "Karir" : "Careers"}
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#works" className="hover:text-white transition-colors">
+                <Link href="/#works" className="hover:text-white transition-colors">
                   {lang === "id" ? "Karya (Studi Kasus)" : "Works (Case)"}
-                </a>
+                </Link>
               </div>
               <div className="flex items-center gap-2">
-                <a href="#showcase" className="hover:text-white transition-colors">
+                <Link href="/showcase" className="hover:text-white transition-colors">
                   Showcase
-                </a>
+                </Link>
                 <span className="text-[9px] font-mono uppercase bg-[var(--theme-accent)] text-[var(--theme-accent-text)] px-1.5 py-0.5 rounded font-bold leading-none">
                   NEW
                 </span>
               </div>
               <div>
-                <a href="#testimonials" className="hover:text-white transition-colors">
+                <Link href="/#testimonials" className="hover:text-white transition-colors">
                   {lang === "id" ? "Testimoni Klien" : "Testimonials"}
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#blog" className="hover:text-white transition-colors">
+                <Link href="/blog" className="hover:text-white transition-colors">
                   Blog
-                </a>
-              </div>
-              <div>
-                <a href="#deck" className="hover:text-white transition-colors">
-                  Studio Deck
-                </a>
+                </Link>
               </div>
               <div>
                 <a href={waUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
@@ -159,44 +141,44 @@ export function Footer({ lang }: FooterProps) {
 
           {/* Column 2: Services Nav */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight mb-4">
+            <h3 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight mb-4">
               {lang === "id" ? "Layanan" : "Services"}
-            </h4>
+            </h3>
             <div className="space-y-2.5 text-xs sm:text-[13px] text-neutral-300 font-normal">
               <div>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Product Design
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Landing Page Design
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   UI/UX Design
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Website Design
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Design System Setup
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   UX Audit and Optimization
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Mobile App Design
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -204,97 +186,46 @@ export function Footer({ lang }: FooterProps) {
           {/* Column 3: Design Subscription Nav */}
           <div className="lg:col-span-2 space-y-3.5">
             <div className="flex items-center gap-2 mb-4">
-              <h4 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight">
+              <h3 className="text-sm sm:text-[15px] font-semibold text-white tracking-tight">
                 {lang === "id" ? "Langganan" : "Design Subscription"}
-              </h4>
+              </h3>
               <span className="text-[9px] font-mono uppercase bg-[var(--theme-accent)] text-[var(--theme-accent-text)] px-1.5 py-0.5 rounded font-bold leading-none">
                 NEW
               </span>
             </div>
             <div className="space-y-2.5 text-xs sm:text-[13px] text-neutral-300 font-normal">
               <div>
-                <a href="#pricing" className="hover:text-white transition-colors">
+                <Link href="/#pricing" className="hover:text-white transition-colors">
                   Brand Identity Design
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#pricing" className="hover:text-white transition-colors">
+                <Link href="/#pricing" className="hover:text-white transition-colors">
                   Logo Design
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#pricing" className="hover:text-white transition-colors">
+                <Link href="/#pricing" className="hover:text-white transition-colors">
                   Framer Development
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#pricing" className="hover:text-white transition-colors">
+                <Link href="/#pricing" className="hover:text-white transition-colors">
                   Growth &amp; Launch
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#pricing" className="hover:text-white transition-colors">
+                <Link href="/#pricing" className="hover:text-white transition-colors">
                   Pitch Deck Design
-                </a>
+                </Link>
               </div>
               <div>
-                <a href="#pricing" className="hover:text-white transition-colors">
+                <Link href="/#pricing" className="hover:text-white transition-colors">
                   Sales Deck Design
-                </a>
+                </Link>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* ============================================================== */}
-        {/* ROW 2: WE DESIGN FOR / POPULAR CASE STUDIES / RESOURCES        */}
-        {/* ============================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 py-12 sm:py-16 border-b border-white/10">
-          
-          {/* We Design For */}
-          <div className="lg:col-span-4">
-            <h4 className="text-sm sm:text-[15px] font-semibold text-white mb-5 tracking-tight">
-              {lang === "id" ? "Bidang Desain Mitra" : "We Design For"}
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat, idx) => (
-                <span
-                  key={idx}
-                  className="text-[10px] font-mono font-medium text-neutral-300 bg-white/[0.05] border border-white/10 px-3 py-1.5 rounded-full uppercase hover:bg-white/10 transition-colors"
-                >
-                  {cat}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Popular Case Studies */}
-          <div className="lg:col-span-5">
-            <h4 className="text-sm sm:text-[15px] font-semibold text-white mb-5 tracking-tight">
-              {lang === "id" ? "Studi Kasus Populer" : "Popular Case Studies"}
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-[13px] text-neutral-300 font-normal">
-              {caseStudies.map((cs, idx) => (
-                <li key={idx} className="flex items-baseline gap-1.5 hover:text-white transition-colors">
-                  <span>{cs.title}</span>
-                  {cs.highlight && (
-                    <span className="font-bold text-white">{cs.highlight}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div className="lg:col-span-3">
-            <h4 className="text-sm sm:text-[15px] font-semibold text-white mb-5 tracking-tight">
-              {lang === "id" ? "Sumber Daya" : "Resources"}
-            </h4>
-            <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed max-w-xs font-normal">
-              Create UI — World&apos;s largest design system &amp; react component library.
-            </p>
-          </div>
-
         </div>
 
         {/* ============================================================== */}
@@ -329,17 +260,22 @@ export function Footer({ lang }: FooterProps) {
 
           <div className="flex flex-col md:items-end gap-2 text-[11px]">
             <p className="font-semibold text-white flex items-center gap-1.5">
-              {footerData.badgeText || "Dibangun dengan presisi rekayasa & integritas ⚡"}
+              {footerData.badgeText && footerData.badgeText !== "Dibangun dengan presisi rekayasa & integritas"
+                ? footerData.badgeText
+                : "Your tech friend"}
             </p>
             <div className="flex items-center gap-4 text-neutral-400">
-              <Link href="#pricing" className="hover:text-white transition-colors">
-                Paket Mulai 1.5 Jt
+              <Link href="/works" className="hover:text-white transition-colors">
+                {lang === "id" ? "Karya" : "Works"}
               </Link>
-              <Link href="#services" className="hover:text-white transition-colors">
-                Layanan
+              <Link href="/services" className="hover:text-white transition-colors">
+                {lang === "id" ? "Layanan" : "Services"}
               </Link>
-              <Link href="#works" className="hover:text-white transition-colors">
-                Portofolio
+              <Link href="/blog" className="hover:text-white transition-colors">
+                {lang === "id" ? "Catatan" : "Notes"}
+              </Link>
+              <Link href="/contact" className="hover:text-white transition-colors">
+                {lang === "id" ? "Kontak" : "Contact"}
               </Link>
             </div>
           </div>
@@ -348,23 +284,25 @@ export function Footer({ lang }: FooterProps) {
       </div>
 
       {/* ============================================================== */}
-      {/* ROW 5: GIANT SIGNATURE DISPLAY: GEMILANG LOGO                  */}
+      {/* ROW 5: GIANT SIGNATURE DISPLAY: GEMILANG WORDMARK              */}
       {/* ============================================================== */}
-      <div 
-        className="w-full max-w-[1440px] mx-auto select-none overflow-hidden flex justify-end items-end px-5 sm:px-7 lg:px-8 pt-4 pb-6 relative -mb-1"
-      >
+      <div className="w-full max-w-[1440px] mx-auto select-none overflow-hidden px-5 sm:px-7 lg:px-8 pt-2 pb-4 relative">
         <div
-          className="w-full flex justify-end items-center"
+          className="w-full text-right pointer-events-none"
           style={{
-            maskImage: "linear-gradient(0deg, rgba(0,0,0,0) 5%, rgba(0,0,0,1) 90%)",
-            WebkitMaskImage: "linear-gradient(0deg, rgba(0,0,0,0) 5%, rgba(0,0,0,1) 90%)",
+            maskImage: "linear-gradient(0deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.95) 85%)",
+            WebkitMaskImage: "linear-gradient(0deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.95) 85%)",
           }}
         >
-          <GemilangLogo
-            className="h-16 sm:h-20 md:h-24 lg:h-28 ml-auto opacity-85 pointer-events-none"
-            textColor="rgba(255, 255, 255, 0.75)"
-            alt="Gemilang"
-          />
+          <span
+            className="block font-semibold lowercase tracking-[-0.02em] leading-[0.88] text-white/80"
+            style={{
+              fontFamily: "var(--font-syne), 'Syne', sans-serif",
+              fontSize: "clamp(2.4rem, 9.2vw, 8.4rem)",
+            }}
+          >
+            gemilang
+          </span>
         </div>
       </div>
 

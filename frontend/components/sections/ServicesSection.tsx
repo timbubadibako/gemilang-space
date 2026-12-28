@@ -124,8 +124,8 @@ const servicesData: ServiceItem[] = [
       en: ["Dedicated Full-Stack Engineer", "Unlimited Feature Requests", "24/7 Server Monitoring & Backups"],
     },
     col2: {
-      id: ["Rp 6.5 Juta / Bulan", "Bisa Jeda / Stop Kapan Saja", "Grup Koordinasi WhatsApp Khusus"],
-      en: ["IDR 6.5M / Month Retainer", "Pause or Cancel Anytime", "Dedicated WhatsApp Sprint Channel"],
+      id: ["Rp 4 Juta / Bulan", "Bisa Jeda / Stop Kapan Saja", "Grup Koordinasi WhatsApp Khusus"],
+      en: ["IDR 4M / Month Retainer", "Pause or Cancel Anytime", "Dedicated WhatsApp Sprint Channel"],
     },
     description: {
       id: "Punya tim IT sendiri tanpa pusing biaya rekrutmen, BPJS, dan THR kantor. Kami menjadi mitra engineering bulanan yang siap mengeksekusi semua ide dan perbaikan teknis bisnis Anda.",
@@ -169,7 +169,7 @@ export function ServicesSection({ lang }: ServicesSectionProps) {
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 lg:gap-12">
             {/* Left: Eyebrow + Headline */}
             <div className="max-w-xl">
-              <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-[#00E1BA] uppercase">
+              <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.08em] text-[var(--theme-accent)] uppercase">
                 {lang === "id" ? "KATALOG LAYANAN DIGITAL" : "DIGITAL SERVICES CATALOG"}
               </p>
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-bold tracking-[-0.04em] text-white leading-[1.12] mt-3">
@@ -221,7 +221,7 @@ export function ServicesSection({ lang }: ServicesSectionProps) {
                 >
                   <div className="flex items-baseline gap-4 sm:gap-8 flex-1 min-w-0 pr-4">
                     {/* Service Number (01, 02, etc.) */}
-                    <span className="font-mono text-xs sm:text-sm font-semibold text-neutral-400 w-8 sm:w-12 shrink-0 transition-colors group-hover:text-neutral-900">
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-neutral-600 w-8 sm:w-12 shrink-0 transition-colors group-hover:text-neutral-900">
                       {service.number}
                     </span>
 
@@ -235,7 +235,7 @@ export function ServicesSection({ lang }: ServicesSectionProps) {
                   <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center shrink-0 text-neutral-900">
                     <Plus
                       className={`w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                        isOpen ? "rotate-45 text-[#00E1BA]" : "group-hover:scale-110"
+                        isOpen ? "rotate-45 text-[var(--theme-accent)]" : "group-hover:scale-110"
                       }`}
                     />
                   </div>

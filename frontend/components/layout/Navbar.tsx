@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { GemilangLogo } from "@/components/ui/GemilangLogo";
 import { NavItem } from "@/types/content";
@@ -33,6 +34,7 @@ export function Navbar({
   theme = "dark",
   onOpenEstimator,
 }: NavbarProps) {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [isRendered, setIsRendered] = useState(false);
@@ -133,70 +135,61 @@ export function Navbar({
     work: {
       sections: [
         {
-          title: { id: "Koleksi Karya", en: "Portfolio" },
+          title: { id: "Eksplorasi", en: "Explore" },
           links: [
-            { label: { id: "Semua Karya Terpilih", en: "All Selected Works" }, href: "/works" },
-            { label: { id: "Showcase Eksplorasi & Lab", en: "Lab & Experiments" }, href: "/showcase", tag: "LAB" },
+            { label: { id: "Semua Karya & Proyek", en: "All Selected Works" }, href: "/works" },
+            { label: { id: "Layanan & Solusi", en: "Services & Solutions" }, href: "/services" },
           ],
         },
         {
-          title: { id: "Studi Kasus", en: "Case Studies" },
+          title: { id: "Studi Kasus Pilihan", en: "Featured Case Studies" },
           links: [
-            { label: { id: "PT DAVID POS (Offline-First)", en: "PT DAVID POS (Offline-First)" }, href: "/works" },
-            { label: { id: "Fermion Coffee Roastery", en: "Fermion Coffee Roastery" }, href: "/works" },
-            { label: { id: "Desa Digital Cikalahang", en: "Desa Digital Cikalahang" }, href: "/works" },
-          ],
-        },
-      ],
-    },
-    services: {
-      sections: [
-        {
-          title: { id: "Produk & Sistem", en: "Core Systems" },
-          links: [
-            { label: { id: "Custom Software & Web Platform", en: "Custom Software & Web" }, href: "/services" },
-            { label: { id: "Aplikasi Mobile (iOS & Android)", en: "Mobile Apps (iOS & Android)" }, href: "/services" },
-            { label: { id: "Sistem Kasir (POS) & Hardware", en: "POS & Hardware Systems" }, href: "/services" },
-          ],
-        },
-        {
-          title: { id: "Inovasi & AI", en: "AI & Automations" },
-          links: [
-            { label: { id: "Otomasi Workflow & WhatsApp", en: "Workflow & WhatsApp Bots" }, href: "/services", tag: "HOT" },
-            { label: { id: "Cloud DevOps & Database Supabase", en: "DevOps & Supabase Setup" }, href: "/services" },
-            { label: { id: "Arsitektur Offline-First RS-232", en: "Offline-First Architectures" }, href: "/services" },
+            { label: { id: "PT David Beckham — POS & RS232", en: "PT David Beckham — Offline POS" }, href: "/works/pt-david-pos" },
+            { label: { id: "Fermion Coffee Roastery", en: "Fermion Coffee Roastery" }, href: "/works/fermion-roastery" },
+            { label: { id: "Desa Digital Cikalahang", en: "Desa Digital Portal" }, href: "/works/desa-digital" },
           ],
         },
       ],
     },
-    company: {
+    studio: {
       sections: [
         {
-          title: { id: "Tentang Kami", en: "Company" },
+          title: { id: "Kenalan", en: "Get to Know Us" },
           links: [
-            { label: { id: "Profil Studio & Engineer", en: "Studio & Team Profile" }, href: "/about" },
-            { label: { id: "FAQ & Tanya Jawab", en: "FAQ & Guarantees" }, href: "/faq" },
+            { label: { id: "Tentang Gemilang", en: "About Gemilang" }, href: "/about" },
+            { label: { id: "Catatan & Devlogs", en: "Notes & Devlogs" }, href: "/blog" },
           ],
         },
         {
-          title: { id: "Wawasan & Kontak", en: "Resources" },
+          title: { id: "Ngobrol", en: "Let's Talk" },
           links: [
-            { label: { id: "Blog & Devlogs Rekayasa", en: "Engineering Devlogs" }, href: "/blog" },
-            { label: { id: "Kontak & Konsultasi Langsung", en: "Contact & Discovery Call" }, href: "/contact" },
+            { label: { id: "Halaman Kontak", en: "Contact Page" }, href: "/contact" },
+            { label: { id: "Chat WhatsApp Langsung", en: "Direct WhatsApp Chat" }, href: waUrl },
           ],
         },
       ],
     },
   };
 
+  const compactNavItems = navItems;
+
+  const isItemActive = (item: NavItem) => {
+    if (!pathname) return false;
+    if (item.id === "studio") {
+      return pathname.startsWith("/about") || pathname.startsWith("/contact");
+    }
+    return pathname === item.href || pathname.startsWith(`${item.href}/`);
+  };
+
   return (
+    <>
     <header
       className={`sticky top-0 w-full border-b transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] z-50 shrink-0 ${
         navVisible ? "translate-y-0" : "-translate-y-full"
       } ${
         isLight
-          ? "border-neutral-200/80 bg-[#FFFFFF]/95 text-neutral-950 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
-          : "border-[#28282B] bg-[#04060A]/95 text-white backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
+          ? "border-neutral-200/70 bg-white/70 text-neutral-950 backdrop-blur-xl shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+          : "border-white/10 bg-[#04060A]/65 text-white backdrop-blur-xl shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
       }`}
       onMouseLeave={handleClose}
     >
@@ -205,7 +198,8 @@ export function Navbar({
         {/* Left: Gemilang Dynamic Brand Logo */}
         <Link href="/" className="flex items-center select-none group py-1" aria-label="Gemilang Home">
           <GemilangLogo
-            className="h-[25px] sm:h-[28px]"
+            className="h-9 sm:h-10 gap-3"
+            textClassName="text-xl sm:text-2xl tracking-[-0.02em]"
             textColor={isLight ? "#0A0D14" : "#FFFFFF"}
             alt="Gemilang"
           />
@@ -215,9 +209,10 @@ export function Navbar({
         <nav className={`hidden md:flex items-center gap-8 text-[13.5px] font-medium h-full ${
           isLight ? "text-neutral-600" : "text-neutral-300"
         }`}>
-          {navItems.map((item) => {
+          {compactNavItems.map((item) => {
             const hasSub = item.hasDropdown && Boolean(linearData[item.id]);
             const isOpen = isVisible && activeMenu === item.id;
+            const isActive = isItemActive(item);
 
             return (
               <div
@@ -230,25 +225,30 @@ export function Navbar({
               >
                 <Link
                   href={item.href}
-                  className={`inline-flex items-center gap-1.5 transition-colors duration-200 py-2 cursor-pointer ${
-                    isOpen
-                      ? isLight ? "text-neutral-950 font-bold" : "text-white font-bold"
+                  className={`relative inline-flex items-center gap-1.5 transition-colors duration-200 py-2 cursor-pointer ${
+                    isOpen || isActive
+                      ? isLight ? "text-neutral-950 font-semibold" : "text-white font-semibold"
                       : isLight ? "hover:text-neutral-950" : "hover:text-white"
                   }`}
                 >
                   <span>{item.label[currentLang]}</span>
 
-                  {item.badge && (
-                    <span className="bg-[var(--theme-accent)] text-[var(--theme-accent-text)] text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">
-                      {item.badge}
-                    </span>
-                  )}
-
                   {item.hasDropdown && (
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        isOpen ? "rotate-180 text-[var(--theme-accent)]" : "opacity-50"
+                        isOpen
+                          ? "rotate-180 text-[var(--theme-accent)]"
+                          : isActive
+                          ? "text-[var(--theme-accent)]"
+                          : "opacity-50"
                       }`}
+                    />
+                  )}
+
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[var(--theme-accent)]"
                     />
                   )}
                 </Link>
@@ -257,52 +257,38 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Right Actions: ID/EN Switcher + CTA */}
-        <div className="flex items-center gap-3 sm:gap-3.5">
-          <div className={`h-10 flex items-center p-1 rounded-full border text-xs font-semibold backdrop-blur-md shadow-xs ${
-            isLight ? "bg-neutral-200/80 border-neutral-300/80" : "bg-[#141721] border-white/10"
-          }`}>
-            <button
-              type="button"
-              onClick={() => onLangChange("id")}
-              className={`h-full px-3 flex items-center justify-center rounded-full transition-all text-[11px] font-mono cursor-pointer ${
-                currentLang === "id"
-                  ? "bg-white text-neutral-950 font-bold shadow-xs"
-                  : isLight ? "text-neutral-600 hover:text-neutral-950" : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              ID
-            </button>
-            <button
-              type="button"
-              onClick={() => onLangChange("en")}
-              className={`h-full px-3 flex items-center justify-center rounded-full transition-all text-[11px] font-mono cursor-pointer ${
-                currentLang === "en"
-                  ? "bg-white text-neutral-950 font-bold shadow-xs"
-                  : isLight ? "text-neutral-600 hover:text-neutral-950" : "text-neutral-400 hover:text-white"
-              }`}
-            >
-              EN
-            </button>
-          </div>
+        {/* Right Actions: Minimal ID/EN + Primary CTA */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onLangChange(currentLang === "id" ? "en" : "id")}
+            className={`h-9 px-3 rounded-full text-[11px] font-mono font-semibold tracking-wider border transition-colors cursor-pointer ${
+              isLight
+                ? "border-neutral-300 text-neutral-700 hover:text-neutral-950 hover:border-neutral-400"
+                : "border-white/10 text-neutral-400 hover:text-white hover:border-white/25"
+            }`}
+            title="Switch Language"
+          >
+            {currentLang.toUpperCase()}
+          </button>
 
           {onOpenEstimator ? (
             <Button
-              variant="translucent"
+              variant="primary"
               size="sm"
               onClick={onOpenEstimator}
-              className="hidden sm:inline-flex h-10"
+              className="hidden sm:inline-flex h-9 px-4 bg-[var(--theme-accent)] text-[var(--theme-accent-text)] hover:bg-[var(--theme-accent-hover)] border-none font-semibold"
             >
               {ctaLabel}
             </Button>
           ) : (
             <Button
-              variant="translucent"
+              variant="primary"
               size="sm"
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex h-10"
+              className="hidden sm:inline-flex h-9 px-4 bg-[var(--theme-accent)] text-[var(--theme-accent-text)] hover:bg-[var(--theme-accent-hover)] border-none font-semibold"
             >
               {ctaLabel}
             </Button>
@@ -319,13 +305,14 @@ export function Navbar({
         </div>
 
       </div>
+    </header>
 
       {/* ============================================================== */}
-      {/* LINEAR / APPLE FULL-WIDTH SLIM BAR (Clean Pure Typography)     */}
+      {/* BLURRY GLASS DROPDOWN (Sibling of header so backdrop-filter works!) */}
       {/* ============================================================== */}
       {isRendered && activeMenu && linearData[activeMenu] && (
         <div
-          className={`hidden md:block absolute left-0 right-0 top-full w-full border-b backdrop-blur-2xl z-40 origin-top transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`hidden md:block fixed left-0 right-0 top-20 sm:top-[84px] w-full border-b z-40 origin-top transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isVisible
               ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
               : "opacity-0 -translate-y-3 scale-[0.99] pointer-events-none"
@@ -335,8 +322,10 @@ export function Navbar({
               : "shadow-[0_24px_48px_-12px_rgba(0,0,0,0.55)]"
           }`}
           style={{
-            backgroundColor: isLight ? "rgba(255, 255, 255, 0.97)" : "rgba(8, 10, 15, 0.97)",
-            borderColor: isLight ? "rgba(229, 231, 235, 0.95)" : "rgba(255, 255, 255, 0.1)",
+            backgroundColor: isLight ? "rgba(255, 255, 255, 0.68)" : "rgba(6, 9, 15, 0.58)",
+            borderColor: isLight ? "rgba(229, 231, 235, 0.65)" : "rgba(255, 255, 255, 0.12)",
+            backdropFilter: "blur(24px) saturate(160%)",
+            WebkitBackdropFilter: "blur(24px) saturate(160%)",
           }}
           onMouseEnter={cancelClose}
           onMouseLeave={handleClose}
@@ -440,6 +429,6 @@ export function Navbar({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

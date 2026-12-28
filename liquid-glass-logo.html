@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEMILANG — Liquid Glass Logo Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: #11141d;
+      --border: #232838;
+      --text: #eef2f8;
+      --muted: #94a3b8;
+      --accent: #00e1ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+    }
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+    }
+    .stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      overflow: hidden;
+      min-height: 560px;
+    }
+    .backdrop {
+      position: relative;
+      width: min(760px, 94vw);
+      aspect-ratio: 16 / 10;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7);
+      perspective: 900px;
+    }
+    /* Background presets — clean architectural studio surfaces */
+    .bg-aurora {
+      background: linear-gradient(135deg, #062c25 0%, #0a1418 52%, #071b24 100%);
+    }
+    .bg-prism {
+      background: linear-gradient(135deg, #1c1917 0%, #292524 45%, #0f172a 100%);
+    }
+    .bg-grid {
+      background-color: #090d12;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px, 36px 36px;
+    }
+    .bg-obsidian {
+      background: #0a0d12;
+    }
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-video-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.25);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .glass-orb-wrap {
+      z-index: 2;
+    }
+
+    /* Floating glass lens — real blurred video layer masked to exact Logo G shape */
+    .glass-orb-wrap {
+      position: relative;
+      width: min(300px, 54vw);
+      height: min(300px, 54vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .glass-lens {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+    }
+    .glass-lens video {
+      position: absolute;
+      inset: -40px;
+      width: calc(100% + 80px);
+      height: calc(100% + 80px);
+      object-fit: cover;
+      filter: blur(22px) saturate(180%) brightness(1.18);
+      transform: scale(1.12);
+    }
+    .glass-lens-tint {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .glass-orb-wrap svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    .wordmark-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .wm-title {
+      font-family: "Syne", sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      line-height: 1;
+    }
+    .wm-title .w1 { font-weight: 600; }
+    .wm-title .w2 { font-weight: 400; opacity: 0.8; }
+    .wm-tag {
+      font-family: "Syne", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .panel {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    h1 { font-size: 16px; font-weight: 800; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0, 225, 186, 0.12);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .row label { color: var(--muted); }
+    .row span { font-family: ui-monospace, monospace; font-size: 12px; }
+    input[type="range"] {
+      grid-column: 1 / -1;
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button.btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a1f2c;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn.primary {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      color: #061310;
+      border-color: var(--accent);
+    }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div id="backdrop" class="backdrop bg-obsidian">
+      <video id="bgVideo" class="bg-video" autoplay loop muted playsinline src="./frontend/public/videos/wave-night.webm"></video>
+      <img id="bgImage" class="bg-video" src="./frontend/public/images/cta-aurora-bg.png" style="display:none;" alt="Backdrop" />
+      <div id="bgScrim" class="bg-video-scrim"></div>
+      <div id="orbWrap" class="glass-orb-wrap">
+        <canvas id="glassCanvas" width="512" height="512" style="width:100%;height:100%;display:block;"></canvas>
+      </div>
+      <div id="wordmarkRow" class="wordmark-row">
+        <div class="wm-title"><span class="w1">gemilang</span><span class="w2">.space</span></div>
+        <div class="wm-tag">Your tech friend</div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <div>
+      <h1>Liquid Glass Logo Studio</h1>
+      <p class="sub">Logo G dengan efek kaca cair, specular highlight, & refraksi.</p>
+    </div>
+
+    <div class="group">
+      <div class="group-title">1. Material Kaca (Tint)</div>
+      <div class="chips" id="tintChips">
+        <button class="chip active" data-tint="crystal">Crystal Clear</button>
+        <button class="chip" data-tint="teal">Gemilang Teal</button>
+        <button class="chip" data-tint="smoke">Obsidian Smoke</button>
+        <button class="chip" data-tint="iridescent">Iridescent</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">2. Latar Belakang (Video / Gambar Statis)</div>
+      <div class="chips" id="bgChips">
+        <button class="chip active" data-type="video" data-src="./frontend/public/videos/wave-night.webm">Wave Night</button>
+        <button class="chip" data-type="video" data-src="./frontend/public/videos/wave-morning.webm">Wave Morning</button>
+        <button class="chip" data-type="video" data-src="./frontend/public/videos/wave-noon.webm">Wave Noon</button>
+        <button class="chip" data-type="video" data-src="./frontend/public/videos/wave-afternoon.webm">Wave Afternoon</button>
+        <button class="chip" data-type="image" data-src="./frontend/public/images/cta-aurora-bg.png">Aurora PNG</button>
+        <button class="chip" data-type="image" data-src="./frontend/public/projects/fermion-roastery.webp">Fermion WebP</button>
+        <button class="chip" data-type="image" data-src="./frontend/public/projects/qiyar-media.webp">QFlow WebP</button>
+        <button class="chip" data-type="solid" data-src="">Obsidian Solid</button>
+      </div>
+      <label class="btn" style="text-align:center;display:block;cursor:pointer;">
+        Upload Gambar Sendiri (JPG/PNG/WebP)
+        <input type="file" id="uploadBg" accept="image/*" style="display:none;" />
+      </label>
+    </div>
+
+    <div class="group">
+      <div class="group-title">3. Parameter Optik Liquid Glass</div>
+      <div class="row">
+        <label>Refraksi Lensa (Displacement)</label><span id="vRefract">42</span>
+        <input type="range" id="refract" min="0" max="90" value="42" />
+      </div>
+      <div class="row">
+        <label>Blur Kaca (Backdrop Frost)</label><span id="vBlur">8px</span>
+        <input type="range" id="blurAmt" min="0" max="36" value="8" />
+      </div>
+      <div class="row">
+        <label>Specular Shine (Kilau)</label><span id="vShine">80%</span>
+        <input type="range" id="shine" min="20" max="100" value="80" />
+      </div>
+      <div class="row">
+        <label>Ketebalan Rim (Bevel)</label><span id="vRim">4px</span>
+        <input type="range" id="rim" min="1" max="14" value="4" />
+      </div>
+      <div class="row">
+        <label>Opasitas Tint Kaca</label><span id="vOpacity">10%</span>
+        <input type="range" id="opacity" min="0" max="50" value="10" />
+      </div>
+      <div class="chips" id="wmChips">
+        <button class="chip active" data-wm="on">Teks: ON</button>
+        <button class="chip" data-wm="off">Logo Only</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">4. Export</div>
+      <div class="actions">
+        <button class="btn primary" id="dlPng">Download PNG (1024×1024)</button>
+        <button class="btn" id="dlSvg">Download SVG Liquid</button>
+        <button class="btn" id="resetLight">Reset Cahaya</button>
+      </div>
+      <p class="hint">Gerakkan kursor di atas logo untuk melihat pantulan cahaya liquid glass secara real-time.</p>
+    </div>
+    <!-- Hidden SVG Filter for True Liquid Glass feDisplacementMap Refraction -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="liquidRefract" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+          <feImage id="dispMapImg" href="" result="dispMap" preserveAspectRatio="none" />
+          <feDisplacementMap id="dispR" in="SourceGraphic" in2="dispMap" scale="44" xChannelSelector="R" yChannelSelector="G" result="rShift" />
+          <feDisplacementMap id="dispG" in="SourceGraphic" in2="dispMap" scale="42" xChannelSelector="R" yChannelSelector="G" result="gShift" />
+          <feDisplacementMap id="dispB" in="SourceGraphic" in2="dispMap" scale="40" xChannelSelector="R" yChannelSelector="G" result="bShift" />
+          <feColorMatrix in="rShift" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rOnly" />
+          <feColorMatrix in="gShift" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="gOnly" />
+          <feColorMatrix in="bShift" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bOnly" />
+          <feBlend in="rOnly" in2="gOnly" mode="screen" result="rg" />
+          <feBlend in="rg" in2="bOnly" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
+  </aside>
+
+  <script>
+    const TINTS = {
+      crystal:    { c1: "#FFFFFF", c2: "#FFFFFF", c3: "#FFFFFF", rim1: "#FFFFFF", rim2: "#FFFFFF" },
+      teal:       { c1: "#A7FFF0", c2: "#00E1BA", c3: "#065F46", rim1: "#FFFFFF", rim2: "#00E1BA" },
+      smoke:      { c1: "#64748B", c2: "#1E293B", c3: "#020617", rim1: "#E2E8F0", rim2: "#FFFFFF" },
+      iridescent: { c1: "#E0F2FE", c2: "#00E1BA", c3: "#818CF8", rim1: "#FFFFFF", rim2: "#F472B6" },
+    };
+
+    const state = {
+      tint: "smoke",
+      bgType: "image", // video | image | solid
+      bgSrc: "./frontend/public/images/cta-aurora-bg.png",
+      refract: 36,
+      shine: 0.80,
+      rim: 4,
+      blur: 16,
+      opacity: 0.10,
+      showWordmark: true,
+      lightX: 165,
+      lightY: 145,
+    };
+
+    // Generate Snell's-law convex meniscus displacement map (R = dX, G = dY)
+    function buildDisplacementMapDataUri(size = 256) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      const img = ctx.createImageData(size, size);
+      const data = img.data;
+      const half = size / 2;
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const dx = (x - half) / half;
+          const dy = (y - half) / half;
+          const dist = Math.hypot(dx, dy);
+          let r = 128;
+          let g = 128;
+          if (dist < 1 && dist > 0.001) {
+            // Smooth rim-heavy liquid glass curve (clearer center, strong edge bend)
+            const edgeFactor = Math.pow(dist, 2.4);
+            const nx = dx / dist;
+            const ny = dy / dist;
+            r = Math.max(0, Math.min(255, Math.round(128 + nx * edgeFactor * 127)));
+            g = Math.max(0, Math.min(255, Math.round(128 + ny * edgeFactor * 127)));
+          }
+          const idx = (y * size + x) * 4;
+          data[idx] = r;
+          data[idx + 1] = g;
+          data[idx + 2] = 128;
+          data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c.toDataURL("image/png");
+    }
+
+    const el = (id) => document.getElementById(id);
+    el("dispMapImg").setAttribute("href", buildDisplacementMapDataUri(256));
+
+    // Build a 100% browser-proof PNG alpha mask of the exact locked Logo G
+    function buildLogoGAlphaMaskPng() {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext("2d");
+
+      // 1. Main white circle (r=230)
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(256, 256, 230, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Punch out small circle (cx=152, cy=256, r=104)
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(152, 256, 104, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Re-add white horizontal bar (y=232, h=24) clipped to main circle
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(256, 256, 230, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(26, 232, 460, 24);
+
+      // 4. Punch out black horizontal bar (x=0, w=199, y=256, h=24)
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillRect(0, 256, 199, 24);
+      ctx.restore();
+
+      return `url("${c.toDataURL("image/png")}")`;
+    }
+
+    const G_MASK_DATA_URI = buildLogoGAlphaMaskPng();
+
+    function buildLiquidGlassSvg() {
+      const t = TINTS[state.tint];
+      const op = state.opacity;
+      const sh = state.shine;
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Exact locked Logo G Mask -->
+    <mask id="lg-g-mask">
+      <rect width="512" height="512" fill="#000000" />
+      <circle cx="256" cy="256" r="230" fill="#FFFFFF" />
+      <circle cx="152" cy="256" r="104" fill="#000000" />
+      <rect x="26" y="232" width="460" height="24" fill="#FFFFFF" />
+      <rect x="0" y="256" width="199" height="24" fill="#000000" />
+    </mask>
+
+    <!-- Translucent Glass Body Gradient -->
+    <linearGradient id="glassBody" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="${t.c1}" stop-opacity="${Math.min(0.95, op + 0.25)}" />
+      <stop offset="48%" stop-color="${t.c2}" stop-opacity="${op}" />
+      <stop offset="100%" stop-color="${t.c3}" stop-opacity="${Math.max(0.18, op - 0.12)}" />
+    </linearGradient>
+
+    <!-- Specular Rim Gradient -->
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${t.rim1}" stop-opacity="${sh}" />
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="70%" stop-color="${t.rim2}" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="${t.rim2}" stop-opacity="${sh * 0.9}" />
+    </linearGradient>
+
+    <!-- Dynamic Moving Light Glint -->
+    <radialGradient id="specularSpot" cx="${(state.lightX / 512) * 100}%" cy="${(state.lightY / 512) * 100}%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="${sh * 0.92}" />
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="${sh * 0.28}" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Bottom Caustic Bounce -->
+    <radialGradient id="causticBounce" cx="72%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="${t.rim2}" stop-opacity="${sh * 0.55}" />
+      <stop offset="100%" stop-color="${t.rim2}" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Liquid 3D Bevel Lighting Filter -->
+    <filter id="liquidBevel" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur" />
+      <feSpecularLighting in="blur" surfaceScale="10" specularConstant="1.15" specularExponent="28" lighting-color="#FFFFFF" result="spec">
+        <fePointLight x="${state.lightX}" y="${state.lightY}" z="180" />
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specMasked" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="specMasked" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Masked Liquid Glass G -->
+  <g mask="url(#lg-g-mask)" filter="url(#liquidBevel)">
+    <!-- Base frosted body -->
+    <circle cx="256" cy="256" r="230" fill="url(#glassBody)" />
+    <!-- Dynamic specular highlight -->
+    <circle cx="256" cy="256" r="230" fill="url(#specularSpot)" />
+    <!-- Bottom caustic glow -->
+    <circle cx="256" cy="256" r="230" fill="url(#causticBounce)" />
+    <!-- Top glossy curved reflection arc -->
+    <ellipse cx="220" cy="118" rx="145" ry="52" fill="#FFFFFF" fill-opacity="${sh * 0.24}" transform="rotate(-14 220 118)" />
+    <!-- Crisp inner glass bevel stroke -->
+    <circle cx="256" cy="256" r="${230 - state.rim / 2}" fill="none" stroke="url(#rimGrad)" stroke-width="${state.rim}" />
+  </g>
+</svg>`;
+    }
+
+    const maskCanvas = (() => {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath(); ctx.arc(256, 256, 230, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath(); ctx.arc(152, 256, 104, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(256, 256, 230, 0, Math.PI * 2); ctx.clip();
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(26, 232, 460, 24);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillRect(0, 256, 199, 24);
+      ctx.restore();
+      return c;
+    })();
+
+    const glassCanvas = el("glassCanvas");
+    const gCtx = glassCanvas.getContext("2d");
+
+    function drawGlassFrame() {
+      const vid = el("bgVideo");
+      const img = el("bgImage");
+      const t = TINTS[state.tint];
+      const sh = state.shine;
+      const op = state.opacity;
+      const zoom = 1 + state.refract / 180;
+
+      gCtx.clearRect(0, 0, 512, 512);
+      gCtx.save();
+
+      if (state.bgType === "video" && vid.readyState >= 2) {
+        gCtx.filter = `blur(${state.blur}px) saturate(165%) brightness(1.14)`;
+        const vw = vid.videoWidth || 1280;
+        const vh = vid.videoHeight || 720;
+        const side = Math.min(vw, vh) / zoom;
+        gCtx.drawImage(vid, (vw - side) / 2, (vh - side) / 2, side, side, -24, -24, 560, 560);
+        gCtx.filter = "none";
+      } else if (state.bgType === "image" && img.complete && img.naturalWidth > 0) {
+        gCtx.filter = `blur(${state.blur}px) saturate(165%) brightness(1.14)`;
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const side = Math.min(iw, ih) / zoom;
+        gCtx.drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, -24, -24, 560, 560);
+        gCtx.filter = "none";
+      } else {
+        gCtx.fillStyle = "#18202c";
+        gCtx.fillRect(0, 0, 512, 512);
+      }
+
+      gCtx.fillStyle = t.c2;
+      gCtx.globalAlpha = op;
+      gCtx.fillRect(0, 0, 512, 512);
+
+      gCtx.globalAlpha = 1;
+      const specGrad = gCtx.createRadialGradient(170, 140, 10, 200, 180, 240);
+      specGrad.addColorStop(0, `rgba(255,255,255,${(sh * 0.55).toFixed(2)})`);
+      specGrad.addColorStop(0.5, `rgba(255,255,255,${(sh * 0.14).toFixed(2)})`);
+      specGrad.addColorStop(1, "rgba(255,255,255,0)");
+      gCtx.fillStyle = specGrad;
+      gCtx.fillRect(0, 0, 512, 512);
+
+      const rimGrad = gCtx.createLinearGradient(60, 40, 450, 470);
+      rimGrad.addColorStop(0, `rgba(255,255,255,${(sh * 0.95).toFixed(2)})`);
+      rimGrad.addColorStop(0.45, "rgba(255,255,255,0.18)");
+      rimGrad.addColorStop(1, `rgba(255,255,255,${(sh * 0.65).toFixed(2)})`);
+      gCtx.strokeStyle = rimGrad;
+      gCtx.lineWidth = state.rim;
+      gCtx.beginPath();
+      gCtx.arc(256, 256, 230 - state.rim / 2, 0, Math.PI * 2);
+      gCtx.stroke();
+
+      gCtx.globalCompositeOperation = "destination-in";
+      gCtx.drawImage(maskCanvas, 0, 0);
+      gCtx.restore();
+
+      requestAnimationFrame(drawGlassFrame);
+    }
+
+    function render() {
+      const vid = el("bgVideo");
+      const img = el("bgImage");
+      const scrim = el("bgScrim");
+
+      if (state.bgType === "video" && state.bgSrc) {
+        if (vid.getAttribute("src") !== state.bgSrc) {
+          vid.setAttribute("src", state.bgSrc);
+          vid.load();
+          vid.play().catch(() => {});
+        }
+        vid.style.display = "block";
+        img.style.display = "none";
+        scrim.style.display = "block";
+      } else if (state.bgType === "image" && state.bgSrc) {
+        if (img.getAttribute("src") !== state.bgSrc) {
+          img.setAttribute("src", state.bgSrc);
+        }
+        vid.style.display = "none";
+        img.style.display = "block";
+        scrim.style.display = "block";
+      } else {
+        vid.style.display = "none";
+        img.style.display = "none";
+        scrim.style.display = "none";
+      }
+      el("wordmarkRow").style.display = state.showWordmark ? "flex" : "none";
+      el("vRefract").textContent = String(state.refract);
+      el("vShine").textContent = `${Math.round(state.shine * 100)}%`;
+      el("vRim").textContent = `${state.rim}px`;
+      el("vBlur").textContent = `${state.blur}px`;
+      el("vOpacity").textContent = `${Math.round(state.opacity * 100)}%`;
+    }
+
+    requestAnimationFrame(drawGlassFrame);
+
+    const bindChips = (id, attr, cb) => {
+      document.querySelectorAll(`#${id} .chip`).forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll(`#${id} .chip`).forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          cb(b.dataset[attr]);
+          render();
+        };
+      });
+    };
+
+    bindChips("tintChips", "tint", (v) => { state.tint = v; });
+    bindChips("wmChips", "wm", (v) => { state.showWordmark = v === "on"; });
+
+    document.querySelectorAll("#bgChips .chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#bgChips .chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.bgType = b.dataset.type;
+        state.bgSrc = b.dataset.src;
+        render();
+      };
+    });
+
+    el("uploadBg").onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.querySelectorAll("#bgChips .chip").forEach((x) => x.classList.remove("active"));
+      state.bgType = "image";
+      state.bgSrc = URL.createObjectURL(file);
+      render();
+    };
+
+    el("refract").oninput = (e) => { state.refract = +e.target.value; render(); };
+    el("shine").oninput = (e) => { state.shine = +e.target.value / 100; render(); };
+    el("rim").oninput = (e) => { state.rim = +e.target.value; render(); };
+    el("blurAmt").oninput = (e) => { state.blur = +e.target.value; render(); };
+    el("opacity").oninput = (e) => { state.opacity = +e.target.value / 100; render(); };
+
+    el("resetLight").onclick = () => {
+      state.lightX = 165;
+      state.lightY = 145;
+      orbWrap.style.transform = "rotateX(0deg) rotateY(0deg)";
+      render();
+    };
+
+    el("dlSvg").onclick = () => {
+      const blob = new Blob([buildLiquidGlassSvg()], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `gemilang-liquid-glass-${state.tint}.svg`;
+      a.click();
+    };
+
+    el("dlPng").onclick = () => {
+      const a = document.createElement("a");
+      a.href = glassCanvas.toDataURL("image/png");
+      a.download = `gemilang-liquid-glass-${state.tint}.png`;
+      a.click();
+    };
+
+    render();
+  </script>
+</body>
+</html>

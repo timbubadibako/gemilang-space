@@ -3,38 +3,31 @@ import { HeroContent, NavItem, SiteSettings, SquadMember } from "@/types/content
 export const siteSettings: SiteSettings = {
   siteName: "gemilang",
   whatsappNumber: "6285722045801",
-  contactEmail: "hello@gemilangspace.com",
+  contactEmail: "pjrlywm@gmail.com",
   defaultLanguage: "id",
 };
 
 export const navItems: NavItem[] = [
   {
     id: "work",
-    label: { id: "Karya & Portofolio", en: "Work" },
-    href: "#works",
+    label: { id: "Karya", en: "Works" },
+    href: "/works",
     hasDropdown: true,
   },
   {
     id: "services",
-    label: { id: "Layanan Solusi", en: "Services" },
-    href: "#services",
-    hasDropdown: true,
+    label: { id: "Layanan", en: "Services" },
+    href: "/services",
   },
   {
-    id: "contract-team",
-    label: { id: "Tim Dedicated", en: "Contract Squad" },
-    href: "#pricing",
-    badge: "BULANAN",
+    id: "blog",
+    label: { id: "Catatan", en: "Notes" },
+    href: "/blog",
   },
   {
-    id: "pricing",
-    label: { id: "Biaya & Paket", en: "Pricing" },
-    href: "#pricing",
-  },
-  {
-    id: "company",
-    label: { id: "Tentang Studio", en: "About Us" },
-    href: "#about",
+    id: "studio",
+    label: { id: "Studio", en: "Studio" },
+    href: "/about",
     hasDropdown: true,
   },
 ];
@@ -93,8 +86,8 @@ export const heroContent: HeroContent = {
       en: "Dedicated Tech Team",
     },
     description: {
-      id: "Sewa tim engineer penuh waktu dengan sistem sprint bulanan. Rp 6.5 Jt/bln, siap handle semua kebutuhan IT Anda.",
-      en: "Hire a full-time senior engineering squad with flexible monthly sprints. IDR 6.5M/mo, ready to scale your tech.",
+      id: "Sewa tim engineer penuh waktu dengan sistem sprint bulanan. Rp 4 Jt/bln, siap handle semua kebutuhan IT Anda.",
+      en: "Hire a full-time senior engineering squad with flexible monthly sprints. IDR 4M/mo, ready to scale your tech.",
     },
     buttonText: {
       id: "Konsultasi Tim IT",
@@ -121,72 +114,72 @@ export const heroContent: HeroContent = {
 export const squadMembers: SquadMember[] = [
   {
     id: "squad-1",
-    name: "Chatto",
+    name: "Syifa Pajril Yaum",
     role: {
       id: "Founder & Lead Architect",
       en: "Founder & Lead Architect",
     },
     description: {
-      id: "Memimpin arah arsitektur & delivery langsung.",
-      en: "Leading overall architecture and code delivery.",
+      id: "Arah arsitektur sistem, rekayasa software & delivery produk.",
+      en: "System architecture, software engineering & product delivery.",
     },
     image: "/founder.png",
     accentColor: "text-[#00E1BA]",
   },
   {
     id: "squad-2",
-    name: "Devon",
+    name: "M Rangga Tejasaputra",
     role: {
-      id: "Principal Backend & DevOps",
-      en: "Principal Backend & DevOps",
+      id: "Software Engineer",
+      en: "Software Engineer",
     },
     description: {
-      id: "Arsitektur cloud, skalabilitas server & keamanan.",
-      en: "Cloud infrastructure, scalability & security.",
+      id: "Rekayasa aplikasi web, sistem data & performa backend.",
+      en: "Web applications, data systems & backend performance.",
     },
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+    image: "/founder.png",
     accentColor: "text-emerald-400",
   },
   {
     id: "squad-3",
-    name: "Alex",
+    name: "Ade Dwi Heryatna",
     role: {
-      id: "Full-Stack & Web Architect",
-      en: "Full-Stack & Web Architect",
+      id: "Software Engineer",
+      en: "Software Engineer",
     },
     description: {
-      id: "Rekayasa web enterprise & performa frontend tajam.",
-      en: "Enterprise web applications & reactive performance.",
+      id: "Pengembangan antarmuka, reaktivitas frontend & integrasi API.",
+      en: "Frontend interfaces, UI reactivity & API integrations.",
     },
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-    accentColor: "text-purple-400",
-  },
-  {
-    id: "squad-4",
-    name: "Rian",
-    role: {
-      id: "Mobile & Core Systems",
-      en: "Mobile & Core Systems",
-    },
-    description: {
-      id: "Aplikasi mobile lintas platform, offline-sync & native UX.",
-      en: "Cross-platform mobile apps, offline sync & native UX.",
-    },
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+    image: "/founder.png",
     accentColor: "text-cyan-400",
   },
   {
-    id: "squad-5",
-    name: "Maya",
+    id: "squad-4",
+    name: "Pandu Satya Darma",
     role: {
-      id: "AI & Data Engineer",
-      en: "AI & Data Engineer",
+      id: "Software Engineer",
+      en: "Software Engineer",
     },
     description: {
-      id: "Integrasi LLM, agen otonom & data pipeline cerdas.",
-      en: "LLM integrations, autonomous agents & intelligent pipelines.",
+      id: "Logika bisnis, otomasi sistem & keandalan infrastruktur.",
+      en: "Business logic, workflow automations & system reliability.",
     },
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+    image: "/founder.png",
+    accentColor: "text-teal-400",
+  },
+  {
+    id: "squad-5",
+    name: "Iqbal Zaidan",
+    role: {
+      id: "Software Engineer",
+      en: "Software Engineer",
+    },
+    description: {
+      id: "Implementasi fitur, pengujian sistem & integrasi layanan.",
+      en: "Feature implementation, system verification & integrations.",
+    },
+    image: "/founder.png",
     accentColor: "text-amber-400",
   },
 ];
