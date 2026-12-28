@@ -254,7 +254,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[70] flex justify-end animate-in fade-in duration-200">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/70 backdrop-blur-sm"

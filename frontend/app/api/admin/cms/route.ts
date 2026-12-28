@@ -1,14 +1,11 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { isAuthenticatedAdmin } from "@/lib/admin-auth";
 import {
   CMS_CACHE_TAG,
   getAllCMSContentFromDB,
   upsertCMSContentToDB,
 } from "@/lib/supabase";
-
-const COOKIE_NAME = "gemilang_admin_session";
-const SESSION_VALUE = "valid_admin_session";
 
 function triggerPublicRevalidation() {
   revalidateTag(CMS_CACHE_TAG, "max");
@@ -17,7 +14,6 @@ function triggerPublicRevalidation() {
   revalidatePath("/works");
   revalidatePath("/services");
   revalidatePath("/blog");
-  revalidatePath("/faq");
 }
 
 /**
@@ -41,11 +37,7 @@ export async function GET() {
  */
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const sessionCookie = cookieStore.get(COOKIE_NAME);
-    const isAuthenticated = sessionCookie?.value === SESSION_VALUE;
-
-    if (!isAuthenticated) {
+    if (!(await isAuthenticatedAdmin())) {
       return NextResponse.json(
         { success: false, message: "Akses ditolak: sesi login tidak valid" },
         { status: 401 }

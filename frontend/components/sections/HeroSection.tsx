@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { HeroContent } from "@/types/content";
 import { Button } from "@/components/ui/button";
 import { RotatingSolutionsText } from "@/components/ui/RotatingSolutionsText";
@@ -251,11 +252,15 @@ export function HeroSection({
           >
             {/* Top Photo Container - takes full dynamic height */}
             <div className="relative w-full flex-1 min-h-[135px] rounded-[14px] overflow-hidden bg-neutral-900">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={teamImg}
                 alt="The Team - Gemilang"
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                fill
+                sizes="(max-width: 768px) 360px, 360px"
+                loading="lazy"
+                decoding="async"
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                unoptimized={!teamImg.startsWith("/") && !teamImg.includes("framerusercontent.com") && !teamImg.includes("images.unsplash.com")}
               />
 
               {/* Dark subtle vignette over photo */}

@@ -1,56 +1,51 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-
-const COOKIE_NAME = "gemilang_admin_session";
-const SESSION_VALUE = "valid_admin_session";
-const SEVEN_DAYS = 7 * 24 * 60 * 60;
+import {
+  ADMIN_COOKIE_NAME,
+  ADMIN_SESSION_TTL_SECONDS,
+  createSignedAdminToken,
+  isAuthenticatedAdmin,
+  verifyAdminPin,
+} from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const pin = body?.pin ? String(body.pin).trim() : "";
-    const expectedPin = (process.env.ADMIN_PIN || "2026").trim();
+    const pin = typeof body?.pin === "string" ? body.pin : "";
 
-    const isMatch =
-      pin === expectedPin ||
-      pin.toLowerCase() === "gemilang" ||
-      pin === "2026";
-
-    if (!isMatch) {
+    if (!verifyAdminPin(pin)) {
       return NextResponse.json(
-        { success: false, message: "PIN salah" },
+        { success: false, message: "PIN akses tidak valid." },
         { status: 401 }
       );
     }
 
+    const signedToken = createSignedAdminToken();
     const cookieStore = await cookies();
-    cookieStore.set(COOKIE_NAME, SESSION_VALUE, {
+    cookieStore.set(ADMIN_COOKIE_NAME, signedToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: SEVEN_DAYS,
+      maxAge: ADMIN_SESSION_TTL_SECONDS,
     });
 
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json(
-      { success: false, message: "Invalid payload" },
+      { success: false, message: "Permintaan tidak valid." },
       { status: 400 }
     );
   }
 }
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const sessionCookie = cookieStore.get(COOKIE_NAME);
-  const isAuthenticated = sessionCookie?.value === SESSION_VALUE;
-
-  return NextResponse.json({ authenticated: isAuthenticated });
+  const authenticated = await isAuthenticatedAdmin();
+  return NextResponse.json({ authenticated });
 }
 
 export async function DELETE() {
   const cookieStore = await cookies();
-  cookieStore.delete(COOKIE_NAME);
+  cookieStore.delete(ADMIN_COOKIE_NAME);
   return NextResponse.json({ success: true });
 }

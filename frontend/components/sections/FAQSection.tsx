@@ -111,7 +111,7 @@ export function FAQSection({
             {/* Top Area: Title, Friendly Copy, and Primary Button */}
             <div className="flex flex-col gap-6">
               <div>
-                <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.12em] text-neutral-500 uppercase">
+                <p className="text-xs sm:text-[13px] font-mono font-semibold tracking-[0.12em] text-neutral-600 uppercase">
                   FAQ
                 </p>
                 <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.04em] text-neutral-950 leading-[1.12] mt-3">

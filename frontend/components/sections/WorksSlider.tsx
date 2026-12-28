@@ -124,9 +124,12 @@ export function WorksSlider({ projects }: WorksSliderProps) {
                   src={item.imageUrl}
                   alt={item.title}
                   fill
+                  priority={idx === 0}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
                   sizes="(max-width: 768px) 300px, 400px"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  unoptimized
+                  unoptimized={!item.imageUrl.startsWith("/")}
                 />
 
                 {/* Hover Details Overlay */}

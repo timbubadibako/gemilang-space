@@ -300,9 +300,11 @@ export function HighlightedWorks({ lang, whatsappNumber }: HighlightedWorksProps
                           src={proj.imageUrl}
                           alt={proj.title[lang]}
                           fill
+                          loading="lazy"
+                          decoding="async"
                           sizes="(max-width: 768px) 100vw, 850px"
                           className="object-cover object-center group-hover:scale-102 transition-transform duration-700"
-                          unoptimized
+                          unoptimized={!proj.imageUrl.startsWith("/")}
                         />
                       </div>
                     </div>

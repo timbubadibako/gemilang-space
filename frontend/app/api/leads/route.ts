@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { isAuthenticatedAdmin } from "@/lib/admin-auth";
 import {
   createBusinessLeadInDB,
   deleteBusinessLeadInDB,
@@ -9,15 +9,11 @@ import {
   updateBusinessLeadInDB,
 } from "@/lib/supabase";
 
-const COOKIE_NAME = "gemilang_admin_session";
-const SESSION_VALUE = "valid_admin_session";
-
 const VALID_SOURCES: LeadSource[] = ["contact_form", "estimator_drawer", "manual"];
 const VALID_STATUSES: LeadStatus[] = ["new", "contacted", "proposal", "won", "lost"];
 
 async function isAdminSession(): Promise<boolean> {
-  const cookieStore = await cookies();
-  return cookieStore.get(COOKIE_NAME)?.value === SESSION_VALUE;
+  return isAuthenticatedAdmin();
 }
 
 function sanitizeText(val: unknown, maxLen = 500): string | null {
