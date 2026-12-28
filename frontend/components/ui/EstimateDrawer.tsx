@@ -266,13 +266,13 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
         {/* Header */}
         <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between bg-[#0B0F1A]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#00E1BA]/10 border border-[#00E1BA]/30 flex items-center justify-center text-[#00E1BA]">
+            <div className="w-9 h-9 rounded-xl bg-[var(--theme-accent)]/10 border border-[var(--theme-accent)]/30 flex items-center justify-center text-[var(--theme-accent)]">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
                 {lang === "id" ? "Kalkulator Estimasi Proyek" : "Project Cost Estimator"}
-                <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#00E1BA]/15 text-[#00E1BA] border border-[#00E1BA]/30 uppercase">
+                <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--theme-accent)]/15 text-[var(--theme-accent)] border border-[var(--theme-accent)]/30 uppercase">
                   {lang === "id" ? "Langsung WA" : "Direct WA"}
                 </span>
               </h3>
@@ -298,7 +298,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
           <div>
             <div className="flex items-center justify-between mb-3">
               <label className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded-full bg-[#00E1BA] text-black font-bold flex items-center justify-center text-[10px]">1</span>
+                <span className="w-4 h-4 rounded-full bg-[var(--theme-accent)] text-black font-bold flex items-center justify-center text-[10px]">1</span>
                 {lang === "id" ? "Pilih Kebutuhan Utama" : "Select Main Solution"}
               </label>
               <span className="text-[11px] text-neutral-500">Mulai Rp 1.5jt</span>
@@ -313,7 +313,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                     onClick={() => setSelectedService(opt.id)}
                     className={`p-3.5 rounded-xl border transition-all cursor-pointer select-none flex items-start justify-between gap-3 ${
                       isSelected
-                        ? "bg-[#00E1BA]/10 border-[#00E1BA] text-white ring-1 ring-[#00E1BA]"
+                        ? "bg-[var(--theme-accent)]/10 border-[var(--theme-accent)] text-white ring-1 ring-[var(--theme-accent)]"
                         : "bg-white/[0.03] border-white/10 hover:border-white/20 text-neutral-300"
                     }`}
                   >
@@ -324,7 +324,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                         </span>
                         {opt.badge && (
                           <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full uppercase ${
-                            isSelected ? "bg-[#00E1BA] text-black" : "bg-white/10 text-neutral-300"
+                            isSelected ? "bg-[var(--theme-accent)] text-black" : "bg-white/10 text-neutral-300"
                           }`}>
                             {opt.badge[lang]}
                           </span>
@@ -336,11 +336,11 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className={`text-sm font-bold block ${isSelected ? "text-[#00E1BA]" : "text-white"}`}>
+                      <span className={`text-sm font-bold block ${isSelected ? "text-[var(--theme-accent)]" : "text-white"}`}>
                         {opt.priceLabel}
                       </span>
                       <div className={`w-5 h-5 rounded-full border mt-2 ml-auto flex items-center justify-center ${
-                        isSelected ? "border-[#00E1BA] bg-[#00E1BA] text-black" : "border-neutral-600"
+                        isSelected ? "border-[var(--theme-accent)] bg-[var(--theme-accent)] text-black" : "border-neutral-600"
                       }`}>
                         {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                       </div>
@@ -355,7 +355,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
           <div>
             <div className="flex items-center justify-between mb-3">
               <label className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded-full bg-[#00E1BA] text-black font-bold flex items-center justify-center text-[10px]">2</span>
+                <span className="w-4 h-4 rounded-full bg-[var(--theme-accent)] text-black font-bold flex items-center justify-center text-[10px]">2</span>
                 {lang === "id" ? "Fitur Tambahan (Opsional)" : "Optional Add-on Features"}
               </label>
               <span className="text-[11px] text-neutral-500">
@@ -372,13 +372,13 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                     onClick={() => toggleAddon(addon.id)}
                     className={`p-3 rounded-xl border transition-all cursor-pointer select-none flex items-center justify-between gap-3 ${
                       isChecked
-                        ? "bg-[#00E1BA]/10 border-[#00E1BA]/70 text-white"
+                        ? "bg-[var(--theme-accent)]/10 border-[var(--theme-accent)]/70 text-white"
                         : "bg-white/[0.02] border-white/10 hover:border-white/20 text-neutral-300"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={`w-4 h-4 rounded border shrink-0 flex items-center justify-center ${
-                        isChecked ? "bg-[#00E1BA] border-[#00E1BA] text-black" : "border-neutral-600"
+                        isChecked ? "bg-[var(--theme-accent)] border-[var(--theme-accent)] text-black" : "border-neutral-600"
                       }`}>
                         {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                       </div>
@@ -392,7 +392,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                       </div>
                     </div>
 
-                    <span className="text-xs font-mono font-semibold text-[#00E1BA] shrink-0">
+                    <span className="text-xs font-mono font-semibold text-[var(--theme-accent)] shrink-0">
                       {addon.priceLabel}
                     </span>
                   </div>
@@ -405,7 +405,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
           <div>
             <div className="flex items-center justify-between mb-3">
               <label className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded-full bg-[#00E1BA] text-black font-bold flex items-center justify-center text-[10px]">3</span>
+                <span className="w-4 h-4 rounded-full bg-[var(--theme-accent)] text-black font-bold flex items-center justify-center text-[10px]">3</span>
                 {lang === "id" ? "Data Diri Singkat" : "Brief Contact Info"}
               </label>
               <span className="text-[11px] text-neutral-500">
@@ -423,7 +423,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                   placeholder={lang === "id" ? "Contoh: Pak Hendra" : "e.g. Alex Johnson"}
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#00E1BA] transition-colors"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
                 />
               </div>
 
@@ -436,7 +436,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                   placeholder={lang === "id" ? "Contoh: Kopi Nusantara / Toko Berkah" : "e.g. Roastery Co."}
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#00E1BA] transition-colors"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-[var(--theme-accent)] transition-colors"
                 />
               </div>
             </div>
@@ -450,14 +450,14 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
                 placeholder={lang === "id" ? "Ceritakan singkat fitur yang diinginkan atau deadline pengerjaan..." : "Briefly describe target features or target launch date..."}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-[#00E1BA] transition-colors resize-none"
+                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-[var(--theme-accent)] transition-colors resize-none"
               />
             </div>
           </div>
 
           {/* Jaminan Gemilang */}
           <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-3 text-xs text-neutral-400">
-            <ShieldCheck className="w-5 h-5 text-[#00E1BA] shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-[var(--theme-accent)] shrink-0" />
             <span>
               <strong>{lang === "id" ? "Garansi Bebas Bug 30 Hari:" : "30-Day Bug-Free Warranty:"}</strong>{" "}
               {lang === "id"
@@ -474,7 +474,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
               {lang === "id" ? "Estimasi Total Biaya" : "Total Estimated Cost"}
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-xl sm:text-2xl font-bold text-[#00E1BA] tracking-tight">
+              <span className="text-xl sm:text-2xl font-bold text-[var(--theme-accent)] tracking-tight">
                 {formatRupiah(grandTotal)}
               </span>
               {selectedService === "dedicated" && (
@@ -488,7 +488,7 @@ Please inform us regarding timeline and kickoff steps. Thank you!`;
           <div className="flex items-center gap-2.5 w-full sm:w-auto">
             <button
               onClick={handleSendWhatsapp}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#00E1BA] hover:bg-[#00F2C8] text-neutral-950 font-bold px-6 py-3 rounded-full text-xs sm:text-[13px] transition-all cursor-pointer shadow-lg shadow-[#00E1BA]/20 select-none"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[var(--theme-accent)] hover:bg-[#00F2C8] text-neutral-950 font-bold px-6 py-3 rounded-full text-xs sm:text-[13px] transition-all cursor-pointer shadow-lg shadow-[var(--theme-accent)]/20 select-none"
             >
               <MessageSquare className="w-4 h-4 fill-current" />
               <span>{lang === "id" ? "Kirim Rincian ke WhatsApp" : "Send Breakdown to WhatsApp"}</span>

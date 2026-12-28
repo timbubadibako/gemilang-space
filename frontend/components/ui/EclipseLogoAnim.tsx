@@ -9,7 +9,7 @@ export interface EclipseLogoAnimProps {
 }
 
 export function EclipseLogoAnim({
-  color = "#00E1BA",
+  color = "var(--theme-accent)",
   className = "",
 }: EclipseLogoAnimProps) {
   const maskId = useId();

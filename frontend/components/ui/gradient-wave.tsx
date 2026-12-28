@@ -23,19 +23,12 @@ export interface GradientWaveProps {
   };
 }
 
-const COSMIC_VIDEO_FILTERS: Record<string, string> = {
-  morning: "hue-rotate(-128deg) saturate(1.15) brightness(0.95)", // Solar Gold
-  noon: "saturate(0.12) brightness(1.05)",                        // Starlight Silver
-  afternoon: "hue-rotate(-148deg) saturate(1.25) brightness(0.9)", // Eclipse Copper
-  night: "none",                                                  // Aurora Emerald
-};
-
 export function GradientWave({
   isPlaying = true,
   className = "",
 }: GradientWaveProps) {
   const { currentTheme } = useDaytimeTheme();
-  const themeId = currentTheme?.id || "night";
+  const themeId = currentTheme?.id || "morning";
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -54,8 +47,8 @@ export function GradientWave({
         muted
         playsInline
         preload="auto"
-        style={{ filter: COSMIC_VIDEO_FILTERS[themeId] || "none" }}
-        className="w-full h-full object-cover pointer-events-none transition-[filter] duration-700"
+        style={{ filter: "var(--wave-filter, hue-rotate(-128deg) saturate(1.15) brightness(0.95))" }}
+        className="w-full h-full object-cover pointer-events-none"
       />
     </div>
   );

@@ -6,7 +6,7 @@ import gsap from "gsap";
 export interface GemilangLoaderProps {
   /** Diameter of the loader mark in pixels (default: 48) */
   size?: number;
-  /** Fill color of the G mark (default: #00E1BA) */
+  /** Fill color of the G mark (default: var(--theme-accent)) */
   color?: string;
   /** Optional loading label displayed below the mark */
   label?: string;
@@ -17,7 +17,7 @@ export interface GemilangLoaderProps {
 
 export function GemilangLoader({
   size = 48,
-  color = "#00E1BA",
+  color = "var(--theme-accent)",
   label,
   fullScreen = false,
   className = "",

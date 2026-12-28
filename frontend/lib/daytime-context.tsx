@@ -21,6 +21,13 @@ interface DaytimeContextValue {
 
 const DaytimeThemeContext = createContext<DaytimeContextValue | null>(null);
 
+const COSMIC_WAVE_FILTERS: Record<DayTimeTheme["id"], string> = {
+  morning: "hue-rotate(-128deg) saturate(1.15) brightness(0.95)",
+  noon: "saturate(0.12) brightness(1.05)",
+  afternoon: "hue-rotate(-148deg) saturate(1.25) brightness(0.9)",
+  night: "none",
+};
+
 function applyThemeCssVariables(theme: DayTimeTheme) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
@@ -30,10 +37,11 @@ function applyThemeCssVariables(theme: DayTimeTheme) {
   root.style.setProperty("--theme-accent-glow", theme.accentGlow);
   root.style.setProperty("--theme-accent-border", theme.accentBorder);
   root.style.setProperty("--theme-accent-bg", theme.accentBg);
+  root.style.setProperty("--wave-filter", COSMIC_WAVE_FILTERS[theme.id] || "none");
 }
 
-// Consistent default hour for both SSR and initial client hydration (eliminates hydration mismatch)
-const DEFAULT_HOUR = 20;
+// Consistent default hour matching Solar Dawn CSS fallback
+const DEFAULT_HOUR = 8;
 
 export function DaytimeThemeProvider({ children }: { children: ReactNode }) {
   const [simulatedHour, setSimulatedHour] = useState<number>(DEFAULT_HOUR);
@@ -51,10 +59,11 @@ export function DaytimeThemeProvider({ children }: { children: ReactNode }) {
     return getThemeByHour(simulatedHour);
   }, [simulatedHour]);
 
-  // Apply CSS custom properties whenever theme changes
+  // Apply CSS custom properties only after mount (pre-paint inline script handles initial frame)
   useEffect(() => {
+    if (!mounted) return;
     applyThemeCssVariables(currentTheme);
-  }, [currentTheme]);
+  }, [currentTheme, mounted]);
 
   return (
     <DaytimeThemeContext.Provider

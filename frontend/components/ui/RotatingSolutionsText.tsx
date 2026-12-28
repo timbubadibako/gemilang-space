@@ -15,7 +15,7 @@ export function RotatingSolutionsText({
   interval = 3000,
   effect = "slide",
   className = "",
-  cursorColor = "#00E1BA",
+  cursorColor = "var(--theme-accent)",
 }: RotatingSolutionsTextProps) {
   const [index, setIndex] = useState(0);
 

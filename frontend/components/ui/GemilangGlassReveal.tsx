@@ -122,7 +122,7 @@ const LOOKS: Record<Look, Settings> = {
     cornerFocus: 0.4,
     background: "#04060a",
     plateColor: "#05070b",
-    logoColor: "#00e1ba",
+    logoColor: "#F59E0B",
   },
 };
 
@@ -1138,7 +1138,7 @@ export function GemilangGlassReveal({ tuning, ...props }: GemilangGlassRevealPro
       look="dark"
       background="#04060A"
       plateColor="#05070B"
-      logoColor="#00E1BA"
+      logoColor="#F59E0B"
       logoScale={0.68}
       finalScale={0.92}
       {...props}

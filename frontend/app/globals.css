@@ -3,12 +3,13 @@
 :root {
   --background: #04060A;
   --foreground: #ffffff;
-  --theme-accent: #00E1BA;
-  --theme-accent-hover: #00F2C8;
+  --theme-accent: #F59E0B;
+  --theme-accent-hover: #FBBF24;
   --theme-accent-text: #04060A;
-  --theme-accent-glow: rgba(0, 225, 186, 0.3);
-  --theme-accent-border: rgba(0, 225, 186, 0.38);
-  --theme-accent-bg: rgba(0, 225, 186, 0.12);
+  --theme-accent-glow: rgba(245, 158, 11, 0.32);
+  --theme-accent-border: rgba(245, 158, 11, 0.4);
+  --theme-accent-bg: rgba(245, 158, 11, 0.12);
+  --wave-filter: hue-rotate(-128deg) saturate(1.15) brightness(0.95);
 }
 
 @font-face {
